@@ -31,7 +31,7 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [The page kit](https://trident40.github.io/gotham-Reborn-docs/guides/page-kit.html): Paper, leather, brass, icons, sounds and controls, so your page looks like the rest of Gotham.
 - [Who may join](https://trident40.github.io/gotham-Reborn-docs/guides/joining.html): A whitelist, a line at the door, and questions asked before somebody enters the city.
 - [The character creator](https://trident40.github.io/gotham-Reborn-docs/guides/character-creator.html): Decide what new players are asked and which outfits they may pick, or bring a creator of your own.
-- [Web requests](https://trident40.github.io/gotham-Reborn-docs/guides/web-requests.html): Talk to Discord, your own website or any other service from a server script.
+- [Web requests](https://trident40.github.io/gotham-Reborn-docs/guides/web-requests.html): Talk to Discord, your website or any other service from a server script, and let them talk to you.
 - [Never trust the player's PC](https://trident40.github.io/gotham-Reborn-docs/guides/safety.html): Server scripts can't be read or changed by players. Client scripts and pages can, and what comes from a player can be faked.
 - [Testing and finding errors](https://trident40.github.io/gotham-Reborn-docs/guides/testing.html): Find mistakes before your players do, and find out what went wrong when they do it first.
 - [Helper resources](https://trident40.github.io/gotham-Reborn-docs/reference/core-resources.html): A few small helpers that come with the server. Run them, change them or leave them out.

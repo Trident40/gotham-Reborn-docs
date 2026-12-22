@@ -181,7 +181,7 @@ function DeleteResourceKvp(key) end
 ---@return string[] # list of texts
 function GetResourceKvpKeys(prefix) end
 
----Reads a file from this resource's folder. nil if it is not there.
+---Reads a file from this resource's folder. nil if it is not there. LoadResourceFile(resource, path) reads one of another resource.
 ---@param path string
 ---@return string # text
 function LoadResourceFile(path) end
@@ -312,6 +312,7 @@ function CreateThread(run) end
 ---Runs the function once, later.
 ---@param milliseconds number
 ---@param run function
+---@return number # number
 function SetTimeout(milliseconds, run) end
 
 ---A clock that only runs forward. For the date use os.time and os.date.
@@ -902,7 +903,7 @@ function GetVehicleHealth(vehicle) end
 ---@return boolean # boolean
 function SetVehicleHealth(vehicle, health) end
 
----Full health again, and it drives.
+---Full health again, it drives, and dents and missing parts are gone.
 ---@param vehicle any
 ---@return boolean # boolean
 function RepairVehicle(vehicle) end
@@ -964,12 +965,12 @@ function SetVehiclePlate(vehicle, text) end
 ---@return string # text
 function GetVehiclePlate(vehicle) end
 
----Everything worth saving: model, colour, health, fuel, plate, maxSpeed, power, locked, coords and heading.
+---Everything worth saving: model, colour, health, fuel, plate, maxSpeed, reverseSpeed, power, missing parts, locked, coords and heading.
 ---@param vehicle any
 ---@return any # table
 function GetVehicleProperties(vehicle) end
 
----Gives a vehicle what GetVehicleProperties returned: colour, health, fuel, plate, maxSpeed, power and locked, as far as they are in the table. It does not move it.
+---Gives a vehicle what GetVehicleProperties returned: colour, health, fuel, plate, maxSpeed, reverseSpeed, power, missing parts and locked, as far as they are in the table. It does not move it.
 ---@param vehicle any
 ---@param properties any
 ---@return boolean # boolean
@@ -1235,11 +1236,12 @@ function GetPlayerIdentifierByType(id, type) end
 ---@return integer[] # list of ids
 function GetPlayersInBucket(bucket) end
 
----Bans an account for good and disconnects it. who is a player number or the name of an account, so it works for people who have left too. false for guests: use KickPlayer. For a ban that ends, keep a date yourself and refuse them in playerConnecting.
+---Bans an account and disconnects it, for good or for that many minutes. who is a player number or the name of an account, so it works for people who have left too. false for guests: use KickPlayer.
 ---@param who any
 ---@param reason? string
+---@param minutes any
 ---@return boolean # boolean
-function BanPlayer(who, reason) end
+function BanPlayer(who, reason, minutes) end
 
 ---Lifts a ban, by the name of the account.
 ---@param account string
@@ -2729,7 +2731,13 @@ function IsPlayerReloading(id) end
 ---@return boolean # boolean
 function ReloadPlayerWeapon(id) end
 
----Who may shoot from vehicles on this server: 'off' (at first), 'passengers' or 'everyone'. server.cfg: gun_from_vehicles 0, 1 or 2. Experimental: others see neither the gun nor the flash.
+---Where a player who aims points the gun, in degrees; pitch above 0 is up. nil if they don't aim.
+---@param id integer|integer[]
+---@return any # yaw
+---@return any # pitch
+function GetPlayerAimAngles(id) end
+
+---Who may shoot from vehicles on this server: 'off' (at first), 'passengers' or 'everyone'. server.cfg: gun_from_vehicles 0, 1 or 2. Experimental: others see the gun only while it is used.
 ---@param who any
 ---@return boolean # boolean
 function SetVehicleShooting(who) end
@@ -2820,6 +2828,151 @@ function GetPlayerWeaponComponents(id, weapon) end
 ---@param weapon any
 ---@return any # weapon
 function GetPlayerWeaponStats(id, weapon) end
+
+---The fastest it goes backwards, up to 180. 0 = as the game made it.
+---@param vehicle any
+---@param kmh any
+---@return boolean # boolean
+function SetVehicleReverseSpeed(vehicle, kmh) end
+
+---km/h, as SetVehicleMaxSpeed set it; 0 = as the game made it.
+---@param vehicle any
+---@return number # number
+function GetVehicleMaxSpeed(vehicle) end
+
+---As SetVehiclePower set it; 1 = as the game made it.
+---@param vehicle any
+---@return number # number
+function GetVehiclePower(vehicle) end
+
+---Sounds its horn once, for everybody near. Drivers do it with H, which triggers vehicleHorn. The game has horns for cars; false if it has just sounded.
+---@param vehicle any
+---@return boolean # boolean
+function SoundVehicleHorn(vehicle) end
+
+---Takes a part off until RepairVehicle: door_front_left, door_front_right, door_rear_left, door_rear_right, bonnet, boot, bumper_front, bumper_rear, wheels_front, wheels_rear or windows. A vehicle without that part stays as it is.
+---@param vehicle any
+---@param part any
+---@return boolean # boolean
+function BreakVehiclePart(vehicle, part) end
+
+---Whether BreakVehiclePart took it off. Parts lost in a crash are not known here.
+---@param vehicle any
+---@param part any
+---@return boolean # boolean
+function IsVehiclePartMissing(vehicle, part) end
+
+---The names of the parts BreakVehiclePart took off.
+---@param vehicle any
+---@return table[] # list
+function GetVehicleMissingParts(vehicle) end
+
+---A dent and scratches that cost no health, for the players who are near now. ahead: 1 = the front, -1 = the back; right: 1 = the right side, -1 = the left; strength 0 to 1 (default 0.5).
+---@param vehicle any
+---@param ahead any
+---@param right any
+---@param strength any
+---@return boolean # boolean
+function DentVehicle(vehicle, ahead, right, strength) end
+
+---Pushes it: metres per second as a vector3. Works with and without a driver; without one it rolls to a stop. false and a reason if it is towed, frozen, on a route, or no player is near.
+---@param vehicle any
+---@param velocity any
+---@return boolean # boolean
+function SetVehicleVelocity(vehicle, velocity) end
+
+---Hitches a vehicle up behind another one; it follows until ReleaseTowedVehicle. Within 50 m, one behind each, nobody at its wheel. Riding along in it works. false and a reason if not.
+---@param vehicle any
+---@param by any
+---@return boolean # boolean
+function TowVehicle(vehicle, by) end
+
+---Lets go of a towed vehicle where it is.
+---@param vehicle any
+---@return boolean # boolean
+function ReleaseTowedVehicle(vehicle) end
+
+---The one it hangs behind, or nil.
+---@param vehicle any
+---@return any # vehicle
+function GetVehicleTowedBy(vehicle) end
+
+---The one that hangs behind it, or nil.
+---@param vehicle any
+---@return any # vehicle
+function GetVehicleTowing(vehicle) end
+
+---The server drives it along up to 500 points, the same for every player: buses, taxis, convoys. Players can ride along. Take the points on the road, for example with GetVehicleCoords while driving; it does not steer around anything. vehicleArrived comes at the end; with loop it goes round until StopVehicleRoute.
+---@param vehicle any
+---@param points any
+---@param kmh any
+---@param loop any
+---@return boolean # boolean
+function SetVehicleRoute(vehicle, points, kmh, loop) end
+
+---It stops where it is and players can drive it again.
+---@param vehicle any
+---@return boolean # boolean
+function StopVehicleRoute(vehicle) end
+
+---Whether SetVehicleRoute still drives it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleOnRoute(vehicle) end
+
+---Puts it on its wheels where it is.
+---@param vehicle any
+---@return boolean # boolean
+function SetVehicleOnGround(vehicle) end
+
+---Degrees, -180 to 180. Nose up and leaning to the right are positive.
+---@param vehicle any
+---@return any # pitch
+---@return any # roll
+---@return any # yaw
+function GetVehicleRotation(vehicle) end
+
+---false when it lies on its side or roof.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleUpright(vehicle) end
+
+---Whether it stands still.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleStopped(vehicle) end
+
+---What its driver does: -1 to 1 (right is positive), -1 to 1 (backwards is negative), 0 to 1.
+---@param vehicle any
+---@return any # steering
+---@return any # throttle
+---@return any # brake
+function GetVehicleControls(vehicle) end
+
+---The player who drives it or drove it last, or nil if they left or nobody did.
+---@param vehicle any
+---@return integer? # id
+function GetVehicleLastDriver(vehicle) end
+
+---Whether SetVehicleLights turned the headlights on.
+---@param vehicle any
+---@return boolean # boolean
+function AreVehicleLightsOn(vehicle) end
+
+---Whether SetVehicleSiren turned it on.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleSirenOn(vehicle) end
+
+---Whether SetVehicleFrozen holds it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleFrozen(vehicle) end
+
+---Whether SetVehicleInvincible protects it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleInvincible(vehicle) end
 
 ---Gives a blip a picture such as car, bank or skull (ListIcons names them); without one it is a diamond again.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
@@ -4144,3 +4297,75 @@ function ListSoundControls(id, kind, filter) end
 ---@param muted boolean boolean
 ---@return boolean sent
 function SetGameSoundMuted(id, muted) end
+
+---Runs the function again and again, with that pause between. It ends with ClearInterval or with an error.
+---@param run function
+---@param milliseconds number
+---@return number # number
+function SetInterval(run, milliseconds) end
+
+---Ends a SetInterval.
+---@param number any
+function ClearInterval(number) end
+
+---Takes back a SetTimeout that has not run yet.
+---@param number any
+function ClearTimeout(number) end
+
+---Runs handler() at fixed times of the server's clock: minute, hour, day, month, weekday (0 is Sunday). '0 4 * * *' is every day at 4:00, '*/15 * * * *' every quarter of an hour, '0 20 * * 5,6' Friday and Saturday at 20:00.
+---@param when any
+---@param handler function
+---@return number # number
+function AddCronJob(when, handler) end
+
+---Takes it back.
+---@param number any
+function RemoveCronJob(number) end
+
+---The same as TriggerClientEvent, for scripts from elsewhere: big events are always sent in pieces, so the speed is not needed.
+---@param event string
+---@param id integer|integer[]
+---@param bytesPerSecond any
+---@param ... any
+---@return boolean # boolean
+function TriggerLatentClientEvent(event, id, bytesPerSecond, ...) end
+
+---Runs another Lua file of this resource once and gives what it returns: `require 'modules.shop'` is modules/shop.lua. In client scripts the file has to be named in client_files.
+---@param module any
+---@return any # value
+function require(module) end
+
+---Answers TriggerServerCallback(name, ...) of client scripts: handler(id, ...) may wait, and what it returns goes back. Check what a player sends, as in any event.
+---@param name string
+---@param handler function
+function RegisterServerCallback(name, handler) end
+
+---Asks a player's game and waits for the answer of RegisterClientCallback there. nil after 15 seconds, if they left, or if nobody answers. The answer comes from the player's PC: don't trust it with money.
+---@param id integer|integer[]
+---@param name string
+---@param ... any
+---@return any # values
+function TriggerClientCallback(id, name, ...) end
+
+---The nearest other player in the same bucket and how far away they are. nil if nobody is within that distance.
+---@param id integer|integer[]
+---@param metres any
+---@return integer? # id
+---@return number? # metres
+function GetClosestPlayer(id, metres) end
+
+---Makes a text from which nobody gets the password back, to keep in a database: for lockers, phones, web logins. It takes the server some hundredths of a second, so not in loops.
+---@param password any
+---@return string # text
+function GetPasswordHash(password) end
+
+---Whether it is the password of a GetPasswordHash.
+---@param password any
+---@param hash any
+---@return boolean # boolean
+function VerifyPasswordHash(password, hash) end
+
+---Answers requests from outside to http://SERVER:PORT/RESOURCE/..., for a website, a Discord bot or a payment service that calls back. handler(req, res): req has method, path (what follows the name of the resource, with its question mark part), headers (names in lower case), body and address; res.writeHead(status, headers) if you need it, then res.send(text), within 30 seconds. Off until server.cfg has set http_port NUMBER; the result is 0 then. Only this computer can reach it unless set http_public 1. One handler for each resource.
+---@param run function
+---@return any # port
+function SetHttpHandler(run) end
