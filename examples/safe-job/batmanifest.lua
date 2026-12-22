@@ -1,4 +1,4 @@
 description 'A safe to crack, and a getaway'
 version '1.0'
-dependencies { 'jobs', 'world' }
+dependency 'world'
 server_script 'server.lua'

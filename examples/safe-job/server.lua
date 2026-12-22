@@ -1,7 +1,13 @@
 local SECONDS, PAUSE, REACH = 12, 20 * 60, 4
+local GUARDS = 'Detective'         -- the job title that hears the alarm. Yours to choose
 local safe                 -- its number in "world"
 local readyAt = 0
 local running = {}         -- player -> {place, money}
+
+local function guards(id)
+    local job, onDuty = GetPlayerJob(id)
+    return job == GUARDS and onDuty
+end
 
 local function putUp()
     if safe then exports.world:remove(safe) safe = nil end
@@ -17,6 +23,13 @@ RegisterCommand('setsafe', function(id)
     NotifyPlayer(id, 'The safe stands here now.')
 end, {role = 'staff', group = 'Staff', help = '/setsafe where you stand'})
 
+-- Staff mark the places to run to: /getaway The docks
+RegisterCommand('getaway', function(id, args, text)
+    local at = GetPlayerCoords(id)
+    if not at or text == '' then return NotifyPlayer(id, '/getaway NAME, where you stand') end
+    if SetPlace(text, at) then NotifyPlayer(id, 'Marked: ' .. text) end
+end, {role = 'staff', group = 'Staff', help = '/getaway NAME'})
+
 local function getaway(id)
     local far = {}
     for _, place in ipairs(GetPlaces()) do
@@ -27,7 +40,7 @@ end
 
 AddEventHandler('worldUsed', function(id, thing)
     if thing ~= safe or running[id] then return end
-    if exports.jobs:isOnDuty(id, 'gcpd') then return NotifyPlayer(id, 'You are supposed to guard this.') end
+    if guards(id) then return NotifyPlayer(id, 'You are supposed to guard this.') end
     if GetGameTimer() < readyAt then return NotifyPlayer(id, 'It is empty. Somebody was faster.') end
     local place = getaway(id)
     if not place then return NotifyPlayer(id, 'No getaway: staff need to mark places first.') end
@@ -45,9 +58,11 @@ AddEventHandler('worldUsed', function(id, thing)
     SetPlayerWaypoint(id, place.coords, place.name, 10)
     ShowTitle(id, 'It clicks open', 'Get to ' .. place.name)
     PlayUiSound(id, 'bell')
-    for _, officer in ipairs(exports.jobs:getOnDuty('gcpd')) do
-        SendChatMessage(officer, 'emergency', 'GCPD dispatch', 'Silent alarm. A safe has been opened.')
-        SetPlayerWaypoint(officer, at, 'Alarm', 10)
+    for _, officer in ipairs(GetPlayers()) do
+        if guards(officer) then
+            SendChatMessage(officer, 'emergency', 'Dispatch', 'Silent alarm. A safe has been opened.')
+            SetPlayerWaypoint(officer, at, 'Alarm', 10)
+        end
     end
 end)
 
@@ -64,7 +79,7 @@ local function lose(id)
     ClearPlayerWaypoint(id)
     if DoesPlayerExist(id) then NotifyPlayer(id, 'The loot is gone.', 'loss') end
 end
-AddEventHandler('playerArrested', lose)
+AddEventHandler('playerDied', lose)
 AddEventHandler('playerDropped', function(id) running[id] = nil end)
 AddEventHandler('onResourceStart', function(name) if name == 'world' then safe = nil putUp() end end)
 putUp()

@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 11:49 AM Sydney time",
+ "built": "22 December 2026, 11:56 AM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -460,7 +460,7 @@
    ],
    "returns": "boolean",
    "state": null,
-   "example": "AddEventHandler('playerDutyChanged', function(id, on)\n    SetPlayerTag(id, on and exports.jobs:getGroup(id) == 'gcpd' and 'GCPD' or nil)\nend)",
+   "example": "AddEventHandler('playerDutyChanged', function(id, on)\n    SetPlayerTag(id, on and GetPlayerJob(id) or nil)\nend)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#SetPlayerTag"
   },
   {
@@ -718,7 +718,7 @@
    ],
    "returns": "boolean",
    "state": null,
-   "example": "if not RemovePlayerMoney(id, 'cash', 90, 'bought a radio') then\n    return NotifyPlayer(id, \"You can't afford that.\")\nend\nexports.items:add(id, 'radio')",
+   "example": "if not RemovePlayerMoney(id, 'cash', 90, 'bought a radio') then\n    return NotifyPlayer(id, \"You can't afford that.\")\nend\nSetPlayerData(id, 'shop:radio', true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/money.html#RemovePlayerMoney"
   },
   {
@@ -827,7 +827,7 @@
    "name": "SetPlayerJob",
    "side": "server",
    "category": "Job and police",
-   "description": "Any title of up to 31 characters. The jobs resource decides what a title means and pays; use its export exports.jobs:setJob(id, key) to give one of its jobs.",
+   "description": "Any title of up to 31 characters. What a title means and pays is up to your script.",
    "parameters": [
     {
      "name": "id",
@@ -1355,7 +1355,7 @@
    "name": "GetPlaces",
    "side": "server",
    "category": "Places",
-   "description": "The named places staff marked in the city with /setplace.",
+   "description": "The named places saved in the city with SetPlace.",
    "parameters": [],
    "returns": "list of {name, coords}",
    "state": null,
@@ -1426,7 +1426,7 @@
    "name": "RegisterCommand",
    "side": "server",
    "category": "Commands and events",
-   "description": "Adds /name. handler(id, args, text): args is the list of words, text everything after the command. options is a table, all of it optional: help (the text for /commands), group (heading there), role (\"staff\" or \"admin\"; everyone else is told the command does not exist), permission (a name for HasPlayerPermission, in place of role), guests (true = also without a character), speech (true = refused while muted), visible (function(id) -> boolean, whether /commands lists it). true instead of a table means role = \"staff\".",
+   "description": "Adds /name. handler(id, args, text): args is the list of words, text everything after the command. options is a table, all of it optional: help (the text for /commands, and what the player's chat box suggests while they type; \"/pay WHO AMOUNT\" is a good form), group (heading there), role (\"staff\" or \"admin\"; everyone else is told the command does not exist), permission (a name for HasPlayerPermission, in place of role), guests (true = also without a character), speech (true = refused while muted), visible (function(id) -> boolean, whether /commands lists it). true instead of a table means role = \"staff\".",
    "parameters": [
     {
      "name": "name",
@@ -1799,7 +1799,7 @@
    ],
    "returns": "text",
    "state": null,
-   "example": "if GetResourceState('police') == 'started' then exports.police:fine(id, 20, 'jaywalking') end",
+   "example": "if GetResourceState('world') == 'started' then print('Press E works') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/server.html#GetResourceState"
   },
   {
@@ -2973,7 +2973,7 @@
    ],
    "returns": "boolean",
    "state": null,
-   "example": "SetEntityPlayers(informant, exports.jobs:getOnDuty('gcpd'))\nSetEntityPlayers(informant, -1)                -- everybody again",
+   "example": "local officers = {}\nfor _, id in ipairs(GetPlayers()) do\n    local job, onDuty = GetPlayerJob(id)\n    if job == 'Detective' and onDuty then officers[#officers + 1] = id end\nend\nSetEntityPlayers(informant, officers)\nSetEntityPlayers(informant, -1)                -- everybody again",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityPlayers"
   },
   {
@@ -3904,7 +3904,7 @@
    ],
    "returns": "number",
    "state": null,
-   "example": "if GetVehicleSpeed(car) > 80 and driver then exports.police:fine(driver, 100, 'speeding') end",
+   "example": "if GetVehicleSpeed(car) > 80 and driver then\n    RemovePlayerMoney(driver, 'bank', 100, 'speeding')\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleSpeed"
   },
   {
@@ -4402,7 +4402,7 @@
    "name": "GiveWeapon",
    "side": "server",
    "category": "Weapons",
-   "description": "Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: the `weapons` resource does that.",
+   "description": "Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: do that in your script.",
    "parameters": [
     {
      "name": "id",
@@ -6009,7 +6009,7 @@
    ],
    "returns": "found: boolean",
    "state": "not tried in the game",
-   "example": "SetDoorUsable(id, vector3(12, 0, 3), exports.jobs:isOnDuty(id, 'gcpd'))",
+   "example": "local job, onDuty = GetPlayerJob(id)\nSetDoorUsable(id, vector3(12, 0, 3), job == 'Detective' and onDuty)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetDoorUsable"
   },
   {
@@ -9008,6 +9008,15 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#characterDeleted"
   },
   {
+   "name": "hudPhone",
+   "args": [
+    "id"
+   ],
+   "desc": "The player wants the phone while `SetHudPart` hides ours: open your own. At most twice a second.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#hudPhone"
+  },
+  {
    "name": "chatMessage",
    "args": [
     "id",
@@ -9178,7 +9187,7 @@
     "damage",
     "headshot"
    ],
-   "desc": "A shot hit a player and the server believes it. `CancelEvent()` and it does nothing. Afterwards comes playerHitPlayer with \"gun\", which the `fights` resource acts on.",
+   "desc": "A shot hit a player and the server believes it. `CancelEvent()` and it does nothing. Afterwards comes playerHitPlayer with \"gun\", where your script takes the health.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerShotPlayer"
   },
@@ -9257,87 +9266,6 @@
    "desc": "The player closed that resource's page by holding ESC.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#nuiClosed"
-  },
-  {
-   "name": "playerArrested",
-   "args": [
-    "id",
-    "officer",
-    "stars"
-   ],
-   "desc": "From the `police` resource.",
-   "side": "server",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerArrested"
-  },
-  {
-   "name": "gpsRequested",
-   "args": [
-    "id"
-   ],
-   "desc": "From `places`; can be cancelled.",
-   "side": "server",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#gpsRequested"
-  },
-  {
-   "name": "itemAdding",
-   "args": [
-    "id",
-    "item",
-    "amount"
-   ],
-   "desc": "From `items`, before somebody gets something; can be cancelled, for example because it is too heavy.",
-   "side": "server",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#itemAdding"
-  },
-  {
-   "name": "itemsChanged",
-   "args": [
-    "id",
-    "item",
-    "amount"
-   ],
-   "desc": "From `items`, afterwards; amount is below zero when something is gone.",
-   "side": "server",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#itemsChanged"
-  },
-  {
-   "name": "itemUsing",
-   "args": [
-    "id",
-    "item"
-   ],
-   "desc": "From `items`, before it is used up; can be cancelled.",
-   "side": "server",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#itemUsing"
-  },
-  {
-   "name": "itemUsed",
-   "args": [
-    "id",
-    "item"
-   ],
-   "desc": "From `items`, afterwards.",
-   "side": "server",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#itemUsed"
-  },
-  {
-   "name": "shopOpening",
-   "args": [
-    "id",
-    "shop"
-   ],
-   "desc": "From `shops`, when somebody presses E at a counter; cancel it to show something of your own in place of the menu.",
-   "side": "server",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#shopOpening"
-  },
-  {
-   "name": "workStarting",
-   "args": [
-    "id"
-   ],
-   "desc": "From `work`, before a delivery run; can be cancelled.",
-   "side": "server",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#workStarting"
   },
   {
    "name": "keyPressed",

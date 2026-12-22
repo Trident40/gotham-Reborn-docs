@@ -65,7 +65,7 @@ AddEventHandler('entityDied', function(entity, id)
     if entity ~= watchman then return end
     if id then
         SetPlayerWanted(id, math.max(2, GetPlayerWanted(id) or 0))
-        SendChatMessage(exports.jobs:getOnDuty('gcpd'), 'radio', 'radio dispatch', 'Watchman down. Suspect on foot.')
+        SendChatMessage(-1, 'announcement', 'Police radio', 'Watchman down. Suspect on foot.')
     end
     Wait(60000)
     if DoesEntityExist(entity) then SetEntityHealth(entity, 100) end

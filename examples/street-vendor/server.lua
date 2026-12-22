@@ -1,7 +1,7 @@
 local GOODS = {
-    {item = 'coffee', price = 4},
-    {item = 'sandwich', price = 10},
-    {item = 'cigar', price = 18},
+    {name = 'Coffee', price = 4, health = 10},
+    {name = 'Sandwich', price = 10, health = 30},
+    {name = 'A rumour', price = 25, says = 'Stay off the bridge tonight.'},
 }
 local vendor             -- his number in the resource "world"
 local busy = {}          -- player -> true while the menu is open
@@ -29,21 +29,21 @@ AddEventHandler('worldUsed', function(id, thing)
     if GetPlayerCharacter(id) == 0 then return NotifyPlayer(id, 'Lefty does not deal with guests.') end
     busy[id] = true
     local options = {}
-    for i, g in ipairs(GOODS) do options[i] = exports.items:label(g.item) .. '\t' .. FormatMoney(g.price) end
+    for i, g in ipairs(GOODS) do options[i] = g.name .. '\t' .. FormatMoney(g.price) end
     local choice = ShowMenu(id, 'Lefty', options, 'Psst. Over here.')
     busy[id] = nil
 
     local g = choice and GOODS[choice]
     if not g then return end
-    if not RemovePlayerMoney(id, 'cash', g.price, 'bought ' .. g.item .. ' from Lefty') then
+    if not RemovePlayerMoney(id, 'cash', g.price, g.name .. ' from Lefty') then
         return ShowSubtitle(id, 'Come back when you have money.', 3, 'Lefty')
     end
-    if not exports.items:add(id, g.item) then
-        AddPlayerMoney(id, 'cash', g.price, 'could not carry ' .. g.item)
-        return ShowSubtitle(id, 'Your pockets are full, friend.', 3, 'Lefty')
-    end
     PlayUiSound(id, 'cash')
-    ShowSubtitle(id, 'You never saw me.', 3, 'Lefty')
+    if g.health then
+        local now = GetPlayerHealth(id)
+        if now then SetPlayerHealth(id, math.min(100, now + g.health)) end
+    end
+    ShowSubtitle(id, g.says or 'You never saw me.', 3, 'Lefty')
 end)
 
 AddEventHandler('playerDropped', function(id) busy[id] = nil end)

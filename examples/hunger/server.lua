@@ -1,5 +1,7 @@
 local HOURS = 2                                        -- from full to empty
-local FOOD = {sandwich = 0.45, coffee = 0.1, whisky = 0.05}
+local FOOD = {                                         -- name, how much it fills, dollars
+    {'Sandwich', 0.45, 10}, {'Soup', 0.6, 14}, {'Coffee', 0.1, 4},
+}
 local level = {}                                       -- player -> 0 (starving) to 1 (full)
 
 local function show(id)
@@ -17,11 +19,16 @@ AddEventHandler('playerDropped', function(id)
     if level[id] then SetPlayerData(id, 'hunger:level', level[id]) end
     level[id] = nil
 end)
-AddEventHandler('itemUsed', function(id, item)
-    if not level[id] or not FOOD[item] then return end
-    level[id] = math.min(1, level[id] + FOOD[item])
+RegisterCommand('eat', function(id)
+    if not level[id] then return end
+    local options = {}
+    for i, f in ipairs(FOOD) do options[i] = f[1] .. '\t' .. FormatMoney(f[3]) end
+    local food = FOOD[ShowMenu(id, 'Lunch counter', options) or 0]          -- 0 is a closed menu
+    if not food or not level[id] then return end                            -- they may have left meanwhile
+    if not RemovePlayerMoney(id, 'cash', food[3], food[1]) then return NotifyPlayer(id, "You can't afford that.") end
+    level[id] = math.min(1, level[id] + food[2])
     show(id)
-end)
+end, {help = '/eat'})
 
 CreateThread(function()
     while true do

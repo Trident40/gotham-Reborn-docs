@@ -175,7 +175,7 @@ function FormatMoney(amount) end
 ---@return boolean? # onDuty
 function GetPlayerJob(id) end
 
----Any title of up to 31 characters. The jobs resource decides what a title means and pays; use its export exports.jobs:setJob(id, key) to give one of its jobs.
+---Any title of up to 31 characters. What a title means and pays is up to your script.
 ---@param id integer|integer[]
 ---@param title string
 ---@return boolean # boolean
@@ -302,7 +302,7 @@ function SetPlayerWaypoint(id, coords, label, radius) end
 ---@param id integer|integer[]
 function ClearPlayerWaypoint(id) end
 
----The named places staff marked in the city with /setplace.
+---The named places saved in the city with SetPlace.
 ---@return table[] # list of {name, coords}
 function GetPlaces() end
 
@@ -323,7 +323,7 @@ function SetPlace(name, coords) end
 ---@return boolean # boolean
 function RemovePlace(name) end
 
----Adds /name. handler(id, args, text): args is the list of words, text everything after the command. options is a table, all of it optional: help (the text for /commands), group (heading there), role ("staff" or "admin"; everyone else is told the command does not exist), permission (a name for HasPlayerPermission, in place of role), guests (true = also without a character), speech (true = refused while muted), visible (function(id) -> boolean, whether /commands lists it). true instead of a table means role = "staff".
+---Adds /name. handler(id, args, text): args is the list of words, text everything after the command. options is a table, all of it optional: help (the text for /commands, and what the player's chat box suggests while they type; "/pay WHO AMOUNT" is a good form), group (heading there), role ("staff" or "admin"; everyone else is told the command does not exist), permission (a name for HasPlayerPermission, in place of role), guests (true = also without a character), speech (true = refused while muted), visible (function(id) -> boolean, whether /commands lists it). true instead of a table means role = "staff".
 ---@param name string
 ---@param handler function
 ---@param options table|boolean|nil
@@ -986,7 +986,7 @@ function UnregisterWeapon(name) end
 ---@return table[] # list of weapons
 function GetWeapons() end
 
----Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: the `weapons` resource does that.
+---Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: do that in your script.
 ---@param id integer|integer[]
 ---@param weapon any
 ---@param ammo any

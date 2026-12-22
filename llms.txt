@@ -6,7 +6,7 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Your first resource](https://trident40.github.io/gotham-Reborn-docs/guides/first-resource.html): From an empty folder to a command that works in the game, in about five minutes.
 - [How scripting works](https://trident40.github.io/gotham-Reborn-docs/guides/how-it-works.html): Scripts run on your server and reach into each player's game from there. Once that is clear, the rest is easy.
 - [Running a server](https://trident40.github.io/gotham-Reborn-docs/guides/server.html): Start it, let people in, become the admin, keep it safe. You need no copy of the game to host.
-- [Roleplay starter pack](https://trident40.github.io/gotham-Reborn-docs/guides/starter-pack.html): Pockets, shop counters, a bank, work shifts, a bar, doctors and a newspaper. Switch it on, place it, change it.
+- [What your players see](https://trident40.github.io/gotham-Reborn-docs/guides/community-servers.html): How people find and join your server, what they are told, and what a server can never do to their PC.
 - [Coming from FiveM](https://trident40.github.io/gotham-Reborn-docs/guides/fivem.html): Most of what you know still holds. These are the differences that will trip you up.
 - [Resources and the manifest](https://trident40.github.io/gotham-Reborn-docs/guides/resources.html): How folders, batmanifest.lua and server.cfg fit together.
 - [Commands and permissions](https://trident40.github.io/gotham-Reborn-docs/guides/commands.html): Chat commands for everybody, for staff, or for exactly the people you choose.
@@ -14,7 +14,7 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Saving things](https://trident40.github.io/gotham-Reborn-docs/guides/saving.html): Three places for your data, and the one rule that keeps money from vanishing.
 - [The player's game](https://trident40.github.io/gotham-Reborn-docs/guides/player-game.html): Fades, menus, cameras, people, markers and sounds in one player's game, called from the server.
 - [Things everybody sees](https://trident40.github.io/gotham-Reborn-docs/guides/world.html): Shopkeepers, patrols, lamps and labels that the server owns, so every player sees the same one in the same place.
-- [Fights and abilities](https://trident40.github.io/gotham-Reborn-docs/guides/fights.html): Who can hurt whom, what happens to the loser, and how much of Batman your players get.
+- [Fights and abilities](https://trident40.github.io/gotham-Reborn-docs/guides/fights.html): Decide who can hurt whom and what happens to the loser, and how much of Batman your players get.
 - [Guns and shooting](https://trident40.github.io/gotham-Reborn-docs/guides/guns.html): Make your own guns, sell them, count every round and decide where nobody shoots.
 - [Cars and trucks](https://trident40.github.io/gotham-Reborn-docs/guides/cars.html): Put cars, vans, trucks, tanks and a drone on the street for everybody. Lock them, sell them, wreck them, repair them.
 - [Web pages (NUI)](https://trident40.github.io/gotham-Reborn-docs/guides/web-pages.html): Show your own HTML over the game, from a small HUD to a whole phone.
@@ -25,5 +25,5 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Web requests](https://trident40.github.io/gotham-Reborn-docs/guides/web-requests.html): Talk to Discord, your own website or any other service from a server script.
 - [Never trust the player's PC](https://trident40.github.io/gotham-Reborn-docs/guides/safety.html): Your scripts can't be read or changed by players. What comes from a player can be faked.
 - [Testing and finding errors](https://trident40.github.io/gotham-Reborn-docs/guides/testing.html): Find mistakes before your players do, and find out what went wrong when they do it first.
-- [Core resources](https://trident40.github.io/gotham-Reborn-docs/reference/core-resources.html): What comes with the server: commands, settings and functions you can use from your own resources.
+- [Helper resources](https://trident40.github.io/gotham-Reborn-docs/reference/core-resources.html): A few small helpers that come with the server. Run them, change them or leave them out.
 - [Credits and licences](https://trident40.github.io/gotham-Reborn-docs/credits.html): Fonts, pictures and icons used on this site.

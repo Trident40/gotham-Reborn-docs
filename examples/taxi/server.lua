@@ -1,3 +1,10 @@
+-- Staff mark the stops: /taxistop The docks
+RegisterCommand('taxistop', function(id, args, text)
+    local at = GetPlayerCoords(id)
+    if not at or text == '' then return NotifyPlayer(id, '/taxistop NAME, where the taxi should stop') end
+    if SetPlace(text, at) then NotifyPlayer(id, 'The taxi stops here now: ' .. text) end
+end, {role = 'staff', group = 'Staff', help = '/taxistop NAME'})
+
 local nextRide = {}      -- player -> when they may ride again
 
 local function fare(id, coords)
@@ -11,7 +18,7 @@ RegisterCommand('taxi', function(id)
     if (GetPlayerWanted(id) or 0) > 0 then return NotifyPlayer(id, 'The driver sees your face and speeds up.', 'warn') end
 
     local places, options = GetPlaces(), {}
-    if #places == 0 then return NotifyPlayer(id, 'Staff have not marked any places yet.') end
+    if #places == 0 then return NotifyPlayer(id, 'There are no taxi stops yet.') end
     for i, place in ipairs(places) do
         options[i] = place.name .. '\t' .. FormatMoney(fare(id, place.coords))     -- the tab puts the price at the right
     end
