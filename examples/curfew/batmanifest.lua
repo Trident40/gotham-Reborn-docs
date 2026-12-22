@@ -1,0 +1,5 @@
+description 'A curfew with a clock for everybody'
+version '1.0'
+shared_script 'config.lua'
+server_script 'server.lua'
+client_script 'client.lua'

@@ -290,3 +290,5 @@ thead:not(:has(th:not(:empty))){display:none}
 .rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:18px 56px;align-items:start}
 .rules h2{margin:0;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.05}.rules p{margin:0 0 .9em;max-width:62ch}.rules p:last-child{margin:0}
 @media(max-width:760px){.rules{grid-template-columns:1fr}}
+.part{margin:44px 0 4px;font-size:clamp(1.5rem,3vw,2rem)}.part:first-of-type{margin-top:28px}.partnote{margin:0 0 6px;color:var(--soft)}
+a.tag:hover{color:var(--link)}

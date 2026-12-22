@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 12:13 PM Sydney time",
+ "built": "22 December 2026, 12:23 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -222,24 +222,6 @@
    "state": null,
    "example": "local hours = (GetPlayerPlayTime(id) or 0) // 3600\nNotifyPlayer(id, ('You have spent %d hours in Gotham.'):format(hours))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#GetPlayerPlayTime"
-  },
-  {
-   "name": "GetPlayerCrew",
-   "side": "server",
-   "category": "Players",
-   "description": "Name of the player's crew. nil without one.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    }
-   ],
-   "returns": "text",
-   "state": null,
-   "example": "local crew = GetPlayerCrew(id)\nNotifyPlayer(id, crew and 'You run with ' .. crew .. '.' or 'You work alone.')",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#GetPlayerCrew"
   },
   {
    "name": "IsPlayerMuted",
@@ -626,6 +608,107 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#GetPlayerIdentifiers"
   },
   {
+   "name": "GetNumPlayers",
+   "side": "server",
+   "category": "Players",
+   "description": "How many players are in the city.",
+   "parameters": [],
+   "returns": "number",
+   "state": null,
+   "example": "if GetNumPlayers() >= 20 then NotifyPlayer(-1, 'The city is awake tonight.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#GetNumPlayers"
+  },
+  {
+   "name": "GetPlayerIdentifierByType",
+   "side": "server",
+   "category": "Players",
+   "description": "One of GetPlayerIdentifiers: type is \"account\" or \"accountid\". nil for guests.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "type",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "local account = GetPlayerIdentifierByType(id, 'accountid')      -- never changes, also when they rename\nif account then SetResourceKvp('seen:' .. account, os.time()) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#GetPlayerIdentifierByType"
+  },
+  {
+   "name": "BanPlayer",
+   "side": "server",
+   "category": "Players",
+   "description": "Bans an account for good and disconnects it. who is a player number or the name of an account, so it works for people who have left too. false for guests: use KickPlayer. For a ban that ends, keep a date yourself and refuse them in playerConnecting.",
+   "parameters": [
+    {
+     "name": "who",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "reason",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not BanPlayer(id, 'Cheating') then KickPlayer(id, 'Cheating') end      -- guests have no account to ban",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#BanPlayer"
+  },
+  {
+   "name": "UnbanPlayer",
+   "side": "server",
+   "category": "Players",
+   "description": "Lifts a ban, by the name of the account.",
+   "parameters": [
+    {
+     "name": "account",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RegisterCommand('forgive', function(id, args)\n    NotifyPlayer(id, UnbanPlayer(args[1] or '') and 'Forgiven.' or 'Nobody by that name is banned.')\nend, {role = 'admin', help = '/forgive ACCOUNT'})",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#UnbanPlayer"
+  },
+  {
+   "name": "MutePlayer",
+   "side": "server",
+   "category": "Players",
+   "description": "Neither typed nor spoken words of the player reach anybody for that long, up to 43200 minutes (30 days), and also after they come back. 0 ends it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "minutes",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "MutePlayer(id, 10)\nNotifyPlayer(id, 'Ten minutes of silence for you.', 'warn')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#MutePlayer"
+  },
+  {
    "name": "GetPlayerMoney",
    "side": "server",
    "category": "Money",
@@ -736,7 +819,7 @@
     {
      "name": "to",
      "optional": false,
-     "type": "any",
+     "type": "number",
      "note": ""
     },
     {
@@ -1827,6 +1910,83 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/server.html#AddStaffLog"
   },
   {
+   "name": "SetConvar",
+   "side": "server",
+   "category": "Server",
+   "description": "Changes a setting while the server runs, for all resources. Not saved. false if the command line set it: that stays.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "value",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetConvar('double_pay', '1')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/server.html#SetConvar"
+  },
+  {
+   "name": "SetConvarReplicated",
+   "side": "server",
+   "category": "Server",
+   "description": "The same, and the players' scripts can read it with GetConvar. In server.cfg: setr NAME VALUE.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "value",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetConvarReplicated('hud_color', 'E8C880')      -- client scripts read it with GetConvar",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/server.html#SetConvarReplicated"
+  },
+  {
+   "name": "ExecuteCommand",
+   "side": "server",
+   "category": "Server",
+   "description": "Runs a line as if it was typed into the server's console, such as \"restart shops\" or the name of a command from RegisterCommand (its handler gets the player number 0). false if nobody knows the command.",
+   "parameters": [
+    {
+     "name": "line",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "ExecuteCommand('restart my-garage')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/server.html#ExecuteCommand"
+  },
+  {
+   "name": "GetRegisteredCommands",
+   "side": "server",
+   "category": "Server",
+   "description": "Every command of every resource: {name, resource, help, group, role, permission}.",
+   "parameters": [],
+   "returns": "list of commands",
+   "state": null,
+   "example": "for _, c in ipairs(GetRegisteredCommands()) do print(c.resource, c.name, c.help) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/server.html#GetRegisteredCommands"
+  },
+  {
    "name": "DbQuery",
    "side": "server",
    "category": "Own database",
@@ -2018,6 +2178,240 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#AddCrewMoney"
   },
   {
+   "name": "CreateCrew",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "Starts a crew with that player as its boss, free of charge. The name has 3 to 24 letters, the tag 2 to 4. nil and the reason if it can't be, for example because the name is taken.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "tag",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "crew, reason",
+   "state": null,
+   "example": "local crew, why = CreateCrew(id, 'Falcone Family', 'FF')\nif not crew then NotifyPlayer(id, why, 'warn') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#CreateCrew"
+  },
+  {
+   "name": "DisbandCrew",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "Ends a crew. Its turf is nobody's again and its vault is gone: pay it out first if somebody should have it.",
+   "parameters": [
+    {
+     "name": "crew",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local crew, rank = GetPlayerCrewInfo(id)\nif crew and rank == 'boss' then DisbandCrew(crew.id) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#DisbandCrew"
+  },
+  {
+   "name": "SetCrewName",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "Gives a crew another name and tag.",
+   "parameters": [
+    {
+     "name": "crew",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "tag",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean, reason",
+   "state": null,
+   "example": "local ok, why = SetCrewName(crew, 'The Bowery Boys', 'BB')\nif not ok then print(why) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#SetCrewName"
+  },
+  {
+   "name": "AddCrewMember",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "Puts a player into a crew without an invitation. rank is member (as when left out), officer or boss; a new boss makes the old one an officer. A character is in one crew at a time.",
+   "parameters": [
+    {
+     "name": "crew",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "rank",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean, reason",
+   "state": null,
+   "example": "AddCrewMember(crew, id, 'officer')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#AddCrewMember"
+  },
+  {
+   "name": "RemoveCrewMember",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "Takes a character out of a crew, also one who is away. character is the number from the crew's members. If it was the boss, the next in rank takes over; after the last member the crew ends.",
+   "parameters": [
+    {
+     "name": "crew",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "character",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RemoveCrewMember(crew, GetPlayerCharacter(id))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#RemoveCrewMember"
+  },
+  {
+   "name": "SetCrewMemberRank",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "member, officer or boss. A crew always has one boss: to replace them, make somebody else boss.",
+   "parameters": [
+    {
+     "name": "crew",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "character",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "rank",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetCrewMemberRank(crew, GetPlayerCharacter(id), 'boss')      -- the old boss becomes an officer",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#SetCrewMemberRank"
+  },
+  {
+   "name": "CreateTurf",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "Makes a zone crews can take, saved for good. radius is 10 to 500 metres; zones can't overlap.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "radius",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    }
+   ],
+   "returns": "zone, reason",
+   "state": null,
+   "example": "local zone, why = CreateTurf('The Bowery', vector3(120, 40, 0), 60)\nif not zone then print(why) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#CreateTurf"
+  },
+  {
+   "name": "RemoveTurf",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "Takes a zone off the map for good.",
+   "parameters": [
+    {
+     "name": "zone",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RemoveTurf(zone)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#RemoveTurf"
+  },
+  {
+   "name": "SetTurfOwner",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "Gives a zone to a crew, or to nobody with nil. Doesn't raise turfTaken.",
+   "parameters": [
+    {
+     "name": "zone",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "crew",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetTurfOwner(zone, crew)\nSetTurfOwner(zone, nil)                         -- nobody's again",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#SetTurfOwner"
+  },
+  {
    "name": "GetTurf",
    "side": "server",
    "category": "Crews and turf",
@@ -2027,6 +2421,24 @@
    "state": null,
    "example": "for _, zone in ipairs(GetTurf()) do\n    print(zone.name, zone.crew and 'held' or 'free')\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#GetTurf"
+  },
+  {
+   "name": "GetPlayerCrew",
+   "side": "server",
+   "category": "Crews and turf",
+   "description": "Name of the player's crew. nil without one.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "local crew = GetPlayerCrew(id)\nNotifyPlayer(id, crew and 'You run with ' .. crew .. '.' or 'You work alone.')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#GetPlayerCrew"
   },
   {
    "name": "CreateWorldNpc",
@@ -2259,7 +2671,7 @@
     {
      "name": "height",
      "optional": false,
-     "type": "any",
+     "type": "number",
      "note": ""
     }
    ],
@@ -4718,6 +5130,554 @@
    "state": null,
    "example": "SetPlayerRoutingBucket(id, GetEntityRoutingBucket(guard) or 0)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/buckets.html#GetEntityRoutingBucket"
+  },
+  {
+   "name": "GetPlayersInBucket",
+   "side": "server",
+   "category": "Buckets",
+   "description": "Everybody in that copy of the city.",
+   "parameters": [
+    {
+     "name": "bucket",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "list of ids",
+   "state": null,
+   "example": "for _, racer in ipairs(GetPlayersInBucket(5)) do ShowCountdown(racer, 3, 'Ready') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/buckets.html#GetPlayersInBucket"
+  },
+  {
+   "name": "TriggerClientEvent",
+   "side": "server",
+   "category": "Client scripts",
+   "description": "Raises the event in a player's game, in client scripts that called RegisterNetEvent for it. id can be -1 for everyone or a list. false if a player is not in the city.",
+   "parameters": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "...",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "TriggerClientEvent('race:lap', id, 2, 48.3)     -- one player\nTriggerClientEvent('race:start', -1)            -- everybody",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/client-scripts.html#TriggerClientEvent"
+  },
+  {
+   "name": "RegisterNetEvent",
+   "side": "server",
+   "category": "Client scripts",
+   "description": "Lets client scripts raise this event here with TriggerServerEvent, and adds the handler if one is given. In the handler the global `source` is the player's number: keep it in a local before any Wait. Check everything a player sends.",
+   "parameters": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": true,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "RegisterNetEvent('race:checkpoint', function(number)\n    local id = source                           -- keep it: after a Wait it is gone\n    if math.type(number) ~= 'integer' then return end      -- anybody can send anything\n    print(GetPlayerName(id) .. ' says they are at ' .. number)\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/client-scripts.html#RegisterNetEvent"
+  },
+  {
+   "name": "RegisterServerEvent",
+   "side": "server",
+   "category": "Client scripts",
+   "description": "The older name of RegisterNetEvent.",
+   "parameters": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": true,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "RegisterServerEvent('race:join', function() print(GetPlayerName(source) .. ' joins') end)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/client-scripts.html#RegisterServerEvent"
+  },
+  {
+   "name": "IsDuplicityVersion",
+   "side": "server",
+   "category": "Client scripts",
+   "description": "true: this is the server. For scripts that run on both sides (shared_scripts).",
+   "parameters": [],
+   "returns": "boolean",
+   "state": null,
+   "example": "if IsDuplicityVersion() then print('server') else print('player') end      -- in a shared script",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/client-scripts.html#IsDuplicityVersion"
+  },
+  {
+   "name": "GlobalState",
+   "side": "server",
+   "category": "State bags",
+   "description": "A table every script on the server and in every player's game can read. The server sets it: `GlobalState.weather = 'rain'`, and nil removes a value. Values are copied, so set a whole table again after changing it.",
+   "parameters": [],
+   "returns": "",
+   "state": null,
+   "example": "GlobalState.curfew = true\nGlobalState.curfew = nil                        -- gone again",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/state-bags.html#GlobalState"
+  },
+  {
+   "name": "Player",
+   "side": "server",
+   "category": "State bags",
+   "description": "The same for one player: `Player(id).state.job = 'medic'`. Goes away when they leave. The player's own scripts can add values too, but can't change one the server has set.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "Player(id).state.gang = 'Penguin'\nprint(Player(id).state.gang)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/state-bags.html#Player"
+  },
+  {
+   "name": "Entity",
+   "side": "server",
+   "category": "State bags",
+   "description": "The same for a shared entity, until it is deleted. `state:set(name, value, false)` keeps a value on the server.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "Entity(npc).state.stock = 5\nEntity(npc).state:set('secret', 42, false)      -- stays on the server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/state-bags.html#Entity"
+  },
+  {
+   "name": "AddStateBagChangeHandler",
+   "side": "server",
+   "category": "State bags",
+   "description": "handler(bag, key, value) after a state changed, a moment later. key and bag may be nil for all. Bags are 'global', 'player:ID' and 'entity:NUMBER'.",
+   "parameters": [
+    {
+     "name": "key",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "bag",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "AddStateBagChangeHandler('gang', nil, function(bag, key, value)\n    print(bag, 'is now with', value)            -- player:3   is now with   Penguin\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/state-bags.html#AddStateBagChangeHandler"
+  },
+  {
+   "name": "RemoveStateBagChangeHandler",
+   "side": "server",
+   "category": "State bags",
+   "description": "Takes it back.",
+   "parameters": [
+    {
+     "name": "number",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "local watching = AddStateBagChangeHandler('curfew', 'global', function(_, _, on) print('curfew', on) end)\nRemoveStateBagChangeHandler(watching)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/state-bags.html#RemoveStateBagChangeHandler"
+  },
+  {
+   "name": "StartResource",
+   "side": "server",
+   "category": "Resources",
+   "description": "Starts another resource, a moment later. false if there is none with this name.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not StartResource('winter-event') then print('no such resource') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/resources.html#StartResource"
+  },
+  {
+   "name": "StopResource",
+   "side": "server",
+   "category": "Resources",
+   "description": "Stops a resource, a moment later; also this one.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "StopResource('winter-event')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/resources.html#StopResource"
+  },
+  {
+   "name": "RestartResource",
+   "side": "server",
+   "category": "Resources",
+   "description": "Stops and starts it again. If its files have a mistake, it keeps running as it was.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RestartResource(GetCurrentResourceName())",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/resources.html#RestartResource"
+  },
+  {
+   "name": "GetResources",
+   "side": "server",
+   "category": "Resources",
+   "description": "Every resource the server has found: {name, state, version, author, description}. state is as in GetResourceState.",
+   "parameters": [],
+   "returns": "list of resources",
+   "state": null,
+   "example": "for _, r in ipairs(GetResources()) do print(r.name, r.state, r.version) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/resources.html#GetResources"
+  },
+  {
+   "name": "GetResourceMetadata",
+   "side": "server",
+   "category": "Resources",
+   "description": "What a batmanifest.lua says after that word, your own words included: with `my_setting 'x'` in it, GetResourceMetadata(name, 'my_setting') is 'x'. index counts from 0 when there are several. nil if there is nothing.",
+   "parameters": [
+    {
+     "name": "resource",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "word",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "index",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "local color = GetResourceMetadata('my-garage', 'sign_color')      -- sign_color 'red' in its batmanifest.lua",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/resources.html#GetResourceMetadata"
+  },
+  {
+   "name": "GetNumResourceMetadata",
+   "side": "server",
+   "category": "Resources",
+   "description": "How many there are.",
+   "parameters": [
+    {
+     "name": "resource",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "word",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "for i = 0, GetNumResourceMetadata('my-garage', 'branch') - 1 do\n    print(GetResourceMetadata('my-garage', 'branch', i))\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/resources.html#GetNumResourceMetadata"
+  },
+  {
+   "name": "promise.new",
+   "side": "server",
+   "category": "Promises",
+   "description": "Something that will have a value later: `p:resolve(value)`, `p:reject(reason)`, `p:next(function)`.",
+   "parameters": [],
+   "returns": "promise",
+   "state": null,
+   "example": "local p = promise.new()\nPerformHttpRequest('https://example.com/news.txt', function(status, body)\n    p:resolve(status == 200 and body or 'no news')\nend)\nprint(Citizen.Await(p))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/promises.html#promise.new"
+  },
+  {
+   "name": "Citizen.Await",
+   "side": "server",
+   "category": "Promises",
+   "description": "Waits until the promise has its value, in a thread or handler.",
+   "parameters": [
+    {
+     "name": "p",
+     "optional": false,
+     "type": "promise",
+     "note": ""
+    }
+   ],
+   "returns": "value",
+   "state": null,
+   "example": "local p = promise.new()\nSetTimeout(500, function() p:resolve('half a second later') end)\nprint(Citizen.Await(p))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/promises.html#Citizen.Await"
+  },
+  {
+   "name": "SetPlayerRadioChannel",
+   "side": "server",
+   "category": "Voice",
+   "description": "Tunes the player's radio (the Crew radio mode of the voice key): everybody on the same channel hears them, wherever they are. channel is a text or a number of yours, such as \"gcpd\" or 91. nil: the radio reaches their crew again, as without scripts.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "channel",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerRadioChannel(id, 'dock-workers')\nSetPlayerRadioChannel(id, nil)                  -- the radio reaches their crew again",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#SetPlayerRadioChannel"
+  },
+  {
+   "name": "GetPlayerRadioChannel",
+   "side": "server",
+   "category": "Voice",
+   "description": "That channel, or nil.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "NotifyPlayer(id, 'You are on channel ' .. (GetPlayerRadioChannel(id) or 'none') .. '.')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#GetPlayerRadioChannel"
+  },
+  {
+   "name": "SetPlayerVoiceCall",
+   "side": "server",
+   "category": "Voice",
+   "description": "Puts the player into a call, for phones, intercoms or conferences: all with the same call hear each other from anywhere, without a special key, while others hear nothing of it. nil hangs up. People standing next to them don't hear them by ear while they are in the same call, but through it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "call",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerVoiceCall(id, 'call-17')\nSetPlayerVoiceCall(other, 'call-17')            -- now they hear each other from anywhere\nWait(60000)\nSetPlayerVoiceCall(id, nil)\nSetPlayerVoiceCall(other, nil)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#SetPlayerVoiceCall"
+  },
+  {
+   "name": "GetPlayerVoiceCall",
+   "side": "server",
+   "category": "Voice",
+   "description": "That call, or nil.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "if GetPlayerVoiceCall(id) then NotifyPlayer(id, 'You are already on the phone.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#GetPlayerVoiceCall"
+  },
+  {
+   "name": "SetPlayerVoiceRange",
+   "side": "server",
+   "category": "Voice",
+   "description": "How far the player's normal talking carries, 1 to 50 metres; for a megaphone or a gag. Whispering (4 m) and shouting (50 m) stay as they are. nil: the usual 20 metres.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "metres",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerVoiceRange(id, 50)                     -- a megaphone\nSetPlayerVoiceRange(id, nil)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#SetPlayerVoiceRange"
+  },
+  {
+   "name": "SetPlayerVoiceMuted",
+   "side": "server",
+   "category": "Voice",
+   "description": "Nobody hears the player's voice any more, on no channel. Typing still works; staff mute both with /mute.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "muted",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerVoiceMuted(id, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#SetPlayerVoiceMuted"
+  },
+  {
+   "name": "IsPlayerVoiceMuted",
+   "side": "server",
+   "category": "Voice",
+   "description": "Whether a script did that.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if IsPlayerVoiceMuted(id) then ShowHelpText(id, 'Nobody can hear you.', 5) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#IsPlayerVoiceMuted"
+  },
+  {
+   "name": "SetPlayerHearsPlayer",
+   "side": "server",
+   "category": "Voice",
+   "description": "With false the first player never hears the voice of the second, on any way. true takes it back.",
+   "parameters": [
+    {
+     "name": "listener",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "speaker",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "hears",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerHearsPlayer(id, other, false)          -- a blocked caller",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#SetPlayerHearsPlayer"
+  },
+  {
+   "name": "IsPlayerTalking",
+   "side": "server",
+   "category": "Voice",
+   "description": "Whether the player talks right now, and how: talk, whisper, shout or radio.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean, mode",
+   "state": null,
+   "example": "local talking, how = IsPlayerTalking(id)\nif talking and how == 'shout' then print(GetPlayerName(id) .. ' is shouting') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#IsPlayerTalking"
   },
   {
    "name": "SetCreatorRules",
@@ -9191,6 +10151,1049 @@
    "state": "experimental",
    "example": "SetBatmobilePower(id, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/vehicles.html#SetBatmobilePower"
+  },
+  {
+   "name": "CreateThread",
+   "side": "client script",
+   "category": "Threads and time",
+   "description": "Runs the function beside everything else. A loop with `Wait(0)` in it runs once per frame.",
+   "parameters": [
+    {
+     "name": "run",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "CreateThread(function()\n    while true do\n        Wait(0)                                 -- once per frame\n        DrawText('Gotham', 0.5, 0.02, 0.02, 0xE8DCC0FF, 'center', 'title')\n    end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-threads-and-time.html#CreateThread"
+  },
+  {
+   "name": "SetTimeout",
+   "side": "client script",
+   "category": "Threads and time",
+   "description": "Runs the function once, later.",
+   "parameters": [
+    {
+     "name": "milliseconds",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "run",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetTimeout(3000, function() ShowSubtitle('Is anybody there?', 3) end)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-threads-and-time.html#SetTimeout"
+  },
+  {
+   "name": "GetGameTimer",
+   "side": "client script",
+   "category": "Threads and time",
+   "description": "A clock that only runs forward.",
+   "parameters": [],
+   "returns": "milliseconds",
+   "state": null,
+   "example": "local blink = GetGameTimer() % 800 < 400",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-threads-and-time.html#GetGameTimer"
+  },
+  {
+   "name": "RegisterNetEvent",
+   "side": "client script",
+   "category": "Events",
+   "description": "Allows the server to raise this event here, and adds the handler if one is given.",
+   "parameters": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": true,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "RegisterNetEvent('race:lap', function(lap, seconds)\n    ShowTitle('Lap ' .. lap, ('%.1f seconds'):format(seconds))\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-events.html#RegisterNetEvent"
+  },
+  {
+   "name": "AddEventHandler",
+   "side": "client script",
+   "category": "Events",
+   "description": "Calls handler(...) every time the event happens: from the server (after RegisterNetEvent), from the game (list below) or from TriggerEvent.",
+   "parameters": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "AddEventHandler('playerDamaged', function(amount, health)\n    if health < 20 then SetScreenTint(0x8C1C1340, 1) end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-events.html#AddEventHandler"
+  },
+  {
+   "name": "RemoveEventHandler",
+   "side": "client script",
+   "category": "Events",
+   "description": "Takes back an AddEventHandler.",
+   "parameters": [
+    {
+     "name": "number",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "local once\nonce = AddEventHandler('playerSpawned', function()\n    RemoveEventHandler(once)\n    ShowTitle('Gotham City', 'Mind your pockets')\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-events.html#RemoveEventHandler"
+  },
+  {
+   "name": "TriggerEvent",
+   "side": "client script",
+   "category": "Events",
+   "description": "Runs every handler of the event in this player's game, now. false if one of them called CancelEvent().",
+   "parameters": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "...",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "TriggerEvent('hud:hide')                        -- other client scripts in this player's game",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-events.html#TriggerEvent"
+  },
+  {
+   "name": "TriggerServerEvent",
+   "side": "client script",
+   "category": "Events",
+   "description": "Raises the event on the server, in resources that called RegisterNetEvent for it. There `source` is this player. At most 32 KB, and 100 a second.",
+   "parameters": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "...",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "TriggerServerEvent('race:checkpoint', 4)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-events.html#TriggerServerEvent"
+  },
+  {
+   "name": "CancelEvent",
+   "side": "client script",
+   "category": "Events",
+   "description": "Inside a handler, before any Wait: tells whoever raised the event not to go on.",
+   "parameters": [],
+   "returns": "",
+   "state": null,
+   "example": "AddEventHandler('hud:hide', function() CancelEvent() end)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-events.html#CancelEvent"
+  },
+  {
+   "name": "RegisterCommand",
+   "side": "client script",
+   "category": "Commands and keys",
+   "description": "Adds /name in this player's chat box. handler(source, args, text): source is 0, args the list of words, text the whole line. It hides a command of the server with the same name.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "local shown = true\nRegisterCommand('clock', function() shown = not shown end)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-commands-and-keys.html#RegisterCommand"
+  },
+  {
+   "name": "RegisterKeyMapping",
+   "side": "client script",
+   "category": "Commands and keys",
+   "description": "Runs the command when the key goes down. device is 'keyboard'. With a command '+name' it runs at the press and '-name' at the release. Never while the player types.",
+   "parameters": [
+    {
+     "name": "command",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "description",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "device",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "key",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "RegisterCommand('+lamp', function() TriggerServerEvent('lamp', true) end)       -- key down\nRegisterCommand('-lamp', function() TriggerServerEvent('lamp', false) end)      -- key up\nRegisterKeyMapping('+lamp', 'Hold up your lamp', 'keyboard', 'L')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-commands-and-keys.html#RegisterKeyMapping"
+  },
+  {
+   "name": "ExecuteCommand",
+   "side": "client script",
+   "category": "Commands and keys",
+   "description": "Does what typing /text would do: a command of this side, or else one of the server.",
+   "parameters": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "ExecuteCommand('me lights a cigarette')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-commands-and-keys.html#ExecuteCommand"
+  },
+  {
+   "name": "GetCurrentResourceName",
+   "side": "client script",
+   "category": "Resources",
+   "description": "Name of the resource this script belongs to.",
+   "parameters": [],
+   "returns": "text",
+   "state": null,
+   "example": "print('running in ' .. GetCurrentResourceName())",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-resources.html#GetCurrentResourceName"
+  },
+  {
+   "name": "GetInvokingResource",
+   "side": "client script",
+   "category": "Resources",
+   "description": "Inside an export: the resource that called it. nil elsewhere.",
+   "parameters": [],
+   "returns": "text",
+   "state": null,
+   "example": "exports('hide', function() print('hidden by ' .. (GetInvokingResource() or 'nobody')) end)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-resources.html#GetInvokingResource"
+  },
+  {
+   "name": "GetResourceState",
+   "side": "client script",
+   "category": "Resources",
+   "description": "\"started\" or \"missing\", for the client side of resources.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "if GetResourceState('speedometer') == 'started' then print('the needle is there') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-resources.html#GetResourceState"
+  },
+  {
+   "name": "IsDuplicityVersion",
+   "side": "client script",
+   "category": "Resources",
+   "description": "true on the server, false here: for shared scripts.",
+   "parameters": [],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not IsDuplicityVersion() then print('this is a player') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-resources.html#IsDuplicityVersion"
+  },
+  {
+   "name": "GetConvar",
+   "side": "client script",
+   "category": "Settings and storage",
+   "description": "A setting the server shares with players' scripts: setr NAME VALUE in server.cfg, or SetConvarReplicated.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "otherwise",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "local color = GetConvar('hud_color', 'E8C880')      -- setr hud_color \"E8C880\" in server.cfg",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-settings-and-storage.html#GetConvar"
+  },
+  {
+   "name": "GetConvarNumber",
+   "side": "client script",
+   "category": "Settings and storage",
+   "description": "The same as a number.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "otherwise",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "local size = GetConvarNumber('hud_size', 1)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-settings-and-storage.html#GetConvarNumber"
+  },
+  {
+   "name": "SetResourceKvp",
+   "side": "client script",
+   "category": "Settings and storage",
+   "description": "Keeps a number, text, boolean or table on the player's PC, for this resource on this server, 64 KB in all: the place of a HUD, a volume. nil removes it. The player can read and change the file, so nothing that counts belongs here.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "value",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetResourceKvp('place', {x = 0.9, y = 0.8})     -- on the player's own PC",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-settings-and-storage.html#SetResourceKvp"
+  },
+  {
+   "name": "GetResourceKvp",
+   "side": "client script",
+   "category": "Settings and storage",
+   "description": "Reads it, also after the game was closed. nil if nothing is there.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "value",
+   "state": null,
+   "example": "local place = GetResourceKvp('place') or {x = 0.5, y = 0.9}",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-settings-and-storage.html#GetResourceKvp"
+  },
+  {
+   "name": "DeleteResourceKvp",
+   "side": "client script",
+   "category": "Settings and storage",
+   "description": "Removes it.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "DeleteResourceKvp('place')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-settings-and-storage.html#DeleteResourceKvp"
+  },
+  {
+   "name": "PlayerId",
+   "side": "client script",
+   "category": "Players",
+   "description": "This player's number, the same as on the server.",
+   "parameters": [],
+   "returns": "number",
+   "state": null,
+   "example": "local me = PlayerId()\nprint(GetPlayerName(me))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-players.html#PlayerId"
+  },
+  {
+   "name": "GetPlayerServerId",
+   "side": "client script",
+   "category": "Players",
+   "description": "The same number back; here so that scripts from elsewhere work.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "local me = GetPlayerServerId(PlayerId())",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-players.html#GetPlayerServerId"
+  },
+  {
+   "name": "GetPlayerName",
+   "side": "client script",
+   "category": "Players",
+   "description": "The name of a player in the city, or nil.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "for _, id in ipairs(GetPlayers()) do print(id, GetPlayerName(id)) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-players.html#GetPlayerName"
+  },
+  {
+   "name": "GetPlayers",
+   "side": "client script",
+   "category": "Players",
+   "description": "The numbers of all players in the city, this one included.",
+   "parameters": [],
+   "returns": "list",
+   "state": null,
+   "example": "DrawText(#GetPlayers() .. ' in the city', 0.98, 0.02, 0.018, 0xC4B08AFF, 'right', 'caption')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-players.html#GetPlayers"
+  },
+  {
+   "name": "DrawText",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "Writes on the screen for one frame. x and y from 0 (left, top) to 1, size as a part of the screen's height (0.03), align 'left', 'center' or 'right', font 'body', 'title', 'caption' or 'type'.",
+   "parameters": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "x",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "y",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "size",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": true,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "align",
+     "optional": true,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "font",
+     "optional": true,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "DrawText('23:14', 0.5, 0.03, 0.03, 0xE8DCC0FF, 'center', 'type')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#DrawText"
+  },
+  {
+   "name": "DrawRect",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "Fills a box for one frame; x and y are its top left corner, all from 0 to 1.",
+   "parameters": [
+    {
+     "name": "x",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "y",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "width",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "height",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "rounding",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "DrawRect(0.82, 0.05, 0.15, 0.04, 0x0B0907C0, 4)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#DrawRect"
+  },
+  {
+   "name": "DrawBox",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "Draws the outline of a box for one frame; thickness in pixels at 1080p.",
+   "parameters": [
+    {
+     "name": "x",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "y",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "width",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "height",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "thickness",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "rounding",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "DrawBox(0.82, 0.05, 0.15, 0.04, 0xB89148FF, 1, 4)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#DrawBox"
+  },
+  {
+   "name": "DrawLine2D",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "Draws a line on the screen for one frame.",
+   "parameters": [
+    {
+     "name": "x1",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "y1",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "x2",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "y2",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "thickness",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "DrawLine2D(0.4, 0.9, 0.6, 0.9, 0xB89148FF, 2)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#DrawLine2D"
+  },
+  {
+   "name": "DrawCircle2D",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "Draws a disc on the screen, or a ring with a thickness, for one frame. radius as a part of the screen's height.",
+   "parameters": [
+    {
+     "name": "x",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "y",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "radius",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "thickness",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "DrawCircle2D(0.5, 0.5, 0.004, 0xFFFFFFFF)           -- a dot in the middle\nDrawCircle2D(0.5, 0.5, 0.02, 0xFFFFFF80, 2)         -- a ring around it",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#DrawCircle2D"
+  },
+  {
+   "name": "DrawArc",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "Draws a part of a ring for one frame, for round bars: from and to from 0 (top) to 1 (all the way round).",
+   "parameters": [
+    {
+     "name": "x",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "y",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "radius",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "from",
+     "optional": true,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "to",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "thickness",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "local health, max = GetPlayerHealth()\nif health and max > 0 then DrawArc(0.05, 0.9, 0.022, 0, health / max, 0xA8322AFF, 4) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#DrawArc"
+  },
+  {
+   "name": "DrawLine",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "Draws a line between two places in the city for one frame. Walls don't hide it.",
+   "parameters": [
+    {
+     "name": "from",
+     "optional": true,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "to",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "thickness",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "local at = GetPlayerCoordsNow()\nif at then DrawLine(at, vector3(12, 0, 3), 0xE8C880FF, 2) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#DrawLine"
+  },
+  {
+   "name": "DrawText3D",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "Writes at a place in the city for one frame, always readable. Walls don't hide it.",
+   "parameters": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "size",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": true,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "DrawText3D(vector3(12, 0, 5), 'Pawn shop', 0.02, 0xE8C880FF)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#DrawText3D"
+  },
+  {
+   "name": "DrawMarker3D",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "Draws a ring on the ground for one frame.",
+   "parameters": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "radius",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "thickness",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "DrawMarker3D(vector3(12, 0, 3), 2, 0xE8C880A0, 3)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#DrawMarker3D"
+  },
+  {
+   "name": "GetTextWidth",
+   "side": "client script",
+   "category": "Drawing",
+   "description": "How wide DrawText will be, from 0 to 1. A close guess before the text was drawn once.",
+   "parameters": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "size",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "font",
+     "optional": true,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "local w = GetTextWidth('Miagani Island', 0.03, 'title')\nDrawRect(0.5 - w / 2 - 0.01, 0.1, w + 0.02, 0.04, 0x0B0907C0)\nDrawText('Miagani Island', 0.5, 0.105, 0.03, 0xE8DCC0FF, 'center', 'title')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-drawing.html#GetTextWidth"
+  },
+  {
+   "name": "SendNUIMessage",
+   "side": "client script",
+   "category": "Web pages",
+   "description": "Sends data to this resource's page, as its 'message' event.",
+   "parameters": [
+    {
+     "name": "data",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SendNUIMessage({action = 'speed', value = 42})      -- no id: it is this player's page",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-web-pages.html#SendNUIMessage"
+  },
+  {
+   "name": "SetNuiFocus",
+   "side": "client script",
+   "category": "Web pages",
+   "description": "Gives the page keyboard and mouse, or takes them back.",
+   "parameters": [
+    {
+     "name": "focus",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "cursor",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetNuiFocus(true, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-web-pages.html#SetNuiFocus"
+  },
+  {
+   "name": "SetNuiFocusKeepInput",
+   "side": "client script",
+   "category": "Web pages",
+   "description": "With true the game gets the input too while the page has it.",
+   "parameters": [
+    {
+     "name": "keep",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetNuiFocus(true, true)\nSetNuiFocusKeepInput(true)                      -- they can walk while the page is open",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-web-pages.html#SetNuiFocusKeepInput"
+  },
+  {
+   "name": "RegisterNUICallback",
+   "side": "client script",
+   "category": "Web pages",
+   "description": "handler(data, cb) runs when the page calls fetch('https://RESOURCE/name', ...). Call cb(answer) within 15 seconds. It is asked before a server callback with the same name.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "RegisterNUICallback('close', function(data, cb)\n    SetNuiFocus(false, false)\n    cb({})\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-web-pages.html#RegisterNUICallback"
+  },
+  {
+   "name": "AddStateBagChangeHandler",
+   "side": "client script",
+   "category": "State bags",
+   "description": "handler(bag, key, value) after a state changed. key and bag may be nil for all. Bags are 'global', 'player:ID' and 'entity:NUMBER'.",
+   "parameters": [
+    {
+     "name": "key",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "bag",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "AddStateBagChangeHandler('curfew', 'global', function(bag, key, on)\n    if on then ShowTitle('Curfew', 'Go home') end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-state-bags.html#AddStateBagChangeHandler"
+  },
+  {
+   "name": "RemoveStateBagChangeHandler",
+   "side": "client script",
+   "category": "State bags",
+   "description": "Takes it back.",
+   "parameters": [
+    {
+     "name": "number",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "local watching = AddStateBagChangeHandler('curfew', 'global', function() end)\nRemoveStateBagChangeHandler(watching)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/cs-state-bags.html#RemoveStateBagChangeHandler"
   }
  ],
  "events": [
@@ -9531,6 +11534,46 @@
    "desc": "The player got to the marker from `SetPlayerWaypoint`.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerReachedWaypoint"
+  },
+  {
+   "name": "playerStartedTalking",
+   "args": [
+    "id",
+    "mode"
+   ],
+   "desc": "The player speaks into the microphone; mode is talk, whisper, shout or radio. Comes again when the mode changes.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerStartedTalking"
+  },
+  {
+   "name": "playerStoppedTalking",
+   "args": [
+    "id"
+   ],
+   "desc": "They have been silent for a moment, or let go of the key.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerStoppedTalking"
+  },
+  {
+   "name": "nuiReady",
+   "args": [
+    "id",
+    "resource"
+   ],
+   "desc": "That resource's page has loaded in the player's game.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#nuiReady"
+  },
+  {
+   "name": "nuiFailed",
+   "args": [
+    "id",
+    "resource",
+    "reason"
+   ],
+   "desc": "The page can't be shown there: \"page\" (it did not load) or \"browser\" (this PC has no web view).",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#nuiFailed"
   },
   {
    "name": "turfTaken",

@@ -151,7 +151,7 @@ function RemovePlayerMoney(id, account, amount, reason) end
 
 ---Moves money between two players. false if it does not work out for both.
 ---@param from? integer
----@param to any
+---@param to number
 ---@param account string
 ---@param amount integer
 ---@param reason? string
@@ -2240,7 +2240,7 @@ function GetPlayerShotStats(id) end
 ---A place nobody sees: only the events entityEntered and entityLeft, worked out by the server. height is up and down from the coords, 3 metres if you don't say. Counts as a marker.
 ---@param coords vector3
 ---@param radius? number
----@param height any
+---@param height number
 ---@return any # entity
 function CreateWorldZone(coords, radius, height) end
 
@@ -2346,3 +2346,258 @@ function SetVehicleRoutingBucket(vehicle, bucket) end
 ---@param vehicle any
 ---@return number # number
 function GetVehicleRoutingBucket(vehicle) end
+
+---@class promise
+---@field resolve fun(self: promise, value: any)
+---@field reject fun(self: promise, reason: any)
+---@field next fun(self: promise, good: function, bad?: function): promise
+promise = {}
+---@return promise
+function promise.new() end
+
+Citizen = {}
+---Waits until the promise has its value.
+---@param p promise
+---@return any
+function Citizen.Await(p) end
+
+---Values everybody sees; only the server sets them for the others.
+---@type table<string, any>
+GlobalState = {}
+---@param id integer
+---@return {state: table<string, any>}
+function Player(id) end
+
+---@param entity integer
+---@return {state: table<string, any>}
+function Entity(entity) end
+
+---Raises the event in a player's game, in client scripts that called RegisterNetEvent for it. id can be -1 for everyone or a list. false if a player is not in the city.
+---@param event string
+---@param id integer|integer[]
+---@param ... any
+---@return boolean # boolean
+function TriggerClientEvent(event, id, ...) end
+
+---Lets client scripts raise this event here with TriggerServerEvent, and adds the handler if one is given. In the handler the global `source` is the player's number: keep it in a local before any Wait. Check everything a player sends.
+---@param event string
+---@param handler? function
+function RegisterNetEvent(event, handler) end
+
+---The older name of RegisterNetEvent.
+---@param event string
+---@param handler? function
+function RegisterServerEvent(event, handler) end
+
+---true: this is the server. For scripts that run on both sides (shared_scripts).
+---@return boolean # boolean
+function IsDuplicityVersion() end
+
+---handler(bag, key, value) after a state changed, a moment later. key and bag may be nil for all. Bags are 'global', 'player:ID' and 'entity:NUMBER'.
+---@param key any
+---@param bag any
+---@param handler function
+---@return number # number
+function AddStateBagChangeHandler(key, bag, handler) end
+
+---Takes it back.
+---@param number any
+function RemoveStateBagChangeHandler(number) end
+
+---Starts another resource, a moment later. false if there is none with this name.
+---@param name string
+---@return boolean # boolean
+function StartResource(name) end
+
+---Stops a resource, a moment later; also this one.
+---@param name string
+---@return boolean # boolean
+function StopResource(name) end
+
+---Stops and starts it again. If its files have a mistake, it keeps running as it was.
+---@param name string
+---@return boolean # boolean
+function RestartResource(name) end
+
+---Changes a setting while the server runs, for all resources. Not saved. false if the command line set it: that stays.
+---@param name string
+---@param value any
+---@return boolean # boolean
+function SetConvar(name, value) end
+
+---The same, and the players' scripts can read it with GetConvar. In server.cfg: setr NAME VALUE.
+---@param name string
+---@param value any
+---@return boolean # boolean
+function SetConvarReplicated(name, value) end
+
+---Runs a line as if it was typed into the server's console, such as "restart shops" or the name of a command from RegisterCommand (its handler gets the player number 0). false if nobody knows the command.
+---@param line any
+---@return boolean # boolean
+function ExecuteCommand(line) end
+
+---Every command of every resource: {name, resource, help, group, role, permission}.
+---@return table[] # list of commands
+function GetRegisteredCommands() end
+
+---Every resource the server has found: {name, state, version, author, description}. state is as in GetResourceState.
+---@return table[] # list of resources
+function GetResources() end
+
+---What a batmanifest.lua says after that word, your own words included: with `my_setting 'x'` in it, GetResourceMetadata(name, 'my_setting') is 'x'. index counts from 0 when there are several. nil if there is nothing.
+---@param resource any
+---@param word any
+---@param index any
+---@return string # text
+function GetResourceMetadata(resource, word, index) end
+
+---How many there are.
+---@param resource any
+---@param word any
+---@return number # number
+function GetNumResourceMetadata(resource, word) end
+
+---How many players are in the city.
+---@return number # number
+function GetNumPlayers() end
+
+---One of GetPlayerIdentifiers: type is "account" or "accountid". nil for guests.
+---@param id integer|integer[]
+---@param type any
+---@return string # text
+function GetPlayerIdentifierByType(id, type) end
+
+---Everybody in that copy of the city.
+---@param bucket integer
+---@return integer[] # list of ids
+function GetPlayersInBucket(bucket) end
+
+---Bans an account for good and disconnects it. who is a player number or the name of an account, so it works for people who have left too. false for guests: use KickPlayer. For a ban that ends, keep a date yourself and refuse them in playerConnecting.
+---@param who any
+---@param reason? string
+---@return boolean # boolean
+function BanPlayer(who, reason) end
+
+---Lifts a ban, by the name of the account.
+---@param account string
+---@return boolean # boolean
+function UnbanPlayer(account) end
+
+---Neither typed nor spoken words of the player reach anybody for that long, up to 43200 minutes (30 days), and also after they come back. 0 ends it.
+---@param id integer|integer[]
+---@param minutes any
+---@return boolean # boolean
+function MutePlayer(id, minutes) end
+
+---Tunes the player's radio (the Crew radio mode of the voice key): everybody on the same channel hears them, wherever they are. channel is a text or a number of yours, such as "gcpd" or 91. nil: the radio reaches their crew again, as without scripts.
+---@param id integer|integer[]
+---@param channel any
+---@return boolean # boolean
+function SetPlayerRadioChannel(id, channel) end
+
+---That channel, or nil.
+---@param id integer|integer[]
+---@return string # text
+function GetPlayerRadioChannel(id) end
+
+---Puts the player into a call, for phones, intercoms or conferences: all with the same call hear each other from anywhere, without a special key, while others hear nothing of it. nil hangs up. People standing next to them don't hear them by ear while they are in the same call, but through it.
+---@param id integer|integer[]
+---@param call any
+---@return boolean # boolean
+function SetPlayerVoiceCall(id, call) end
+
+---That call, or nil.
+---@param id integer|integer[]
+---@return string # text
+function GetPlayerVoiceCall(id) end
+
+---How far the player's normal talking carries, 1 to 50 metres; for a megaphone or a gag. Whispering (4 m) and shouting (50 m) stay as they are. nil: the usual 20 metres.
+---@param id integer|integer[]
+---@param metres any
+---@return boolean # boolean
+function SetPlayerVoiceRange(id, metres) end
+
+---Nobody hears the player's voice any more, on no channel. Typing still works; staff mute both with /mute.
+---@param id integer|integer[]
+---@param muted any
+---@return boolean # boolean
+function SetPlayerVoiceMuted(id, muted) end
+
+---Whether a script did that.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsPlayerVoiceMuted(id) end
+
+---With false the first player never hears the voice of the second, on any way. true takes it back.
+---@param listener any
+---@param speaker any
+---@param hears any
+---@return boolean # boolean
+function SetPlayerHearsPlayer(listener, speaker, hears) end
+
+---Whether the player talks right now, and how: talk, whisper, shout or radio.
+---@param id integer|integer[]
+---@return boolean # boolean
+---@return any # mode
+function IsPlayerTalking(id) end
+
+---Starts a crew with that player as its boss, free of charge. The name has 3 to 24 letters, the tag 2 to 4. nil and the reason if it can't be, for example because the name is taken.
+---@param id integer|integer[]
+---@param name string
+---@param tag any
+---@return table? # crew
+---@return string? # reason
+function CreateCrew(id, name, tag) end
+
+---Ends a crew. Its turf is nobody's again and its vault is gone: pay it out first if somebody should have it.
+---@param crew any
+---@return boolean # boolean
+function DisbandCrew(crew) end
+
+---Gives a crew another name and tag.
+---@param crew any
+---@param name string
+---@param tag any
+---@return boolean # boolean
+---@return string? # reason
+function SetCrewName(crew, name, tag) end
+
+---Puts a player into a crew without an invitation. rank is member (as when left out), officer or boss; a new boss makes the old one an officer. A character is in one crew at a time.
+---@param crew any
+---@param id integer|integer[]
+---@param rank any
+---@return boolean # boolean
+---@return string? # reason
+function AddCrewMember(crew, id, rank) end
+
+---Takes a character out of a crew, also one who is away. character is the number from the crew's members. If it was the boss, the next in rank takes over; after the last member the crew ends.
+---@param crew any
+---@param character any
+---@return boolean # boolean
+function RemoveCrewMember(crew, character) end
+
+---member, officer or boss. A crew always has one boss: to replace them, make somebody else boss.
+---@param crew any
+---@param character any
+---@param rank any
+---@return boolean # boolean
+function SetCrewMemberRank(crew, character, rank) end
+
+---Makes a zone crews can take, saved for good. radius is 10 to 500 metres; zones can't overlap.
+---@param name string
+---@param coords vector3
+---@param radius? number
+---@return any # zone
+---@return string? # reason
+function CreateTurf(name, coords, radius) end
+
+---Takes a zone off the map for good.
+---@param zone any
+---@return boolean # boolean
+function RemoveTurf(zone) end
+
+---Gives a zone to a crew, or to nobody with nil. Doesn't raise turfTaken.
+---@param zone any
+---@param crew any
+---@return boolean # boolean
+function SetTurfOwner(zone, crew) end
