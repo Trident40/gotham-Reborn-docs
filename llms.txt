@@ -21,6 +21,7 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Guns and shooting](https://trident40.github.io/gotham-Reborn-docs/guides/guns.html): Make your own guns, sell them, count every round and decide where nobody shoots.
 - [Cars and trucks](https://trident40.github.io/gotham-Reborn-docs/guides/cars.html): Put cars, vans, trucks, tanks and a drone on the street for everybody. Lock them, sell them, wreck them, repair them.
 - [Voice](https://trident40.github.io/gotham-Reborn-docs/guides/voice.html): Voice chat is built in. Give people radios, phones and megaphones, or take their voice away.
+- [Web page parts](https://trident40.github.io/gotham-Reborn-docs/guides/ui-parts.html): Menus, forms, wheels, notices and skill checks in one line of Lua each. You write no HTML.
 - [Web pages (NUI)](https://trident40.github.io/gotham-Reborn-docs/guides/web-pages.html): Show your own HTML over the game, from a small HUD to a whole phone.
 - [Your own HUD](https://trident40.github.io/gotham-Reborn-docs/guides/custom-hud.html): Hide, move, shrink or fade every part of our HUD, or replace all of it with your own web page.
 - [The page kit](https://trident40.github.io/gotham-Reborn-docs/guides/page-kit.html): Paper, leather, brass, icons, sounds and controls, so your page looks like the rest of Gotham.

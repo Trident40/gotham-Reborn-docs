@@ -971,7 +971,7 @@ function SetVehicleMaxSpeed(vehicle, kmh) end
 ---@return boolean # boolean
 function SetVehiclePower(vehicle, times) end
 
----Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', 'pistol', 'shotgun', 'sniper', or 'Package:Path.Of.Mesh'; experimental, a game that can't load it shows the rifle), scale (1), offset ({0, 0, 0}, moves the model in the hand: metres along the barrel, sideways, up), animations (true; false = the player's own character does not aim and reload with the thugs' movements, experimental). It stays when the resource stops.
+---Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), legshot (1 times), vehicleDamage (1 times), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), ammo (a name such as '9mm': guns with the same one share their rounds outside the magazines), reload (2.2 seconds), spread (1 degree while aiming, hipSpread times that without), hipSpread (2.5), recoil (0; degrees the view goes up with each shot, experimental), silent (false), fromVehicle (true, where SetVehicleShooting allows it), pellets (1 to 12), model ('rifle', 'pistol', 'shotgun', 'sniper', or 'Package:Path.Of.Mesh'; experimental, a game that can't load it shows the rifle), scale (1), offset ({0, 0, 0}, moves the model in the hand: metres along the barrel, sideways, up), animations (true; false = the player's own character does not aim and reload with the thugs' movements, experimental). It stays when the resource stops.
 ---@param name string
 ---@param options table|boolean|nil
 ---@return boolean # boolean
@@ -982,7 +982,7 @@ function RegisterWeapon(name, options) end
 ---@return boolean # boolean
 function UnregisterWeapon(name) end
 
----Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale, offset, animations}.
+---Every kind: {name, label, damage, headshot, legshot, vehicleDamage, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, ammo, reload, spread, hipSpread, recoil, pellets, silent, fromVehicle, model, scale, offset, animations}.
 ---@return table[] # list of weapons
 function GetWeapons() end
 
@@ -993,7 +993,7 @@ function GetWeapons() end
 ---@return boolean # boolean
 function GiveWeapon(id, weapon, ammo) end
 
----Takes a gun and its ammo away.
+---Takes a gun and its ammo away, and what was on it. Rounds of a shared type of ammo stay with the player.
 ---@param id integer|integer[]
 ---@param weapon any
 ---@return boolean # boolean
@@ -2128,106 +2128,6 @@ function SetBatmobileCockpit(id, open) end
 ---@return boolean sent
 function SetBatmobilePower(id, endless) end
 
----Decides what the character creator asks and offers, all in one table: title, intro, fields, labels, steps, birthYears, height, backstory, faces, maxCharacters, crews, districts, trades. What you leave out stays as it is without scripts. The server enforces the rules too. They end when this resource stops. Every key is explained in [character-creator.md](character-creator.md).
----@param rules any
-function SetCreatorRules(rules) end
-
----The rules in force right now, in the form SetCreatorRules takes, with everything filled in.
----@return any # table
-function GetCreatorRules() end
-
----Back to the creator the server has without scripts.
-function ResetCreatorRules() end
-
----Every look there is: {look, group, players, face}. players: whether normal players may wear it on this server. face: whether its head can be used for other looks.
----@return table[] # list of looks
-function GetLooks() end
-
----true: after signing in, players see this resource's web page (ui_page) instead of our character list and creator. Fill it in the event characterSelect. Our own screens come back by themselves for a player whose game can't show the page, and for everybody when this resource stops. Signing in is never part of the page.
----@param on any
-function SetCreatorPage(on) end
-
----The characters of a player who has signed in but is not in the city yet. Each one: {character, first, last, birth = {year, month, day}, height, hometown, backstory, district, districtName, trade, tradeName, look, head, cash, bank, job, created, lastPlayed}. nil for anybody else.
----@param id integer|integer[]
----@return table[] # list of characters
-function GetPlayerCharacters(id) end
-
----The same for the character a player is in the city with: birth, height, hometown, backstory, district, trade. cash, bank and job are those from the moment they came in; use GetPlayerMoney and GetPlayerJob. nil for guests.
----@param id integer|integer[]
----@return any # character
-function GetPlayerCharacterInfo(id) end
-
----Makes a character for a player who is at the character screen, by the same rules as the creator. character: {first, last, birth = '1950-12-31' or {year, month, day}, height, hometown, backstory, district, trade, look, head}, with the keys of the district and the trade. Gives the character's number, or nil and the reason. Waits for the database.
----@param id integer|integer[]
----@param character any
----@return number # number
----@return string? # reason
-function CreateCharacter(id, character) end
-
----Sends a player from the character screen into the city as one of their own characters. The page is closed. Waits for the database.
----@param id integer|integer[]
----@param character any
----@return boolean # boolean
----@return string? # reason
-function SelectCharacter(id, character) end
-
----Deletes one of the player's own characters, for good as far as the player can tell; the row stays in the database. Only while they are at the character screen. Waits for the database.
----@param id integer|integer[]
----@param character any
----@return boolean # boolean
----@return string? # reason
-function DeleteCharacter(id, character) end
-
----Changes the saved look of one of the player's own characters, by the rules of the creator. Only while they are at the character screen; SetPlayerLook is for players in the city. Waits for the database.
----@param id integer|integer[]
----@param character any
----@param look string
----@param head? string
----@return boolean # boolean
----@return string? # reason
-function SetCharacterLook(id, character, look, head) end
-
----Shows a look on the player's body while your page is up instead of the creator. Nothing is saved.
----@param id integer|integer[]
----@param look string
----@param head? string
----@return boolean # boolean
----@return string? # reason
-function PreviewLook(id, look, head) end
-
----Hides, moves, resizes or fades one part of our HUD: status, wanted, compass, names, waypoint, notifications, title, phone, chat, voice, speakers or turf. x and y move it, in screen heights (0.1 = a tenth). What you leave out stays. id -1 = everyone, also those who join later. Guide: custom-hud.md.
----@param id integer|integer[]
----@param part any
----@param _visible__x__y__scale__opacity_ any
-function SetHudPart(id, part, _visible__x__y__scale__opacity_) end
-
----Hides several parts: a list of names, or "all". Hidden phone: /phone raises the event hudPhone(id) instead, so you can open your own.
----@param id integer|integer[]
----@param parts any
-function HideHudParts(id, parts) end
-
----Takes back what this resource did to our HUD; parts may be left out for all. Happens by itself when the resource stops.
----@param id integer|integer[]
----@param parts any
-function ResetHud(id, parts) end
-
----Every part as {name, about, visible, x, y, scale, opacity}, as all resources together left it for this player. Without an id: as built.
----@param id integer|integer[]
----@return table[] # list of parts
-function GetHudParts(id) end
-
----Sends live values to this resource's page as window messages {type = "hud", cash, coords, players, ...}, straight from the player's game. on = true, false, or {rate = 1 to 30 a second, groups = {"money", "character", "position", "voice", "players", "waypoint", "turf"}}.
----@param id integer|integer[]
----@param on any
-function SetHudFeed(id, on) end
-
----The page also gets where this place is on the player's screen, as points[name], to hang something there. range in metres, left out = from anywhere; no coords = take it away. Needs SetHudFeed.
----@param id integer|integer[]
----@param name string
----@param coords vector3
----@param range any
-function SetHudPoint(id, name, coords, range) end
-
 ---A place nobody sees: only the events entityEntered and entityLeft, worked out by the server. height is up and down from the coords, 3 metres if you don't say. Counts as a marker.
 ---@param coords vector3
 ---@param radius? number
@@ -2351,6 +2251,106 @@ function IsSystemEnabled(system) end
 ---@param rules any
 function SetCrewRules(rules) end
 
+---Decides what the character creator asks and offers, all in one table: title, intro, fields, labels, steps, birthYears, height, backstory, faces, maxCharacters, crews, districts, trades. What you leave out stays as it is without scripts. The server enforces the rules too. They end when this resource stops. Every key is explained in [character-creator.md](character-creator.md).
+---@param rules any
+function SetCreatorRules(rules) end
+
+---The rules in force right now, in the form SetCreatorRules takes, with everything filled in.
+---@return any # table
+function GetCreatorRules() end
+
+---Back to the creator the server has without scripts.
+function ResetCreatorRules() end
+
+---Every look there is: {look, group, players, face}. players: whether normal players may wear it on this server. face: whether its head can be used for other looks.
+---@return table[] # list of looks
+function GetLooks() end
+
+---true: after signing in, players see this resource's web page (ui_page) instead of our character list and creator. Fill it in the event characterSelect. Our own screens come back by themselves for a player whose game can't show the page, and for everybody when this resource stops. Signing in is never part of the page.
+---@param on any
+function SetCreatorPage(on) end
+
+---The characters of a player who has signed in but is not in the city yet. Each one: {character, first, last, birth = {year, month, day}, height, hometown, backstory, district, districtName, trade, tradeName, look, head, cash, bank, job, created, lastPlayed}. nil for anybody else.
+---@param id integer|integer[]
+---@return table[] # list of characters
+function GetPlayerCharacters(id) end
+
+---The same for the character a player is in the city with: birth, height, hometown, backstory, district, trade. cash, bank and job are those from the moment they came in; use GetPlayerMoney and GetPlayerJob. nil for guests.
+---@param id integer|integer[]
+---@return any # character
+function GetPlayerCharacterInfo(id) end
+
+---Makes a character for a player who is at the character screen, by the same rules as the creator. character: {first, last, birth = '1950-12-31' or {year, month, day}, height, hometown, backstory, district, trade, look, head}, with the keys of the district and the trade. Gives the character's number, or nil and the reason. Waits for the database.
+---@param id integer|integer[]
+---@param character any
+---@return number # number
+---@return string? # reason
+function CreateCharacter(id, character) end
+
+---Sends a player from the character screen into the city as one of their own characters. The page is closed. Waits for the database.
+---@param id integer|integer[]
+---@param character any
+---@return boolean # boolean
+---@return string? # reason
+function SelectCharacter(id, character) end
+
+---Deletes one of the player's own characters, for good as far as the player can tell; the row stays in the database. Only while they are at the character screen. Waits for the database.
+---@param id integer|integer[]
+---@param character any
+---@return boolean # boolean
+---@return string? # reason
+function DeleteCharacter(id, character) end
+
+---Changes the saved look of one of the player's own characters, by the rules of the creator. Only while they are at the character screen; SetPlayerLook is for players in the city. Waits for the database.
+---@param id integer|integer[]
+---@param character any
+---@param look string
+---@param head? string
+---@return boolean # boolean
+---@return string? # reason
+function SetCharacterLook(id, character, look, head) end
+
+---Shows a look on the player's body while your page is up instead of the creator. Nothing is saved.
+---@param id integer|integer[]
+---@param look string
+---@param head? string
+---@return boolean # boolean
+---@return string? # reason
+function PreviewLook(id, look, head) end
+
+---Hides, moves, resizes or fades one part of our HUD: status, wanted, compass, names, waypoint, notifications, title, phone, chat, voice, speakers or turf. x and y move it, in screen heights (0.1 = a tenth). What you leave out stays. id -1 = everyone, also those who join later. Guide: custom-hud.md.
+---@param id integer|integer[]
+---@param part any
+---@param _visible__x__y__scale__opacity_ any
+function SetHudPart(id, part, _visible__x__y__scale__opacity_) end
+
+---Hides several parts: a list of names, or "all". Hidden phone: /phone raises the event hudPhone(id) instead, so you can open your own.
+---@param id integer|integer[]
+---@param parts any
+function HideHudParts(id, parts) end
+
+---Takes back what this resource did to our HUD; parts may be left out for all. Happens by itself when the resource stops.
+---@param id integer|integer[]
+---@param parts any
+function ResetHud(id, parts) end
+
+---Every part as {name, about, visible, x, y, scale, opacity}, as all resources together left it for this player. Without an id: as built.
+---@param id integer|integer[]
+---@return table[] # list of parts
+function GetHudParts(id) end
+
+---Sends live values to this resource's page as window messages {type = "hud", cash, coords, players, ...}, straight from the player's game. on = true, false, or {rate = 1 to 30 a second, groups = {"money", "character", "position", "voice", "players", "waypoint", "turf"}}.
+---@param id integer|integer[]
+---@param on any
+function SetHudFeed(id, on) end
+
+---The page also gets where this place is on the player's screen, as points[name], to hang something there. range in metres, left out = from anywhere; no coords = take it away. Needs SetHudFeed.
+---@param id integer|integer[]
+---@param name string
+---@param coords vector3
+---@param range any
+function SetHudPoint(id, name, coords, range) end
+
 ---Writes on our plate in the top right corner whatever your server is about: big = the large text ("$415", "82 HP"), side = beside it, line = under it, icon = a name from ui-kit.md, stars = 0 to 5 under the plate. All of it optional; each call replaces the one before. Without a table: no plate. Nobody has one until a script sets it. id -1 = everyone, also those who join later.
 ---@param id integer|integer[]
 ---@param _big__side__line__icon__stars_ any
@@ -2465,6 +2465,108 @@ function SendNuiMessage(id, json) end
 ---@param name string
 ---@param handler function
 function RegisterNuiCallback(name, handler) end
+
+---Whether they reload right now.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsPlayerReloading(id) end
+
+---Makes them reload the gun in their hand. false if the magazine is full, there are no rounds, or they reload already.
+---@param id integer|integer[]
+---@return boolean # boolean
+function ReloadPlayerWeapon(id) end
+
+---Who may shoot from vehicles on this server: 'off' (at first), 'passengers' or 'everyone'. server.cfg: gun_from_vehicles 0, 1 or 2. Experimental: others see neither the gun nor the flash.
+---@param who any
+---@return boolean # boolean
+function SetVehicleShooting(who) end
+
+---true = reloading costs them no rounds; with noReload the magazine never gets empty either. Lasts until they leave.
+---@param id integer|integer[]
+---@param on any
+---@param noReload any
+---@return boolean # boolean
+function SetPlayerInfiniteAmmo(id, on, noReload) end
+
+---Times the damage this player does with guns, 0 to 100. 1 = normal. Lasts until they leave.
+---@param id integer|integer[]
+---@param factor any
+---@return boolean # boolean
+function SetPlayerWeaponDamageModifier(id, factor) end
+
+---Times the damage guns do to this player: 0.5 = half, for example with body armour. Lasts until they leave.
+---@param id integer|integer[]
+---@param factor any
+---@return boolean # boolean
+function SetPlayerWeaponDefenseModifier(id, factor) end
+
+---Rounds of a shared type of ammo (RegisterWeapon: ammo) outside the magazines, also without a gun for them. nil if the player has left.
+---@param id integer|integer[]
+---@param ammo any
+---@return number # number
+function GetPlayerAmmo(id, ammo) end
+
+---Sets them, up to the highest maxAmmo of the guns that use this type. false if no gun does.
+---@param id integer|integer[]
+---@param ammo any
+---@param rounds any
+---@return boolean # boolean
+function SetPlayerAmmo(id, ammo, rounds) end
+
+---Adds rounds of a shared type.
+---@param id integer|integer[]
+---@param ammo any
+---@param rounds any
+---@return boolean # boolean
+function AddPlayerAmmo(id, ammo, rounds) end
+
+---Makes something that can be put on a gun, or changes it for everybody who has it. options, all optional: label, weapons (a list of the guns it fits, none = all), silent (true = others don't hear the shots), and numbers that are times the gun's own: damage, range, spread, hipSpread, recoil, reload, magazine. It changes how the gun works, not how it looks: the game has no models for this.
+---@param name string
+---@param options table|boolean|nil
+---@return boolean # boolean
+function RegisterWeaponComponent(name, options) end
+
+---Removes a component, also from every gun.
+---@param name string
+---@return boolean # boolean
+function UnregisterWeaponComponent(name) end
+
+---Every component: {name, label, weapons, silent, damage, range, spread, hipSpread, recoil, reload, magazine}.
+---@return table[] # list of components
+function GetWeaponComponents() end
+
+---Puts a component on a gun they carry. false if they don't carry it, the component does not fit, or it is on already. Gone with the gun.
+---@param id integer|integer[]
+---@param weapon any
+---@param component any
+---@return boolean # boolean
+function GiveWeaponComponent(id, weapon, component) end
+
+---Takes it off.
+---@param id integer|integer[]
+---@param weapon any
+---@param component any
+---@return boolean # boolean
+function RemoveWeaponComponent(id, weapon, component) end
+
+---Whether it is on their gun.
+---@param id integer|integer[]
+---@param weapon any
+---@param component any
+---@return boolean # boolean
+function HasWeaponComponent(id, weapon, component) end
+
+---What is on their gun.
+---@param id integer|integer[]
+---@param weapon any
+---@return table[] # list of names
+function GetPlayerWeaponComponents(id, weapon) end
+
+---Their gun with everything that is on it, as in GetWeapons.
+---@param id integer|integer[]
+---@param weapon any
+---@return any # weapon
+function GetPlayerWeaponStats(id, weapon) end
 
 ---What the server counted since they joined: {shots, hits, headshots, walls, disputed, refused}. walls = hits other players' games saw a wall in front of; disputed = only the one who was hit says so; refused = shots that could not be true. For staff to judge, not proof. nil if the player has left.
 ---@param id integer|integer[]

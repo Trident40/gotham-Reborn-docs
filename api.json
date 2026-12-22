@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 12:26 PM Sydney time",
+ "built": "22 December 2026, 12:29 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -4776,7 +4776,7 @@
    "name": "RegisterWeapon",
    "side": "server",
    "category": "Weapons",
-   "description": "Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', 'pistol', 'shotgun', 'sniper', or 'Package:Path.Of.Mesh'; experimental, a game that can't load it shows the rifle), scale (1), offset ({0, 0, 0}, moves the model in the hand: metres along the barrel, sideways, up), animations (true; false = the player's own character does not aim and reload with the thugs' movements, experimental). It stays when the resource stops.",
+   "description": "Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), legshot (1 times), vehicleDamage (1 times), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), ammo (a name such as '9mm': guns with the same one share their rounds outside the magazines), reload (2.2 seconds), spread (1 degree while aiming, hipSpread times that without), hipSpread (2.5), recoil (0; degrees the view goes up with each shot, experimental), silent (false), fromVehicle (true, where SetVehicleShooting allows it), pellets (1 to 12), model ('rifle', 'pistol', 'shotgun', 'sniper', or 'Package:Path.Of.Mesh'; experimental, a game that can't load it shows the rifle), scale (1), offset ({0, 0, 0}, moves the model in the hand: metres along the barrel, sideways, up), animations (true; false = the player's own character does not aim and reload with the thugs' movements, experimental). It stays when the resource stops.",
    "parameters": [
     {
      "name": "name",
@@ -4818,7 +4818,7 @@
    "name": "GetWeapons",
    "side": "server",
    "category": "Weapons",
-   "description": "Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale, offset, animations}.",
+   "description": "Every kind: {name, label, damage, headshot, legshot, vehicleDamage, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, ammo, reload, spread, hipSpread, recoil, pellets, silent, fromVehicle, model, scale, offset, animations}.",
    "parameters": [],
    "returns": "list of weapons",
    "state": null,
@@ -4859,7 +4859,7 @@
    "name": "RemoveWeapon",
    "side": "server",
    "category": "Weapons",
-   "description": "Takes a gun and its ammo away.",
+   "description": "Takes a gun and its ammo away, and what was on it. Rounds of a shared type of ammo stay with the player.",
    "parameters": [
     {
      "name": "id",
@@ -5130,6 +5130,413 @@
    "state": null,
    "example": "local far = GetPlayerDistance(robber, id)\nif IsPlayerAiming(robber) and far and far < 5 then ShowHelpText(id, 'Hands up!') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#IsPlayerAiming"
+  },
+  {
+   "name": "IsPlayerReloading",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Whether they reload right now.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if IsPlayerReloading(robber) then NotifyPlayer(id, 'Now! He is reloading!') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#IsPlayerReloading"
+  },
+  {
+   "name": "ReloadPlayerWeapon",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Makes them reload the gun in their hand. false if the magazine is full, there are no rounds, or they reload already.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "ReloadPlayerWeapon(id)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#ReloadPlayerWeapon"
+  },
+  {
+   "name": "SetVehicleShooting",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Who may shoot from vehicles on this server: 'off' (at first), 'passengers' or 'everyone'. server.cfg: gun_from_vehicles 0, 1 or 2. Experimental: others see neither the gun nor the flash.",
+   "parameters": [
+    {
+     "name": "who",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleShooting('passengers')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#SetVehicleShooting"
+  },
+  {
+   "name": "SetPlayerInfiniteAmmo",
+   "side": "server",
+   "category": "Weapons",
+   "description": "true = reloading costs them no rounds; with noReload the magazine never gets empty either. Lasts until they leave.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "noReload",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerInfiniteAmmo(id, true)                 -- on the training range",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#SetPlayerInfiniteAmmo"
+  },
+  {
+   "name": "SetPlayerWeaponDamageModifier",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Times the damage this player does with guns, 0 to 100. 1 = normal. Lasts until they leave.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "factor",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerWeaponDamageModifier(id, 1.5)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#SetPlayerWeaponDamageModifier"
+  },
+  {
+   "name": "SetPlayerWeaponDefenseModifier",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Times the damage guns do to this player: 0.5 = half, for example with body armour. Lasts until they leave.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "factor",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerWeaponDefenseModifier(id, 0.5)         -- body armour",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#SetPlayerWeaponDefenseModifier"
+  },
+  {
+   "name": "GetPlayerAmmo",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Rounds of a shared type of ammo (RegisterWeapon: ammo) outside the magazines, also without a gun for them. nil if the player has left.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "ammo",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "NotifyPlayer(id, (GetPlayerAmmo(id, '9mm') or 0) .. ' rounds left.')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GetPlayerAmmo"
+  },
+  {
+   "name": "SetPlayerAmmo",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Sets them, up to the highest maxAmmo of the guns that use this type. false if no gun does.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "ammo",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "rounds",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerAmmo(id, '9mm', 0)                     -- hand over your rounds",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#SetPlayerAmmo"
+  },
+  {
+   "name": "AddPlayerAmmo",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Adds rounds of a shared type.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "ammo",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "rounds",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "AddPlayerAmmo(id, '9mm', 30)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#AddPlayerAmmo"
+  },
+  {
+   "name": "RegisterWeaponComponent",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Makes something that can be put on a gun, or changes it for everybody who has it. options, all optional: label, weapons (a list of the guns it fits, none = all), silent (true = others don't hear the shots), and numbers that are times the gun's own: damage, range, spread, hipSpread, recoil, reload, magazine. It changes how the gun works, not how it looks: the game has no models for this.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "options",
+     "optional": false,
+     "type": "table|boolean|nil",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RegisterWeaponComponent('drum', {label = 'Drum magazine', weapons = {'tommy'}, magazine = 2, reload = 1.4})",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#RegisterWeaponComponent"
+  },
+  {
+   "name": "UnregisterWeaponComponent",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Removes a component, also from every gun.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "UnregisterWeaponComponent('drum')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#UnregisterWeaponComponent"
+  },
+  {
+   "name": "GetWeaponComponents",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Every component: {name, label, weapons, silent, damage, range, spread, hipSpread, recoil, reload, magazine}.",
+   "parameters": [],
+   "returns": "list of components",
+   "state": null,
+   "example": "for _, c in ipairs(GetWeaponComponents()) do print(c.name, c.label) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GetWeaponComponents"
+  },
+  {
+   "name": "GiveWeaponComponent",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Puts a component on a gun they carry. false if they don't carry it, the component does not fit, or it is on already. Gone with the gun.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "component",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not GiveWeaponComponent(id, 'tommy', 'drum') then NotifyPlayer(id, 'It does not fit.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GiveWeaponComponent"
+  },
+  {
+   "name": "RemoveWeaponComponent",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Takes it off.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "component",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RemoveWeaponComponent(id, 'tommy', 'drum')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#RemoveWeaponComponent"
+  },
+  {
+   "name": "HasWeaponComponent",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Whether it is on their gun.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "component",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if HasWeaponComponent(id, 'tommy', 'drum') then print('that will be loud') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#HasWeaponComponent"
+  },
+  {
+   "name": "GetPlayerWeaponComponents",
+   "side": "server",
+   "category": "Weapons",
+   "description": "What is on their gun.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "list of names",
+   "state": null,
+   "example": "for _, name in ipairs(GetPlayerWeaponComponents(id, 'tommy') or {}) do print(name) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GetPlayerWeaponComponents"
+  },
+  {
+   "name": "GetPlayerWeaponStats",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Their gun with everything that is on it, as in GetWeapons.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "weapon",
+   "state": null,
+   "example": "local gun = GetPlayerWeaponStats(id, 'tommy')\nif gun then print(gun.magazine, gun.damage) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GetPlayerWeaponStats"
   },
   {
    "name": "GetPlayerShotStats",
@@ -11707,7 +12114,7 @@
     "points",
     "health"
    ],
-   "desc": "A vehicle crashed into something; id is the driver, or nil. health is what is left of 1000.",
+   "desc": "A vehicle crashed into something or was shot; id is the driver or the shooter, or nil. health is what is left of 1000.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#vehicleDamaged"
   },
@@ -11728,9 +12135,10 @@
     "target",
     "weapon",
     "damage",
-    "headshot"
+    "headshot",
+    "part"
    ],
-   "desc": "A shot hit a player and the server believes it. `CancelEvent()` and it does nothing. Afterwards comes playerHitPlayer with \"gun\", where your script takes the health.",
+   "desc": "A shot hit a player and the server believes it. `CancelEvent()` and it does nothing. part = \"head\", \"torso\" or \"legs\", from the height of the hit. Afterwards comes playerHitPlayer with \"gun\", where your script takes the health.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerShotPlayer"
   },
@@ -11741,22 +12149,72 @@
     "entity",
     "weapon",
     "damage",
-    "headshot"
+    "headshot",
+    "part"
    ],
    "desc": "The same for a shared person made with `CreateWorldNpc`.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerShotEntity"
   },
   {
+   "name": "playerShotObject",
+   "args": [
+    "id",
+    "entity",
+    "weapon",
+    "damage",
+    "coords"
+   ],
+   "desc": "A shot hit an object made with `CreateWorldObject`, at coords. Objects have no health of their own. Experimental.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerShotObject"
+  },
+  {
+   "name": "playerShotVehicle",
+   "args": [
+    "id",
+    "vehicle",
+    "weapon",
+    "damage",
+    "coords"
+   ],
+   "desc": "A shot hit a shared vehicle. `CancelEvent()` and it is not damaged; otherwise vehicleDamaged follows. Experimental.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerShotVehicle"
+  },
+  {
    "name": "weaponFired",
    "args": [
     "id",
     "weapon",
-    "coords"
+    "coords",
+    "impact",
+    "silent"
    ],
-   "desc": "A player fired. Comes for every shot, so keep it short.",
+   "desc": "A player fired from coords; impact is where the bullet stopped. Comes for every shot, so keep it short.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#weaponFired"
+  },
+  {
+   "name": "playerAiming",
+   "args": [
+    "id",
+    "on"
+   ],
+   "desc": "They begin or stop aiming.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerAiming"
+  },
+  {
+   "name": "weaponReloading",
+   "args": [
+    "id",
+    "weapon",
+    "seconds"
+   ],
+   "desc": "Reloading begins; weaponReloaded comes when it is done.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#weaponReloading"
   },
   {
    "name": "weaponChanged",
