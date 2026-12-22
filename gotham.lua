@@ -2163,7 +2163,7 @@ function LightningStrikeAt(id, position) end
 ---@return boolean? raining
 function IsRaining(id, position) end
 
----Lists doors near the player, one per line: x y z, locked or unlocked, usable or off, opens or fixed. Waits for the player's game.
+---Lists doors near the player, one per line: x y z in metres, locked or unlocked, usable or off, opens or fixed. Waits for the player's game.
 ---@param id integer
 ---@param range? number metres
 ---@return string? doors

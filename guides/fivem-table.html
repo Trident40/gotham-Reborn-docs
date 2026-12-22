@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FiveM, point by point | Gotham Reborn docs</title>
+<meta name="description" content="What you can do there, what it is called here, and what this game can&#x27;t do.">
+<meta property="og:title" content="FiveM, point by point"><meta property="og:description" content="What you can do there, what it is called here, and what this game can&#x27;t do."><meta property="og:image" content="https://trident40.github.io/gotham-Reborn-docs/assets/img/card.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/PlayfairDisplaySC-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=12221313">
+<script>try{const t=localStorage.getItem('gr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../assets/site.js?v=12221313"></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<button class="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="All pages"><i></i><i></i><i></i></button>
+<a class="brand" href="../index.html"><b>Gotham</b> <em>Reborn</em></a>
+<nav aria-label="Main"><a href="../guides/first-resource.html" aria-current=true>Guides</a><a href="../server/index.html">Server API</a><a href="../client/index.html">Client API</a><a href="../examples/index.html">Examples</a><a href="../whats-new.html">What&#x27;s new</a></nav>
+<button class="find" type="button"><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme" type="button" aria-label="Switch between night and paper" title="Night or paper"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.4v15.2a7.6 7.6 0 0 1 0-15.2Z"/></svg></button>
+</header>
+<nav class="side" id="side" aria-label="All pages"><details open><summary>Start</summary><ul><li><a href="../guides/first-resource.html">Your first resource</a></li><li><a href="../guides/how-it-works.html">How scripting works</a></li><li><a href="../guides/server.html">Running a server</a></li><li><a href="../guides/admin-panel.html">The admin panel</a></li><li><a href="../guides/community-servers.html">What your players see</a></li><li><a href="../guides/fivem.html">Coming from FiveM</a></li><li><a href="../guides/fivem-table.html" aria-current=page>FiveM, point by point</a></li></ul></details><details open><summary>Write scripts</summary><ul><li><a href="../guides/resources.html">Resources and the manifest</a></li><li><a href="../guides/client-scripts.html">Client scripts</a></li><li><a href="../guides/commands.html">Commands and permissions</a></li><li><a href="../guides/events.html">Events and exports</a></li><li><a href="../guides/saving.html">Saving things</a></li><li><a href="../guides/joining.html">Who may join</a></li><li><a href="../guides/web-requests.html">Web requests</a></li><li><a href="../guides/safety.html">Never trust the player&#x27;s PC</a></li><li><a href="../guides/testing.html">Testing and finding errors</a></li></ul></details><details><summary>In the city</summary><ul><li><a href="../guides/player-game.html">The player&#x27;s game</a></li><li><a href="../guides/show-the-way.html">Markers, prompts and the way there</a></li><li><a href="../guides/cameras.html">Cameras and the picture</a></li><li><a href="../guides/people.html">People who do something</a></li><li><a href="../guides/world.html">Things everybody sees</a></li><li><a href="../guides/systems.html">Money, jobs, stars and crews</a></li><li><a href="../guides/fights.html">Fights and abilities</a></li><li><a href="../guides/guns.html">Guns and shooting</a></li><li><a href="../guides/cars.html">Cars and trucks</a></li><li><a href="../guides/voice.html">Voice</a></li></ul></details><details><summary>On the screen</summary><ul><li><a href="../guides/windows.html">Menus, forms and talk</a></li><li><a href="../guides/ui-parts.html">Web page parts</a></li><li><a href="../guides/web-pages.html">Web pages (NUI)</a></li><li><a href="../guides/custom-hud.html">Your own HUD</a></li><li><a href="../guides/page-kit.html">The page kit</a></li><li><a href="../guides/character-creator.html">The character creator</a></li></ul></details><details><summary>Server API</summary><ul><li><a href="../server/index.html">Overview</a></li><li><a href="../server/players.html">Players</a></li><li><a href="../server/saved-data.html">Saved data</a></li><li><a href="../server/chat-and-hud.html">Chat and HUD</a></li><li><a href="../server/places.html">Places</a></li><li><a href="../server/commands-and-events.html">Commands and events</a></li><li><a href="../server/web-pages.html">Web pages</a></li><li><a href="../server/the-player-s-game.html">The player&#x27;s game</a></li><li><a href="../server/time-and-threads.html">Time and threads</a></li><li><a href="../server/server.html">Server</a></li><li><a href="../server/own-database.html">Own database</a></li><li><a href="../server/permissions.html">Permissions</a></li><li><a href="../server/shared-entities.html">Shared entities</a></li><li><a href="../server/city.html">City</a></li><li><a href="../server/vehicles.html">Vehicles</a></li><li><a href="../server/weapons.html">Weapons</a></li><li><a href="../server/web-requests.html">Web requests</a></li><li><a href="../server/buckets.html">Buckets</a></li><li><a href="../server/systems.html">Systems</a></li><li><a href="../server/client-scripts.html">Client scripts</a></li><li><a href="../server/state-bags.html">State bags</a></li><li><a href="../server/resources.html">Resources</a></li><li><a href="../server/callbacks.html">Callbacks</a></li><li><a href="../server/promises.html">Promises</a></li><li><a href="../server/voice-chat.html">Voice chat</a></li><li><a href="../server/crews-and-turf.html">Crews and turf</a></li><li><a href="../server/money.html">Money</a></li><li><a href="../server/job-and-police.html">Job and police</a></li><li><a href="../server/character-creator.html">Character creator</a></li><li><a href="../server/the-players-hud.html">The players&#x27; HUD</a></li><li><a href="../server/events.html">Events</a></li></ul></details><details><summary>Client API</summary><ul><li><a href="../client/index.html">Overview</a></li><li><a href="../client/cs-threads-and-time.html">Threads and time</a></li><li><a href="../client/cs-events.html">Events between scripts</a></li><li><a href="../client/cs-callbacks.html">Callbacks</a></li><li><a href="../client/cs-commands-and-keys.html">Commands and keys</a></li><li><a href="../client/cs-resources.html">Resource names</a></li><li><a href="../client/cs-settings-and-storage.html">Settings and storage</a></li><li><a href="../client/cs-players.html">Who is here</a></li><li><a href="../client/cs-drawing.html">Drawing</a></li><li><a href="../client/cs-web-pages.html">Web pages in client scripts</a></li><li><a href="../client/cs-state-bags.html">Watching state bags</a></li><li><a href="../client/player.html">Player</a></li><li><a href="../client/world.html">World</a></li><li><a href="../client/camera-and-screen.html">Camera and screen</a></li><li><a href="../client/hud.html">HUD</a></li><li><a href="../client/keys.html">Keys</a></li><li><a href="../client/people-npcs.html">People (NPCs)</a></li><li><a href="../client/objects-lights-and-effects.html">Objects, lights and effects</a></li><li><a href="../client/sound.html">Sound</a></li><li><a href="../client/vehicles.html">Vehicles</a></li><li><a href="../client/events.html">Events</a></li></ul></details><details><summary>More reference</summary><ul><li><a href="../all.html">Every function A to Z</a></li><li><a href="../reference/core-resources.html">Helper resources</a></li><li><a href="../looks.html">Looks and keys</a></li><li><a href="../icons.html">Icons</a></li></ul></details><details><summary>Examples</summary><ul><li><a href="../examples/index.html">All examples</a></li><li><a href="../examples/taxi.html">Taxi</a></li><li><a href="../examples/street-vendor.html">Street vendor</a></li><li><a href="../examples/hunger.html">Hunger bar</a></li><li><a href="../examples/notice-board.html">Notice board</a></li><li><a href="../examples/safe-job.html">Crack the safe</a></li><li><a href="../examples/night-storm.html">Night storm</a></li><li><a href="../examples/my-hud.html">A HUD of your own</a></li><li><a href="../examples/speedometer.html">Speedometer</a></li><li><a href="../examples/curfew.html">Curfew</a></li><li><a href="../examples/night-watch.html">Night watch</a></li><li><a href="../examples/shooting-range.html">Shooting range</a></li><li><a href="../examples/car-dealer.html">Car dealer</a></li></ul></details><details><summary>News</summary><ul><li><a href="../whats-new.html">What&#x27;s new</a></li></ul></details></nav>
+<main id="main"><header class="page-head"><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M17.47 250.9C88.82 328.1 158 397.6 224.5 485.5c72.3-143.8 146.3-288.1 268.4-444.37L460 26.06C356.9 135.4 276.8 238.9 207.2 361.9c-48.4-43.6-126.62-105.3-174.38-137z"/></svg><h1>FiveM, point by point</h1><p>What you can do there, what it is called here, and what this game can&#x27;t do.</p></header><div class="prose"><aside class="note note"><p class="nt">Not tried in the game yet</p><p>"Yes" means that it is there and passes the tests outside the game. "exp." means that we are less sure.</p></aside>
+<p>New here? <a href="../guides/fivem.html">Coming from FiveM</a> has the differences that matter first.</p>
+<h2 id="the-platform">The platform</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resources, manifest, server.cfg, ensure</td>
+<td>the same, with <code>batmanifest.lua</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Server scripts, client scripts, exports, events both ways, threads, promises</td>
+<td>the same names where they fit</td>
+<td>yes, Lua only</td>
+</tr>
+<tr>
+<td>JavaScript and C# scripts</td>
+<td>none</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Callbacks, cron, <a class="ref" href="../server/resources.html#require"><code>require</code></a>, requests from outside</td>
+<td><a class="ref" href="../server/callbacks.html#RegisterServerCallback"><code>RegisterServerCallback</code></a>, <a class="ref" href="../server/time-and-threads.html#AddCronJob"><code>AddCronJob</code></a>, <a class="ref" href="../server/resources.html#require"><code>require</code></a>, <a class="ref" href="../server/web-requests.html#SetHttpHandler"><code>SetHttpHandler</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>State bags, KVP, SQL databases, HTTP requests, convars, ACE permissions</td>
+<td>see <a href="../all.html">every function</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>NUI pages</td>
+<td>web pages, see <a href="../guides/web-pages.html">the guide</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Routing buckets</td>
+<td><a class="ref" href="../server/buckets.html#SetPlayerRoutingBucket"><code>SetPlayerRoutingBucket</code></a>, <a class="ref" href="../server/buckets.html#SetEntityRoutingBucket"><code>SetEntityRoutingBucket</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Entities the server owns (OneSync)</td>
+<td><a class="ref" href="../server/shared-entities.html#CreateWorldNpc"><code>CreateWorldNpc</code></a>, <a class="ref" href="../server/shared-entities.html#CreateWorldObject"><code>CreateWorldObject</code></a>, <a class="ref" href="../server/vehicles.html#CreateVehicle"><code>CreateVehicle</code></a> and others</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>deferrals, queue, bans, roles</td>
+<td>built in, resource <code>queue</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Streaming own models, maps, clothes</td>
+<td>none</td>
+<td><strong>not possible</strong>: the game only reads its own files, and we don't change those</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="player-and-character">Player and character</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position, heading, freeze, invincible, kill</td>
+<td><a class="ref" href="../client/player.html#SetPlayerCoords"><code>SetPlayerCoords</code></a>, <a class="ref" href="../client/player.html#SetPlayerHeading"><code>SetPlayerHeading</code></a>, <a class="ref" href="../client/player.html#FreezePlayer"><code>FreezePlayer</code></a>, <a class="ref" href="../client/player.html#SetPlayerInvincible"><code>SetPlayerInvincible</code></a>, <a class="ref" href="../client/player.html#KillPlayer"><code>KillPlayer</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Health, regeneration</td>
+<td><a class="ref" href="../client/player.html#SetPlayerHealth"><code>SetPlayerHealth</code></a>, <a class="ref" href="../client/player.html#SetPlayerHealthRegen"><code>SetPlayerHealthRegen</code></a></td>
+<td>yes, exp.</td>
+</tr>
+<tr>
+<td>Model and clothes</td>
+<td><a class="ref" href="../server/players.html#SetPlayerLook"><code>SetPlayerLook</code></a></td>
+<td>yes, among the <a href="../looks.html">looks of the game</a></td>
+</tr>
+<tr>
+<td>Crouch, stance</td>
+<td><a class="ref" href="../client/player.html#SetPlayerCrouching"><code>SetPlayerCrouching</code></a>, <a class="ref" href="../client/player.html#GetPlayerStance"><code>GetPlayerStance</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>Ragdoll, with a push</td>
+<td><a class="ref" href="../client/player.html#SetPlayerRagdoll"><code>SetPlayerRagdoll</code></a>, <a class="ref" href="../client/player.html#PushPlayerRagdoll"><code>PushPlayerRagdoll</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>Bone position</td>
+<td><a class="ref" href="../client/player.html#GetPlayerBoneCoords"><code>GetPlayerBoneCoords</code></a>, <a class="ref" href="../client/people-npcs.html#GetNpcBoneCoords"><code>GetNpcBoneCoords</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Last damage</td>
+<td><a class="ref" href="../client/player.html#GetPlayerLastDamage"><code>GetPlayerLastDamage</code></a>, <a class="ref" href="../client/people-npcs.html#GetNpcLastDamage"><code>GetNpcLastDamage</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Everybody ignores the player</td>
+<td><a class="ref" href="../client/player.html#SetThugsIgnorePlayer"><code>SetThugsIgnorePlayer</code></a>, <a class="ref" href="../client/people-npcs.html#SetThugsCanAttack"><code>SetThugsCanAttack</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>Armour</td>
+<td>none</td>
+<td>not found; make it with <a class="ref" href="../client/events.html#playerHitPlayer"><code>playerHitPlayer</code></a> and your own number</td>
+</tr>
+<tr>
+<td>Alpha, scale of the player</td>
+<td>none</td>
+<td>possible later</td>
+</tr>
+<tr>
+<td>Swimming, parachute</td>
+<td>none</td>
+<td>the game has neither</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="animations-and-tasks">Animations and tasks</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play and stop an animation, for everybody</td>
+<td><a class="ref" href="../server/players.html#PlayEmote"><code>PlayEmote</code></a>, <a class="ref" href="../client/player.html#PlayPlayerAnim"><code>PlayPlayerAnim</code></a>, <a class="ref" href="../client/people-npcs.html#PlayNpcAnim"><code>PlayNpcAnim</code></a>, <a class="ref" href="../server/shared-entities.html#PlayEntityAnim"><code>PlayEntityAnim</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>Upper body only</td>
+<td><a class="ref" href="../client/player.html#PlayPlayerGesture"><code>PlayPlayerGesture</code></a>, <a class="ref" href="../client/people-npcs.html#PlayNpcGesture"><code>PlayNpcGesture</code></a></td>
+<td>exp., while standing</td>
+</tr>
+<tr>
+<td>Length, playing or not, speed</td>
+<td><a class="ref" href="../client/player.html#GetAnimDuration"><code>GetAnimDuration</code></a>, <a class="ref" href="../client/player.html#IsPlayerInAnim"><code>IsPlayerInAnim</code></a>, <a class="ref" href="../client/player.html#SetPlayerAnimSpeed"><code>SetPlayerAnimSpeed</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>RequestAnimDict</td>
+<td><a class="ref" href="../client/player.html#GetPlayerAnims"><code>GetPlayerAnims</code></a> lists what is loaded</td>
+<td><strong>not possible</strong> to load more</td>
+</tr>
+<tr>
+<td>Walk with path finding, follow, flee, wander</td>
+<td><a class="ref" href="../client/people-npcs.html#NpcGoTo"><code>NpcGoTo</code></a>, <a class="ref" href="../client/people-npcs.html#NpcFollowPlayer"><code>NpcFollowPlayer</code></a>, <a class="ref" href="../client/people-npcs.html#NpcFleeFrom"><code>NpcFleeFrom</code></a>, <a class="ref" href="../client/people-npcs.html#NpcWander"><code>NpcWander</code></a></td>
+<td>exp., in one player's game</td>
+</tr>
+<tr>
+<td>Straight walks everybody sees</td>
+<td><a class="ref" href="../server/shared-entities.html#MoveEntityTo"><code>MoveEntityTo</code></a>, <a class="ref" href="../server/shared-entities.html#SetEntityRoute"><code>SetEntityRoute</code></a>, <a class="ref" href="../server/shared-entities.html#FollowPlayer"><code>FollowPlayer</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Turn, look at, stance, face, speech</td>
+<td><a class="ref" href="../client/people-npcs.html#NpcTurnTo"><code>NpcTurnTo</code></a>, <a class="ref" href="../client/people-npcs.html#NpcLookAt"><code>NpcLookAt</code></a>, <a class="ref" href="../client/people-npcs.html#SetNpcStance"><code>SetNpcStance</code></a>, <a class="ref" href="../client/people-npcs.html#SetNpcFace"><code>SetNpcFace</code></a>, <a class="ref" href="../client/people-npcs.html#NpcSpeak"><code>NpcSpeak</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>Attack a player</td>
+<td><a class="ref" href="../client/people-npcs.html#SetNpcHostile"><code>SetNpcHostile</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>Peds fight each other</td>
+<td>none</td>
+<td>not found: fights in this game turn around the player</td>
+</tr>
+<tr>
+<td>Climb, open doors on the way</td>
+<td>none</td>
+<td>not for now</td>
+</tr>
+<tr>
+<td>Sit in a car as a driver</td>
+<td>none</td>
+<td>possible later</td>
+</tr>
+<tr>
+<td>Nearby peds of the game</td>
+<td><a class="ref" href="../client/people-npcs.html#ListGamePeople"><code>ListGamePeople</code></a>, <a class="ref" href="../client/people-npcs.html#TakeGamePerson"><code>TakeGamePerson</code></a>, <a class="ref" href="../client/people-npcs.html#RemoveGamePerson"><code>RemoveGamePerson</code></a></td>
+<td>exp.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="camera-and-picture">Camera and picture</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scripted camera, angles, field of view, blend</td>
+<td><a class="ref" href="../client/camera-and-screen.html#SetCamera"><code>SetCamera</code></a>, <a class="ref" href="../client/camera-and-screen.html#SetCameraAngles"><code>SetCameraAngles</code></a>, <a class="ref" href="../client/camera-and-screen.html#SetCameraFov"><code>SetCameraFov</code></a>, <a class="ref" href="../client/camera-and-screen.html#ReleaseCamera"><code>ReleaseCamera</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Spline camera</td>
+<td><a class="ref" href="../client/camera-and-screen.html#AddCameraPoint"><code>AddCameraPoint</code></a>, <a class="ref" href="../client/camera-and-screen.html#PlayCameraPath"><code>PlayCameraPath</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Attach to, point at</td>
+<td><a class="ref" href="../client/camera-and-screen.html#AttachCameraToPlayer"><code>AttachCameraToPlayer</code></a>, <a class="ref" href="../client/camera-and-screen.html#AttachCameraToNpc"><code>AttachCameraToNpc</code></a>, <a class="ref" href="../client/camera-and-screen.html#AttachCameraToObject"><code>AttachCameraToObject</code></a>, <a class="ref" href="../client/camera-and-screen.html#PointCameraAtPlayer"><code>PointCameraAtPlayer</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Shake</td>
+<td><a class="ref" href="../client/camera-and-screen.html#StartCameraShake"><code>StartCameraShake</code></a>, <a class="ref" href="../client/camera-and-screen.html#ShakeCameraAt"><code>ShakeCameraAt</code></a></td>
+<td>yes, 4 kinds</td>
+</tr>
+<tr>
+<td>Depth of field, motion blur</td>
+<td><a class="ref" href="../client/camera-and-screen.html#SetCameraFocus"><code>SetCameraFocus</code></a>, <a class="ref" href="../client/camera-and-screen.html#SetMotionBlur"><code>SetMotionBlur</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Timecycle modifiers</td>
+<td><a class="ref" href="../client/camera-and-screen.html#SetPictureStyle"><code>SetPictureStyle</code></a>, <a class="ref" href="../client/camera-and-screen.html#SetPicture"><code>SetPicture</code></a>, <a class="ref" href="../client/camera-and-screen.html#SetPictureColor"><code>SetPictureColor</code></a>, <a class="ref" href="../client/camera-and-screen.html#SetPictureFilter"><code>SetPictureFilter</code></a></td>
+<td>yes, exp.</td>
+</tr>
+<tr>
+<td>Fades, tint</td>
+<td><a class="ref" href="../client/camera-and-screen.html#FadeScreenOut"><code>FadeScreenOut</code></a>, <a class="ref" href="../client/camera-and-screen.html#FadeScreenIn"><code>FadeScreenIn</code></a>, <a class="ref" href="../client/camera-and-screen.html#SetScreenTint"><code>SetScreenTint</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>First person</td>
+<td>none</td>
+<td><strong>not possible</strong>: no such mode in the game; an attached camera comes close</td>
+</tr>
+<tr>
+<td>Night vision</td>
+<td>none</td>
+<td>possible later, tied to the detective mode</td>
+</tr>
+<tr>
+<td>World to screen, ray from the camera</td>
+<td><a class="ref" href="../client/camera-and-screen.html#WorldToScreen"><code>WorldToScreen</code></a>, <a class="ref" href="../client/camera-and-screen.html#RaycastFromCamera"><code>RaycastFromCamera</code></a></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sound">Sound</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play at a place, on somebody, stop, loop</td>
+<td><a class="ref" href="../client/sound.html#StartSound"><code>StartSound</code></a>, <a class="ref" href="../client/sound.html#StartSoundOnPlayer"><code>StartSoundOnPlayer</code></a>, <a class="ref" href="../client/sound.html#StartSoundOnNpc"><code>StartSoundOnNpc</code></a>, <a class="ref" href="../client/sound.html#StartSoundOnObject"><code>StartSoundOnObject</code></a>, <a class="ref" href="../client/sound.html#StopSound"><code>StopSound</code></a>, <a class="ref" href="../server/city.html#PlayWorldSound"><code>PlayWorldSound</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Variables, scenes, states</td>
+<td><a class="ref" href="../client/sound.html#SetSoundValue"><code>SetSoundValue</code></a>, <a class="ref" href="../client/sound.html#SetSoundMix"><code>SetSoundMix</code></a>, <a class="ref" href="../client/sound.html#SetSoundState"><code>SetSoundState</code></a>, <a class="ref" href="../client/sound.html#ListSoundControls"><code>ListSoundControls</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Mute the game</td>
+<td><a class="ref" href="../client/sound.html#SetGameSoundMuted"><code>SetGameSoundMuted</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Own sound files</td>
+<td>in web pages</td>
+<td>yes, not from a place in the world</td>
+</tr>
+<tr>
+<td>Voice chat, channels, calls</td>
+<td>built in, see <a href="../all.html">every function</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Radio stations</td>
+<td>none</td>
+<td>not explored</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="weather-light-and-the-city">Weather, light and the city</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rain, lightning</td>
+<td><a class="ref" href="../server/city.html#SetCityRain"><code>SetCityRain</code></a>, <a class="ref" href="../server/city.html#SetCityLightning"><code>SetCityLightning</code></a> (everybody), <a class="ref" href="../client/world.html#SetRain"><code>SetRain</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Fog, wind</td>
+<td><a class="ref" href="../client/world.html#SetFog"><code>SetFog</code></a>, <a class="ref" href="../client/world.html#SetWind"><code>SetWind</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>Blackout</td>
+<td><a class="ref" href="../client/world.html#SetLampsEnabled"><code>SetLampsEnabled</code></a></td>
+<td>exp., by area; glowing windows may stay lit</td>
+</tr>
+<tr>
+<td>Lights, spotlights</td>
+<td><a class="ref" href="../client/objects-lights-and-effects.html#CreateLight"><code>CreateLight</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#CreateSpotlight"><code>CreateSpotlight</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#SetLight"><code>SetLight</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#FlickerLight"><code>FlickerLight</code></a></td>
+<td>yes, exp.</td>
+</tr>
+<tr>
+<td>Time of day</td>
+<td>none</td>
+<td><strong>not possible</strong>: the game is always night</td>
+</tr>
+<tr>
+<td>Snow, thunder</td>
+<td>none</td>
+<td>not found in Gotham's streets</td>
+</tr>
+<tr>
+<td>Zone names, inside or outside, safe place</td>
+<td><a class="ref" href="../client/world.html#GetAreaAt"><code>GetAreaAt</code></a>, <a class="ref" href="../client/world.html#IsInterior"><code>IsInterior</code></a>, <a class="ref" href="../client/world.html#FindSafePlace"><code>FindSafePlace</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>Load a far place first</td>
+<td><a class="ref" href="../client/world.html#IsWorldLoading"><code>IsWorldLoading</code></a></td>
+<td>possible later; a stuck request would be a risk</td>
+</tr>
+<tr>
+<td>Fires, explosions</td>
+<td><a class="ref" href="../server/city.html#CreateWorldExplosion"><code>CreateWorldExplosion</code></a>, <a class="ref" href="../client/world.html#CreateExplosion"><code>CreateExplosion</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#PlayEffect"><code>PlayEffect</code></a></td>
+<td>yes, exp.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="objects">Objects</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create, move, delete, attach</td>
+<td><a class="ref" href="../server/shared-entities.html#CreateWorldObject"><code>CreateWorldObject</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#CreateObject"><code>CreateObject</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#GlideObject"><code>GlideObject</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#AttachObjectToPlayer"><code>AttachObjectToPlayer</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#AttachObjectToNpc"><code>AttachObjectToNpc</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Freeze, push, speed, collision</td>
+<td><a class="ref" href="../client/objects-lights-and-effects.html#FreezeObject"><code>FreezeObject</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#PushObject"><code>PushObject</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#GetObjectVelocity"><code>GetObjectVelocity</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#SetObjectSolid"><code>SetObjectSolid</code></a></td>
+<td>yes, exp.</td>
+</tr>
+<tr>
+<td>Size, swap the model, texture, colour</td>
+<td><a class="ref" href="../client/objects-lights-and-effects.html#GetObjectSize"><code>GetObjectSize</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#SetObjectModel"><code>SetObjectModel</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#SetObjectMaterial"><code>SetObjectMaterial</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#SetObjectMaterialColor"><code>SetObjectMaterialColor</code></a></td>
+<td>yes, exp.</td>
+</tr>
+<tr>
+<td>Scale (FiveM has none)</td>
+<td><a class="ref" href="../client/objects-lights-and-effects.html#SetObjectScale"><code>SetObjectScale</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Closest object of a kind</td>
+<td><a class="ref" href="../client/world.html#ListGameObjects"><code>ListGameObjects</code></a></td>
+<td>yes, 12 kinds</td>
+</tr>
+<tr>
+<td>Doors</td>
+<td><a class="ref" href="../client/world.html#ListDoors"><code>ListDoors</code></a>, <a class="ref" href="../client/world.html#SetDoorLocked"><code>SetDoorLocked</code></a>, <a class="ref" href="../client/world.html#SetDoorUsable"><code>SetDoorUsable</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>RequestModel</td>
+<td><a class="ref" href="../client/objects-lights-and-effects.html#ListObjectModels"><code>ListObjectModels</code></a> shows what is loaded</td>
+<td><strong>not possible</strong> to load more</td>
+</tr>
+<tr>
+<td>Decals</td>
+<td><a class="ref" href="../client/objects-lights-and-effects.html#CreateDecal"><code>CreateDecal</code></a></td>
+<td>exp.</td>
+</tr>
+<tr>
+<td>Pickups</td>
+<td><a class="ref" href="../server/shared-entities.html#CreateWorldZone"><code>CreateWorldZone</code></a> or <a class="ref" href="../client/hud.html#AddPrompt"><code>AddPrompt</code></a> with an object</td>
+<td>put together from parts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blips-markers-and-names">Blips, markers and names</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blip with icon, colour, size, flashing, category, on an entity</td>
+<td><a class="ref" href="../client/hud.html#AddBlip"><code>AddBlip</code></a>, <a class="ref" href="../client/hud.html#SetBlipIcon"><code>SetBlipIcon</code></a>, <a class="ref" href="../client/hud.html#SetMarkerStyle"><code>SetMarkerStyle</code></a>, <a class="ref" href="../client/hud.html#SetMarkerFlashing"><code>SetMarkerFlashing</code></a>, <a class="ref" href="../client/hud.html#SetMarkerCategory"><code>SetMarkerCategory</code></a>, <a class="ref" href="../client/hud.html#AttachMarker"><code>AttachMarker</code></a></td>
+<td>yes, on our compass and in the world</td>
+</tr>
+<tr>
+<td>Route</td>
+<td><a class="ref" href="../client/hud.html#SetRoute"><code>SetRoute</code></a></td>
+<td>yes, a straight line: we know no road map</td>
+</tr>
+<tr>
+<td>Blips on the pause map</td>
+<td>none</td>
+<td><strong>not possible</strong>: the game keeps that marker in the save</td>
+</tr>
+<tr>
+<td>DrawMarker</td>
+<td><a class="ref" href="../client/hud.html#AddShape"><code>AddShape</code></a>, <a class="ref" href="../client/hud.html#SetShapeMotion"><code>SetShapeMotion</code></a></td>
+<td>yes, seen through walls</td>
+</tr>
+<tr>
+<td>Key hints in the world</td>
+<td><a class="ref" href="../client/hud.html#AddPrompt"><code>AddPrompt</code></a>, event <a class="ref" href="../client/events.html#promptUsed"><code>promptUsed</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Gamer tags: name, colour, bar, icon</td>
+<td><a class="ref" href="../client/hud.html#SetPlayerPlate"><code>SetPlayerPlate</code></a>, <a class="ref" href="../server/players.html#SetPlayerTag"><code>SetPlayerTag</code></a>, <a class="ref" href="../client/hud.html#SetPlayerNameColor"><code>SetPlayerNameColor</code></a>, <a class="ref" href="../client/hud.html#SetHeadBar"><code>SetHeadBar</code></a>, <a class="ref" href="../client/hud.html#SetHeadIcon"><code>SetHeadIcon</code></a></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="input">Input</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key mapping</td>
+<td><a class="ref" href="../client/keys.html#RegisterKey"><code>RegisterKey</code></a>, <a class="ref" href="../client/cs-commands-and-keys.html#RegisterKeyMapping"><code>RegisterKeyMapping</code></a></td>
+<td>yes, and players can pick another</td>
+</tr>
+<tr>
+<td>Pressed, held for how long</td>
+<td><a class="ref" href="../client/keys.html#IsKeyDown"><code>IsKeyDown</code></a>, <a class="ref" href="../client/keys.html#IsKeyPressed"><code>IsKeyPressed</code></a>, <a class="ref" href="../client/keys.html#GetKeyHeldTime"><code>GetKeyHeldTime</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Controller buttons, sticks, rumble</td>
+<td><a class="ref" href="../client/keys.html#IsPadDown"><code>IsPadDown</code></a>, <a class="ref" href="../client/keys.html#GetPadSticks"><code>GetPadSticks</code></a>, <a class="ref" href="../client/keys.html#ShakeController"><code>ShakeController</code></a></td>
+<td>yes, rumble exp.</td>
+</tr>
+<tr>
+<td>Disable a control</td>
+<td><a class="ref" href="../client/keys.html#BlockAction"><code>BlockAction</code></a></td>
+<td>yes, by group; no proven way for any single key</td>
+</tr>
+<tr>
+<td>Pause menu open, blocked</td>
+<td><a class="ref" href="../client/hud.html#IsPauseMenuOpen"><code>IsPauseMenuOpen</code></a>, <a class="ref" href="../client/hud.html#SetPauseMenuBlocked"><code>SetPauseMenuBlocked</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Mouse pointer</td>
+<td><a class="ref" href="../client/keys.html#SetCursorVisible"><code>SetCursorVisible</code></a>, <a class="ref" href="../client/keys.html#GetCursor"><code>GetCursor</code></a>, <a class="ref" href="../client/keys.html#GetMouseMove"><code>GetMouseMove</code></a></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interface">Interface</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draw text, boxes, pictures each frame</td>
+<td><a href="../guides/client-scripts.html">client scripts</a>: <a class="ref" href="../client/cs-drawing.html#DrawText"><code>DrawText</code></a>, <a class="ref" href="../client/cs-drawing.html#DrawRect"><code>DrawRect</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Notifications, subtitles, help text, big message</td>
+<td><a class="ref" href="../client/hud.html#ShowNotification"><code>ShowNotification</code></a>, <a class="ref" href="../client/hud.html#ShowFeed"><code>ShowFeed</code></a>, <a class="ref" href="../client/hud.html#QueueSubtitle"><code>QueueSubtitle</code></a>, <a class="ref" href="../client/hud.html#ShowHelpText"><code>ShowHelpText</code></a>, <a class="ref" href="../client/hud.html#ShowBigMessage"><code>ShowBigMessage</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>ox_lib and NativeUI: menus, forms, alerts, progress, skill checks</td>
+<td><a class="ref" href="../client/hud.html#ShowMenu"><code>ShowMenu</code></a>, <a class="ref" href="../client/hud.html#ShowList"><code>ShowList</code></a>, <a class="ref" href="../client/hud.html#ShowForm"><code>ShowForm</code></a>, <a class="ref" href="../client/hud.html#ShowConfirm"><code>ShowConfirm</code></a>, <a class="ref" href="../client/hud.html#ShowProgressCircle"><code>ShowProgressCircle</code></a>, <a class="ref" href="../client/hud.html#ShowSkillCheck"><code>ShowSkillCheck</code></a></td>
+<td>yes, built in</td>
+</tr>
+<tr>
+<td>Talking to somebody, letters, scoreboard, colour picker</td>
+<td><a class="ref" href="../client/hud.html#ShowDialogue"><code>ShowDialogue</code></a>, <a class="ref" href="../client/hud.html#ShowLetter"><code>ShowLetter</code></a>, <a class="ref" href="../client/hud.html#ShowBoard"><code>ShowBoard</code></a>, <a class="ref" href="../client/hud.html#ShowColorPicker"><code>ShowColorPicker</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Hide parts of the HUD</td>
+<td><a class="ref" href="../client/hud.html#SetHudPartVisible"><code>SetHudPartVisible</code></a>, <a class="ref" href="../client/hud.html#SetHudVisible"><code>SetHudVisible</code></a>, <a class="ref" href="../client/hud.html#SetGameHudVisible"><code>SetGameHudVisible</code></a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Scaleform movies</td>
+<td><a class="ref" href="../client/hud.html#ShowGameMessage"><code>ShowGameMessage</code></a>, <a class="ref" href="../client/hud.html#ShowGameWarning"><code>ShowGameWarning</code></a></td>
+<td>only messages of the game; own movies are <strong>not possible</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="vehicles-and-guns">Vehicles and guns</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>FiveM</th>
+<th>Here</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create, enter, drive, lock, repair, lights, siren</td>
+<td><a class="ref" href="../server/vehicles.html#CreateVehicle"><code>CreateVehicle</code></a> and <a href="../guides/cars.html">the vehicle functions</a></td>
+<td>yes, 26 kinds, no boost and no weapons</td>
+</tr>
+<tr>
+<td>Weapons, ammunition, damage events</td>
+<td><a class="ref" href="../server/weapons.html#RegisterWeapon"><code>RegisterWeapon</code></a>, <a class="ref" href="../server/weapons.html#GiveWeapon"><code>GiveWeapon</code></a>, <a class="ref" href="../server/events.html#playerShotPlayer"><code>playerShotPlayer</code></a></td>
+<td>yes; rifle, pistol, shotgun and sniper rifle models, exp.</td>
+</tr>
+<tr>
+<td>Tuning parts, planes, boats</td>
+<td>none</td>
+<td>the game has no parts to add and no planes to fly</td>
+</tr>
+</tbody>
+</table></div>
+<style>@media(max-width:640px){.prose table,main table{display:block}main thead{display:none}main tbody,main tr{display:block}main tr{padding:12px 0;border-bottom:1px solid var(--line)}main td{display:block;border:0!important;padding:2px 0!important;width:auto!important}main td:first-child{font-weight:700}main td:empty{display:none}}</style></div><nav class="pn" aria-label="Next and previous guide"><a href="../guides/fivem.html"><small>Before</small>Coming from FiveM</a><a href="../guides/resources.html"><small>Next</small>Resources and the manifest</a></nav></main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-platform">The platform</a></li><li><a href="#player-and-character">Player and character</a></li><li><a href="#animations-and-tasks">Animations and tasks</a></li><li><a href="#camera-and-picture">Camera and picture</a></li><li><a href="#sound">Sound</a></li><li><a href="#weather-light-and-the-city">Weather, light and the city</a></li><li><a href="#objects">Objects</a></li><li><a href="#blips-markers-and-names">Blips, markers and names</a></li><li><a href="#input">Input</a></li><li><a href="#interface">Interface</a></li><li><a href="#vehicles-and-guns">Vehicles and guns</a></li></ul></aside>
+<footer class="foot"><div>
+<p><b>Gotham Reborn</b> docs for server owners. Made from the server's own function list, last built 22 December 2026, 1:13 PM Sydney time.</p>
+<p>The mod is not released yet. A fan project, not affiliated with or endorsed by Warner Bros. Games, Rocksteady Studios or DC. <a href="../credits.html">Credits and licences</a></p>
+</div></footer>
+<dialog class="search" aria-label="Search"><form method="dialog"><label><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z"/></svg><input id="q" type="search" placeholder="Function, event or topic" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="hits"></label><button aria-label="Close">Esc</button></form><ul id="hits"></ul></dialog>
+</body></html>

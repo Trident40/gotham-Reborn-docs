@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 12:58 PM Sydney time",
+ "built": "22 December 2026, 1:13 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -4926,7 +4926,7 @@
    ],
    "returns": "boolean",
    "state": null,
-   "example": "AddEventHandler('playerArrested', function(id) RemoveAllWeapons(id) end)",
+   "example": "RemoveAllWeapons(id)                            -- into the ring only with fists",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#RemoveAllWeapons"
   },
   {
@@ -9231,7 +9231,7 @@
    "name": "ListDoors",
    "side": "client",
    "category": "World",
-   "description": "Lists doors near the player, one per line: x y z, locked or unlocked, usable or off, opens or fixed.",
+   "description": "Lists doors near the player, one per line: x y z in metres, locked or unlocked, usable or off, opens or fixed.",
    "parameters": [
     {
      "name": "id",
