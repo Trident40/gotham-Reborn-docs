@@ -15,9 +15,13 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Events and exports](https://trident40.github.io/gotham-Reborn-docs/guides/events.html): Hear what happens, tell others, and let resources use each other's functions.
 - [Saving things](https://trident40.github.io/gotham-Reborn-docs/guides/saving.html): Three places for your data, and the one rule that keeps money from vanishing.
 - [The player's game](https://trident40.github.io/gotham-Reborn-docs/guides/player-game.html): Fades, menus, cameras, people, markers and sounds in one player's game, from your server or from a client script.
+- [Markers, prompts and the way there](https://trident40.github.io/gotham-Reborn-docs/guides/show-the-way.html): Blips with pictures, keys that hang in the world, shapes, routes and bars above heads.
+- [Cameras and the picture](https://trident40.github.io/gotham-Reborn-docs/guides/cameras.html): Film a scene, follow somebody, shake the street and give the picture another look.
+- [People who do something](https://trident40.github.io/gotham-Reborn-docs/guides/people.html): They walk around corners, follow, run away, stroll about, look, speak and are afraid.
 - [Things everybody sees](https://trident40.github.io/gotham-Reborn-docs/guides/world.html): Shopkeepers, patrols, lamps and labels that the server owns, so every player sees the same one in the same place.
 - [Money, jobs, stars and crews](https://trident40.github.io/gotham-Reborn-docs/guides/systems.html): Four things many servers want, ready to build on. All of them are off until your script uses them.
 - [Fights and abilities](https://trident40.github.io/gotham-Reborn-docs/guides/fights.html): Decide who can hurt whom and what happens to the loser, and how much of Batman your players get.
+- [Menus, forms and talk](https://trident40.github.io/gotham-Reborn-docs/guides/windows.html): Lists with sliders, forms, people who talk, letters, scoreboards and small tests. Built into the game, one line each.
 - [Guns and shooting](https://trident40.github.io/gotham-Reborn-docs/guides/guns.html): Make your own guns, sell them, count every round and decide where nobody shoots.
 - [Cars and trucks](https://trident40.github.io/gotham-Reborn-docs/guides/cars.html): Put cars, vans, trucks, tanks and a drone on the street for everybody. Lock them, sell them, wreck them, repair them.
 - [Voice](https://trident40.github.io/gotham-Reborn-docs/guides/voice.html): Voice chat is built in. Give people radios, phones and megaphones, or take their voice away.
