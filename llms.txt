@@ -17,8 +17,10 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Guns and shooting](https://trident40.github.io/gotham-Reborn-docs/guides/guns.html): Make your own guns, sell them, count every round and decide where nobody shoots.
 - [Cars and trucks](https://trident40.github.io/gotham-Reborn-docs/guides/cars.html): Put cars, vans, trucks, tanks and a drone on the street for everybody. Lock them, sell them, wreck them, repair them.
 - [Web pages (NUI)](https://trident40.github.io/gotham-Reborn-docs/guides/web-pages.html): Show your own HTML over the game, from a small HUD to a whole phone.
+- [Your own HUD](https://trident40.github.io/gotham-Reborn-docs/guides/custom-hud.html): Hide, move, shrink or fade every part of our HUD, or replace all of it with your own web page.
 - [The page kit](https://trident40.github.io/gotham-Reborn-docs/guides/page-kit.html): Paper, leather, brass, icons, sounds and controls, so your page looks like the rest of Gotham.
 - [Who may join](https://trident40.github.io/gotham-Reborn-docs/guides/joining.html): A whitelist, a line at the door, and questions asked before somebody enters the city.
+- [The character creator](https://trident40.github.io/gotham-Reborn-docs/guides/character-creator.html): Decide what new players are asked and which outfits they may pick, or bring a creator of your own.
 - [Web requests](https://trident40.github.io/gotham-Reborn-docs/guides/web-requests.html): Talk to Discord, your own website or any other service from a server script.
 - [Never trust the player's PC](https://trident40.github.io/gotham-Reborn-docs/guides/safety.html): Your scripts can't be read or changed by players. What comes from a player can be faked.
 - [Testing and finding errors](https://trident40.github.io/gotham-Reborn-docs/guides/testing.html): Find mistakes before your players do, and find out what went wrong when they do it first.

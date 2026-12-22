@@ -345,8 +345,9 @@ function RemoveEventHandler(number) end
 ---@return boolean # boolean
 function TriggerEvent(event, ...) end
 
----Inside a handler, before any Wait: tells whoever raised the event not to go on. The server listens to this for chatMessage.
-function CancelEvent() end
+---Inside a handler, before any Wait: tells whoever raised the event not to go on. The server listens to this for chatMessage and characterCreating. reason is optional: a sentence for the player, shown for characterCreating.
+---@param reason? string
+function CancelEvent(reason) end
 
 ---Whether an earlier handler cancelled the event that is being handled.
 ---@return boolean # boolean
@@ -1608,6 +1609,106 @@ function SetBatmobileCockpit(id, open) end
 ---@param endless boolean boolean
 ---@return boolean sent
 function SetBatmobilePower(id, endless) end
+
+---Decides what the character creator asks and offers, all in one table: title, intro, fields, labels, steps, birthYears, height, backstory, faces, maxCharacters, crews, districts, trades. What you leave out stays as it is without scripts. The server enforces the rules too. They end when this resource stops. Every key is explained in [character-creator.md](character-creator.md).
+---@param rules any
+function SetCreatorRules(rules) end
+
+---The rules in force right now, in the form SetCreatorRules takes, with everything filled in.
+---@return any # table
+function GetCreatorRules() end
+
+---Back to the creator the server has without scripts.
+function ResetCreatorRules() end
+
+---Every look there is: {look, group, players, face}. players: whether normal players may wear it on this server. face: whether its head can be used for other looks.
+---@return table[] # list of looks
+function GetLooks() end
+
+---true: after signing in, players see this resource's web page (ui_page) instead of our character list and creator. Fill it in the event characterSelect. Our own screens come back by themselves for a player whose game can't show the page, and for everybody when this resource stops. Signing in is never part of the page.
+---@param on any
+function SetCreatorPage(on) end
+
+---The characters of a player who has signed in but is not in the city yet. Each one: {character, first, last, birth = {year, month, day}, height, hometown, backstory, district, districtName, trade, tradeName, look, head, cash, bank, job, created, lastPlayed}. nil for anybody else.
+---@param id integer|integer[]
+---@return table[] # list of characters
+function GetPlayerCharacters(id) end
+
+---The same for the character a player is in the city with: birth, height, hometown, backstory, district, trade. cash, bank and job are those from the moment they came in; use GetPlayerMoney and GetPlayerJob. nil for guests.
+---@param id integer|integer[]
+---@return any # character
+function GetPlayerCharacterInfo(id) end
+
+---Makes a character for a player who is at the character screen, by the same rules as the creator. character: {first, last, birth = '1950-12-31' or {year, month, day}, height, hometown, backstory, district, trade, look, head}, with the keys of the district and the trade. Gives the character's number, or nil and the reason. Waits for the database.
+---@param id integer|integer[]
+---@param character any
+---@return number # number
+---@return string? # reason
+function CreateCharacter(id, character) end
+
+---Sends a player from the character screen into the city as one of their own characters. The page is closed. Waits for the database.
+---@param id integer|integer[]
+---@param character any
+---@return boolean # boolean
+---@return string? # reason
+function SelectCharacter(id, character) end
+
+---Deletes one of the player's own characters, for good as far as the player can tell; the row stays in the database. Only while they are at the character screen. Waits for the database.
+---@param id integer|integer[]
+---@param character any
+---@return boolean # boolean
+---@return string? # reason
+function DeleteCharacter(id, character) end
+
+---Changes the saved look of one of the player's own characters, by the rules of the creator. Only while they are at the character screen; SetPlayerLook is for players in the city. Waits for the database.
+---@param id integer|integer[]
+---@param character any
+---@param look string
+---@param head? string
+---@return boolean # boolean
+---@return string? # reason
+function SetCharacterLook(id, character, look, head) end
+
+---Shows a look on the player's body while your page is up instead of the creator. Nothing is saved.
+---@param id integer|integer[]
+---@param look string
+---@param head? string
+---@return boolean # boolean
+---@return string? # reason
+function PreviewLook(id, look, head) end
+
+---Hides, moves, resizes or fades one part of our HUD: status, wanted, compass, names, waypoint, notifications, title, phone, chat, voice, speakers or turf. x and y move it, in screen heights (0.1 = a tenth). What you leave out stays. id -1 = everyone, also those who join later. Guide: custom-hud.md.
+---@param id integer|integer[]
+---@param part any
+---@param _visible__x__y__scale__opacity_ any
+function SetHudPart(id, part, _visible__x__y__scale__opacity_) end
+
+---Hides several parts: a list of names, or "all". Hidden phone: /phone raises the event hudPhone(id) instead, so you can open your own.
+---@param id integer|integer[]
+---@param parts any
+function HideHudParts(id, parts) end
+
+---Takes back what this resource did to our HUD; parts may be left out for all. Happens by itself when the resource stops.
+---@param id integer|integer[]
+---@param parts any
+function ResetHud(id, parts) end
+
+---Every part as {name, about, visible, x, y, scale, opacity}, as all resources together left it for this player. Without an id: as built.
+---@param id integer|integer[]
+---@return table[] # list of parts
+function GetHudParts(id) end
+
+---Sends live values to this resource's page as window messages {type = "hud", cash, coords, players, ...}, straight from the player's game. on = true, false, or {rate = 1 to 30 a second, groups = {"money", "character", "position", "voice", "players", "waypoint", "turf"}}.
+---@param id integer|integer[]
+---@param on any
+function SetHudFeed(id, on) end
+
+---The page also gets where this place is on the player's screen, as points[name], to hang something there. range in metres, left out = from anywhere; no coords = take it away. Needs SetHudFeed.
+---@param id integer|integer[]
+---@param name string
+---@param coords vector3
+---@param range any
+function SetHudPoint(id, name, coords, range) end
 
 ---Calls a game native and waits until the player's game has done it, also for natives that return nothing. true and the results, or false and the reason. For tests and for things that must have worked before you go on.
 ---@param id integer|integer[]
