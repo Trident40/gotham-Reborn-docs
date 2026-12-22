@@ -593,7 +593,7 @@ function LightningStrikeAt(position) end
 ---@return boolean? raining
 function IsRaining(position) end
 
----Lists doors near the player, one per line: x y z, locked or unlocked, usable or off, opens or fixed.
+---Lists doors near the player, one per line: x y z in metres, locked or unlocked, usable or off, opens or fixed.
 ---@param range? number metres
 ---@return string? doors
 function ListDoors(range) end

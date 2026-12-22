@@ -1065,6 +1065,151 @@ function SetVehicleRoutingBucket(vehicle, bucket) end
 ---@return number # number
 function GetVehicleRoutingBucket(vehicle) end
 
+---The fastest it goes backwards, up to 180. 0 = as the game made it.
+---@param vehicle any
+---@param kmh any
+---@return boolean # boolean
+function SetVehicleReverseSpeed(vehicle, kmh) end
+
+---km/h, as SetVehicleMaxSpeed set it; 0 = as the game made it.
+---@param vehicle any
+---@return number # number
+function GetVehicleMaxSpeed(vehicle) end
+
+---As SetVehiclePower set it; 1 = as the game made it.
+---@param vehicle any
+---@return number # number
+function GetVehiclePower(vehicle) end
+
+---Sounds its horn once, for everybody near. Drivers do it with H, which triggers vehicleHorn. The game has horns for cars; false if it has just sounded.
+---@param vehicle any
+---@return boolean # boolean
+function SoundVehicleHorn(vehicle) end
+
+---Takes a part off until RepairVehicle: door_front_left, door_front_right, door_rear_left, door_rear_right, bonnet, boot, bumper_front, bumper_rear, wheels_front, wheels_rear or windows. A vehicle without that part stays as it is.
+---@param vehicle any
+---@param part any
+---@return boolean # boolean
+function BreakVehiclePart(vehicle, part) end
+
+---Whether BreakVehiclePart took it off. Parts lost in a crash are not known here.
+---@param vehicle any
+---@param part any
+---@return boolean # boolean
+function IsVehiclePartMissing(vehicle, part) end
+
+---The names of the parts BreakVehiclePart took off.
+---@param vehicle any
+---@return table[] # list
+function GetVehicleMissingParts(vehicle) end
+
+---A dent and scratches that cost no health, for the players who are near now. ahead: 1 = the front, -1 = the back; right: 1 = the right side, -1 = the left; strength 0 to 1 (default 0.5).
+---@param vehicle any
+---@param ahead any
+---@param right any
+---@param strength any
+---@return boolean # boolean
+function DentVehicle(vehicle, ahead, right, strength) end
+
+---Pushes it: metres per second as a vector3. Works with and without a driver; without one it rolls to a stop. false and a reason if it is towed, frozen, on a route, or no player is near.
+---@param vehicle any
+---@param velocity any
+---@return boolean # boolean
+function SetVehicleVelocity(vehicle, velocity) end
+
+---Hitches a vehicle up behind another one; it follows until ReleaseTowedVehicle. Within 50 m, one behind each, nobody at its wheel. Riding along in it works. false and a reason if not.
+---@param vehicle any
+---@param by any
+---@return boolean # boolean
+function TowVehicle(vehicle, by) end
+
+---Lets go of a towed vehicle where it is.
+---@param vehicle any
+---@return boolean # boolean
+function ReleaseTowedVehicle(vehicle) end
+
+---The one it hangs behind, or nil.
+---@param vehicle any
+---@return any # vehicle
+function GetVehicleTowedBy(vehicle) end
+
+---The one that hangs behind it, or nil.
+---@param vehicle any
+---@return any # vehicle
+function GetVehicleTowing(vehicle) end
+
+---The server drives it along up to 500 points, the same for every player: buses, taxis, convoys. Players can ride along. Take the points on the road, for example with GetVehicleCoords while driving; it does not steer around anything. vehicleArrived comes at the end; with loop it goes round until StopVehicleRoute.
+---@param vehicle any
+---@param points any
+---@param kmh any
+---@param loop any
+---@return boolean # boolean
+function SetVehicleRoute(vehicle, points, kmh, loop) end
+
+---It stops where it is and players can drive it again.
+---@param vehicle any
+---@return boolean # boolean
+function StopVehicleRoute(vehicle) end
+
+---Whether SetVehicleRoute still drives it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleOnRoute(vehicle) end
+
+---Puts it on its wheels where it is.
+---@param vehicle any
+---@return boolean # boolean
+function SetVehicleOnGround(vehicle) end
+
+---Degrees, -180 to 180. Nose up and leaning to the right are positive.
+---@param vehicle any
+---@return any # pitch
+---@return any # roll
+---@return any # yaw
+function GetVehicleRotation(vehicle) end
+
+---false when it lies on its side or roof.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleUpright(vehicle) end
+
+---Whether it stands still.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleStopped(vehicle) end
+
+---What its driver does: -1 to 1 (right is positive), -1 to 1 (backwards is negative), 0 to 1.
+---@param vehicle any
+---@return any # steering
+---@return any # throttle
+---@return any # brake
+function GetVehicleControls(vehicle) end
+
+---The player who drives it or drove it last, or nil if they left or nobody did.
+---@param vehicle any
+---@return integer? # id
+function GetVehicleLastDriver(vehicle) end
+
+---Whether SetVehicleLights turned the headlights on.
+---@param vehicle any
+---@return boolean # boolean
+function AreVehicleLightsOn(vehicle) end
+
+---Whether SetVehicleSiren turned it on.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleSirenOn(vehicle) end
+
+---Whether SetVehicleFrozen holds it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleFrozen(vehicle) end
+
+---Whether SetVehicleInvincible protects it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleInvincible(vehicle) end
+
 ---Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), legshot (1 times), vehicleDamage (1 times), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), ammo (a name such as '9mm': guns with the same one share their rounds outside the magazines), reload (2.2 seconds), spread (1 degree while aiming, hipSpread times that without), hipSpread (2.5), recoil (0; degrees the view goes up with each shot, experimental), silent (false), fromVehicle (true, where SetVehicleShooting allows it), pellets (1 to 12), model ('rifle', 'pistol', 'shotgun', 'sniper', or 'Package:Path.Of.Mesh'; experimental, a game that can't load it shows the rifle), scale (1), offset ({0, 0, 0}, moves the model in the hand: metres along the barrel, sideways, up), animations (true; false = the player's own character does not aim and reload with the thugs' movements, experimental). It stays when the resource stops.
 ---@param name string
 ---@param options table|boolean|nil
@@ -1873,6 +2018,12 @@ function SetHudStatus(id, _big__side__line__icon__stars_) end
 ---@param id integer|integer[]
 ---@param on any
 function SetHudFeed(id, on) end
+
+---Does what typing the line would do, as this player: talk, or a command with their own rights. For a chat box of your own. false for commands of the player's own game such as /voice.
+---@param id integer|integer[]
+---@param line any
+---@return boolean # boolean
+function SubmitChatLine(id, line) end
 
 ---The page also gets where this place is on the player's screen, as points[name], to hang something there. range in metres, left out = from anywhere; no coords = take it away. Needs SetHudFeed.
 ---@param id integer|integer[]
@@ -4224,154 +4375,3 @@ function ListSoundControls(id, kind, filter) end
 ---@param muted boolean boolean
 ---@return boolean sent
 function SetGameSoundMuted(id, muted) end
-
----Does what typing the line would do, as this player: talk, or a command with their own rights. For a chat box of your own. false for commands of the player's own game such as /voice.
----@param id integer|integer[]
----@param line any
----@return boolean # boolean
-function SubmitChatLine(id, line) end
-
----The fastest it goes backwards, up to 180. 0 = as the game made it.
----@param vehicle any
----@param kmh any
----@return boolean # boolean
-function SetVehicleReverseSpeed(vehicle, kmh) end
-
----km/h, as SetVehicleMaxSpeed set it; 0 = as the game made it.
----@param vehicle any
----@return number # number
-function GetVehicleMaxSpeed(vehicle) end
-
----As SetVehiclePower set it; 1 = as the game made it.
----@param vehicle any
----@return number # number
-function GetVehiclePower(vehicle) end
-
----Sounds its horn once, for everybody near. Drivers do it with H, which triggers vehicleHorn. The game has horns for cars; false if it has just sounded.
----@param vehicle any
----@return boolean # boolean
-function SoundVehicleHorn(vehicle) end
-
----Takes a part off until RepairVehicle: door_front_left, door_front_right, door_rear_left, door_rear_right, bonnet, boot, bumper_front, bumper_rear, wheels_front, wheels_rear or windows. A vehicle without that part stays as it is.
----@param vehicle any
----@param part any
----@return boolean # boolean
-function BreakVehiclePart(vehicle, part) end
-
----Whether BreakVehiclePart took it off. Parts lost in a crash are not known here.
----@param vehicle any
----@param part any
----@return boolean # boolean
-function IsVehiclePartMissing(vehicle, part) end
-
----The names of the parts BreakVehiclePart took off.
----@param vehicle any
----@return table[] # list
-function GetVehicleMissingParts(vehicle) end
-
----A dent and scratches that cost no health, for the players who are near now. ahead: 1 = the front, -1 = the back; right: 1 = the right side, -1 = the left; strength 0 to 1 (default 0.5).
----@param vehicle any
----@param ahead any
----@param right any
----@param strength any
----@return boolean # boolean
-function DentVehicle(vehicle, ahead, right, strength) end
-
----Pushes it: metres per second as a vector3. Works with and without a driver; without one it rolls to a stop. false and a reason if it is towed, frozen, on a route, or no player is near.
----@param vehicle any
----@param velocity any
----@return boolean # boolean
-function SetVehicleVelocity(vehicle, velocity) end
-
----Hitches a vehicle up behind another one; it follows until ReleaseTowedVehicle. Within 50 m, one behind each, nobody at its wheel. Riding along in it works. false and a reason if not.
----@param vehicle any
----@param by any
----@return boolean # boolean
-function TowVehicle(vehicle, by) end
-
----Lets go of a towed vehicle where it is.
----@param vehicle any
----@return boolean # boolean
-function ReleaseTowedVehicle(vehicle) end
-
----The one it hangs behind, or nil.
----@param vehicle any
----@return any # vehicle
-function GetVehicleTowedBy(vehicle) end
-
----The one that hangs behind it, or nil.
----@param vehicle any
----@return any # vehicle
-function GetVehicleTowing(vehicle) end
-
----The server drives it along up to 500 points, the same for every player: buses, taxis, convoys. Players can ride along. Take the points on the road, for example with GetVehicleCoords while driving; it does not steer around anything. vehicleArrived comes at the end; with loop it goes round until StopVehicleRoute.
----@param vehicle any
----@param points any
----@param kmh any
----@param loop any
----@return boolean # boolean
-function SetVehicleRoute(vehicle, points, kmh, loop) end
-
----It stops where it is and players can drive it again.
----@param vehicle any
----@return boolean # boolean
-function StopVehicleRoute(vehicle) end
-
----Whether SetVehicleRoute still drives it.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleOnRoute(vehicle) end
-
----Puts it on its wheels where it is.
----@param vehicle any
----@return boolean # boolean
-function SetVehicleOnGround(vehicle) end
-
----Degrees, -180 to 180. Nose up and leaning to the right are positive.
----@param vehicle any
----@return any # pitch
----@return any # roll
----@return any # yaw
-function GetVehicleRotation(vehicle) end
-
----false when it lies on its side or roof.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleUpright(vehicle) end
-
----Whether it stands still.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleStopped(vehicle) end
-
----What its driver does: -1 to 1 (right is positive), -1 to 1 (backwards is negative), 0 to 1.
----@param vehicle any
----@return any # steering
----@return any # throttle
----@return any # brake
-function GetVehicleControls(vehicle) end
-
----The player who drives it or drove it last, or nil if they left or nobody did.
----@param vehicle any
----@return integer? # id
-function GetVehicleLastDriver(vehicle) end
-
----Whether SetVehicleLights turned the headlights on.
----@param vehicle any
----@return boolean # boolean
-function AreVehicleLightsOn(vehicle) end
-
----Whether SetVehicleSiren turned it on.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleSirenOn(vehicle) end
-
----Whether SetVehicleFrozen holds it.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleFrozen(vehicle) end
-
----Whether SetVehicleInvincible protects it.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleInvincible(vehicle) end
