@@ -66,7 +66,22 @@ function CreateThread(run) end
 ---Runs the function once, later.
 ---@param milliseconds number
 ---@param run function
+---@return number # number
 function SetTimeout(milliseconds, run) end
+
+---Runs the function again and again, with that pause between. It ends with ClearInterval or with an error.
+---@param run function
+---@param milliseconds number
+---@return number # number
+function SetInterval(run, milliseconds) end
+
+---Ends a SetInterval.
+---@param number any
+function ClearInterval(number) end
+
+---Takes back a SetTimeout that has not run yet.
+---@param number any
+function ClearTimeout(number) end
 
 ---A clock that only runs forward.
 ---@return integer # milliseconds
@@ -99,20 +114,43 @@ function TriggerEvent(event, ...) end
 ---@return boolean # boolean
 function TriggerServerEvent(event, ...) end
 
+---The same as TriggerServerEvent, for scripts from elsewhere: big events are always sent in pieces, so the speed is not needed.
+---@param event string
+---@param bytesPerSecond any
+---@param ... any
+---@return boolean # boolean
+function TriggerLatentServerEvent(event, bytesPerSecond, ...) end
+
 ---Inside a handler, before any Wait: tells whoever raised the event not to go on.
 function CancelEvent() end
+
+---Asks the server and waits for what the handler of RegisterServerCallback returns: `local price = TriggerServerCallback('shop:price', 'rope')`. nil after 15 seconds or if nobody answers. Use it in a thread or handler.
+---@param name string
+---@param ... any
+---@return any # values
+function TriggerServerCallback(name, ...) end
+
+---Answers TriggerClientCallback(id, name, ...) of the server: handler(...) may wait, and what it returns goes back.
+---@param name string
+---@param handler function
+function RegisterClientCallback(name, handler) end
 
 ---Adds /name in this player's chat box. handler(source, args, text): source is 0, args the list of words, text the whole line. It hides a command of the server with the same name.
 ---@param name string
 ---@param handler function
 function RegisterCommand(name, handler) end
 
----Runs the command when the key goes down. device is 'keyboard'. With a command '+name' it runs at the press and '-name' at the release. Never while the player types.
+---Runs the command when the key goes down. device is 'keyboard'. With a command '+name' it runs at the press and '-name' at the release. Never while the player types. Players see the keys with /keys or in the pocket book's settings, and can pick others.
 ---@param command any
 ---@param description any
 ---@param device any
 ---@param key any
 function RegisterKeyMapping(command, description, device, key) end
+
+---The key the command is on for this player, such as 'E', to show it in a hint. nil if no script called RegisterKeyMapping for it.
+---@param command any
+---@return string # text
+function GetKeyMapping(command) end
 
 ---Does what typing /text would do: a command of this side, or else one of the server.
 ---@param text string
@@ -152,6 +190,16 @@ function GetResourceKvp(name) end
 ---Removes it.
 ---@param name string
 function DeleteResourceKvp(name) end
+
+---Reads a file named in client_files of batmanifest.lua. nil if it is not there. LoadResourceFile(resource, path) reads one of another resource.
+---@param path string
+---@return string # text
+function LoadResourceFile(path) end
+
+---Runs another Lua file of this resource once and gives what it returns: `require 'modules.shop'` is modules/shop.lua, which client_files names.
+---@param module any
+---@return any # value
+function require(module) end
 
 ---"started" or "missing", for the client side of resources.
 ---@param name string
@@ -277,6 +325,18 @@ function SetNuiFocus(focus, cursor) end
 ---With true the game gets the input too while the page has it.
 ---@param keep any
 function SetNuiFocusKeepInput(keep) end
+
+---Whether any page has the keyboard or the mouse.
+---@return boolean # boolean
+function IsNuiFocused() end
+
+---Which page lies on top: -1000 to 1000, normally 0. Put a HUD at -1, so menus cover it.
+---@param z any
+function SetNuiZindex(z) end
+
+---Shows a page of this resource, like 'ui/news.html' from files, on the video screens around the city and on televisions. nil gives them back. EXPERIMENTAL: not tried in the game yet.
+---@param page any
+function ShowPageOnCityScreens(page) end
 
 ---handler(data, cb) runs when the page calls fetch('https://RESOURCE/name', ...). Call cb(answer) within 15 seconds. It is asked before a server callback with the same name.
 ---@param name string
@@ -533,7 +593,7 @@ function LightningStrikeAt(position) end
 ---@return boolean? raining
 function IsRaining(position) end
 
----Lists doors near the player, one per line: x y z in metres, locked or unlocked, usable or off, opens or fixed.
+---Lists doors near the player, one per line: x y z, locked or unlocked, usable or off, opens or fixed.
 ---@param range? number metres
 ---@return string? doors
 function ListDoors(range) end

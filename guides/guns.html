@@ -7,9 +7,9 @@
 <meta property="og:title" content="Guns and shooting"><meta property="og:description" content="Make your own guns, sell them, count every round and decide where nobody shoots."><meta property="og:image" content="https://trident40.github.io/gotham-Reborn-docs/assets/img/card.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/PlayfairDisplaySC-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=12221313">
+<link rel="stylesheet" href="../assets/site.css?v=12221314">
 <script>try{const t=localStorage.getItem('gr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script defer src="../assets/site.js?v=12221313"></script>
+<script defer src="../assets/site.js?v=12221314"></script>
 </head>
 <body class="guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -66,6 +66,14 @@
     <a class="f" href="../server/weapons.html#GiveWeapon">GiveWeapon</a>(id, <i class="s">'</i><i class="s">tommy</i><i class="s">'</i>, <i class="n">100</i>)
 <i class="k">end</i>)</code></pre></figure>
 <p>Everything has a normal value, so leave out what you don't care about. A shotgun is a gun with <code>pellets = 8</code>. All options are at <a class="ref" href="../server/weapons.html#RegisterWeapon"><code>RegisterWeapon</code></a>.</p>
+<p>Head, torso and legs count on their own, and a car can take less than a person:</p>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><a class="f" href="../server/weapons.html#RegisterWeapon">RegisterWeapon</a>(<i class="s">'</i><i class="s">revolver</i><i class="s">'</i>, {
+    label = <i class="s">'</i><i class="s">Revolver</i><i class="s">'</i>, automatic = <i class="n">false</i>, magazine = <i class="n">6</i>, damage = <i class="n">25</i>,
+    headshot = <i class="n">2</i>, legshot = <i class="n">0.6</i>, vehicleDamage = <i class="n">0.5</i>,      <i class="c">-- times the damage</i>
+    hipSpread = <i class="n">2</i>,                                         <i class="c">-- how much wider without aiming</i>
+    recoil = <i class="n">1.2</i>,                                          <i class="c">-- degrees up with each shot. Experimental</i>
+})</code></pre></figure>
+<p><a class="ref" href="../server/events.html#playerShotPlayer"><code>playerShotPlayer</code></a> tells you the part as its sixth value: <code>head</code>, <code>torso</code> or <code>legs</code>.</p>
 <p><a class="ref" href="../server/weapons.html#GiveWeapon"><code>GiveWeapon</code></a> does not save. To let people keep their guns, write them down and hand them out again:</p>
 <figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><a class="f" href="../server/commands-and-events.html#AddEventHandler">AddEventHandler</a>(<i class="s">'</i><i class="s">playerDropped</i><i class="s">'</i>, <i class="k">function</i>(id)
     <a class="f" href="../server/saved-data.html#SetPlayerData">SetPlayerData</a>(id, <i class="s">'</i><i class="s">guns:list</i><i class="s">'</i>, <a class="f" href="../server/weapons.html#GetPlayerWeapons">GetPlayerWeapons</a>(id))
@@ -93,7 +101,7 @@
     offset = {<i class="n">0.02</i>, <i class="n">0</i>, -<i class="n">0.01</i>},           <i class="c">-- moves it in the hand: forward, sideways, up, in metres</i>
 })</code></pre></figure>
 <p>The models come from the player's own game. If one can't be loaded, they see the rifle. <code>animations = false</code> turns off the arm movements of the player's own character. All of this is experimental.</p>
-<h2 id="silencers-scopes-and-shared-ammo">Silencers, scopes and shared ammo</h2>
+<h2 id="silencers-and-shared-ammo">Silencers and shared ammo</h2>
 <p>A component changes how a gun works. Numbers are times the gun's own.</p>
 <figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><a class="f" href="../server/weapons.html#RegisterWeaponComponent">RegisterWeaponComponent</a>(<i class="s">'</i><i class="s">silencer</i><i class="s">'</i>, {label = <i class="s">'</i><i class="s">Silencer</i><i class="s">'</i>, weapons = {<i class="s">'</i><i class="s">revolver</i><i class="s">'</i>}, silent = <i class="n">true</i>, damage = <i class="n">0.9</i>})
 <a class="f" href="../server/weapons.html#GiveWeaponComponent">GiveWeaponComponent</a>(id, <i class="s">'</i><i class="s">revolver</i><i class="s">'</i>, <i class="s">'</i><i class="s">silencer</i><i class="s">'</i>)</code></pre></figure>
@@ -107,7 +115,7 @@
 <a class="f" href="../server/weapons.html#SetPlayerInfiniteAmmo">SetPlayerInfiniteAmmo</a>(id, <i class="n">true</i>)              <i class="c">-- reloading costs no rounds</i></code></pre></figure>
 <p>All three last until the player leaves.</p>
 <h2 id="from-a-car">From a car</h2>
-<p>Nobody can fire from a vehicle until you allow it with <a class="ref" href="../server/weapons.html#SetVehicleShooting"><code>SetVehicleShooting('passengers')</code></a> or <code>'everyone'</code>. <code>fromVehicle = false</code> keeps a big gun out of it. A driver on a controller can't fire, because the triggers drive. Others see neither the gun nor the flash so far.</p>
+<p>Nobody can fire from a vehicle until you allow it with <a class="ref" href="../server/weapons.html#SetVehicleShooting"><code>SetVehicleShooting('passengers')</code></a> or <code>'everyone'</code>, or with <code>set gun_from_vehicles</code> in <code>server.cfg</code>: 0 nobody, 1 passengers, 2 everyone. <code>fromVehicle = false</code> keeps a big gun out of it. A driver on a controller can't fire, because the triggers drive. Experimental: others see the gun only while it is used, and the arms don't point with it.</p>
 <h2 id="shots-through-walls">Shots through walls</h2>
 <p>The server has no map of the city. When a player is hit, it asks the games of people nearby whether a wall is in between, and if enough of them say so, the hit doesn't count.</p>
 <div class="scroll"><table>
@@ -137,13 +145,13 @@
 <ul>
 <li>After <a class="ref" href="../server/events.html#playerShotPlayer"><code>playerShotPlayer</code></a> comes <a class="ref" href="../client/events.html#playerHitPlayer"><code>playerHitPlayer</code></a> with <code>how</code> set to <code>'gun'</code>. Your script takes the health there: <a href="../guides/fights.html">Fights and abilities</a>.</li>
 <li>Shared people from <a class="ref" href="../server/shared-entities.html#CreateWorldNpc"><code>CreateWorldNpc</code></a> can be shot once <a class="ref" href="../server/shared-entities.html#SetEntityInvincible"><code>SetEntityInvincible(entity, false)</code></a> allows it. You get <a class="ref" href="../server/events.html#playerShotEntity"><code>playerShotEntity</code></a>, <a class="ref" href="../server/events.html#entityDamaged"><code>entityDamaged</code></a> and <a class="ref" href="../server/events.html#entityDied"><code>entityDied</code></a>.</li>
-<li><a class="ref" href="../server/events.html#playerShotVehicle"><code>playerShotVehicle</code></a> and <a class="ref" href="../server/events.html#playerShotObject"><code>playerShotObject</code></a> tell you about cars and things that were hit.</li>
+<li><a class="ref" href="../server/events.html#playerShotVehicle"><code>playerShotVehicle</code></a> and <a class="ref" href="../server/events.html#playerShotObject"><code>playerShotObject</code></a> tell you about cars and things that were hit. <a class="ref" href="../server/commands-and-events.html#CancelEvent"><code>CancelEvent()</code></a> in the first and the car takes no damage. Both are experimental.</li>
 <li><a class="ref" href="../server/events.html#weaponFired"><code>weaponFired</code></a> comes for every shot. Keep what you do there short.</li>
 <li>Don't answer <a class="ref" href="../client/events.html#playerHitPlayer"><code>playerHitPlayer</code></a> and nobody gets hurt.</li>
 </ul></div><nav class="pn" aria-label="Next and previous guide"><a href="../guides/fights.html"><small>Before</small>Fights and abilities</a><a href="../guides/cars.html"><small>Next</small>Cars and trucks</a></nav></main>
-<aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what-the-server-does">What the server does</a></li><li><a href="#what-players-press">What players press</a></li><li><a href="#your-own-gun">Your own gun</a></li><li><a href="#rules-about-shooting">Rules about shooting</a></li><li><a href="#how-it-looks">How it looks</a></li><li><a href="#silencers-scopes-and-shared-ammo">Silencers, scopes and shared ammo</a></li><li><a href="#armour-power-and-endless-rounds">Armour, power and endless rounds</a></li><li><a href="#from-a-car">From a car</a></li><li><a href="#shots-through-walls">Shots through walls</a></li><li><a href="#guns-and-other-people">Guns and other people</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what-the-server-does">What the server does</a></li><li><a href="#what-players-press">What players press</a></li><li><a href="#your-own-gun">Your own gun</a></li><li><a href="#rules-about-shooting">Rules about shooting</a></li><li><a href="#how-it-looks">How it looks</a></li><li><a href="#silencers-and-shared-ammo">Silencers and shared ammo</a></li><li><a href="#armour-power-and-endless-rounds">Armour, power and endless rounds</a></li><li><a href="#from-a-car">From a car</a></li><li><a href="#shots-through-walls">Shots through walls</a></li><li><a href="#guns-and-other-people">Guns and other people</a></li></ul></aside>
 <footer class="foot"><div>
-<p><b>Gotham Reborn</b> docs for server owners. Made from the server's own function list, last built 22 December 2026, 1:13 PM Sydney time.</p>
+<p><b>Gotham Reborn</b> docs for server owners. Made from the server's own function list, last built 22 December 2026, 1:14 PM Sydney time.</p>
 <p>The mod is not released yet. A fan project, not affiliated with or endorsed by Warner Bros. Games, Rocksteady Studios or DC. <a href="../credits.html">Credits and licences</a></p>
 </div></footer>
 <dialog class="search" aria-label="Search"><form method="dialog"><label><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z"/></svg><input id="q" type="search" placeholder="Function, event or topic" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="hits"></label><button aria-label="Close">Esc</button></form><ul id="hits"></ul></dialog>

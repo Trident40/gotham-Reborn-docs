@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 1:13 PM Sydney time",
+ "built": "22 December 2026, 1:14 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -17488,7 +17488,20 @@
    "side": "client script",
    "category": "Threads and time",
    "description": "Runs the function again and again, with that pause between. It ends with ClearInterval or with an error.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "run",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    },
+    {
+     "name": "milliseconds",
+     "optional": false,
+     "type": "number",
+     "note": ""
+    }
+   ],
    "returns": "number",
    "state": null,
    "example": "SetInterval(function() print(GetPlayerCoordsNow()) end, 5000)",
@@ -17499,7 +17512,14 @@
    "side": "client script",
    "category": "Threads and time",
    "description": "Ends a SetInterval.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "number",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
    "returns": "",
    "state": null,
    "example": "local timer = SetInterval(function() print('tick') end, 1000)\nSetTimeout(5000, function() ClearInterval(timer) end)",
@@ -17510,7 +17530,14 @@
    "side": "client script",
    "category": "Threads and time",
    "description": "Takes back a SetTimeout that has not run yet.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "number",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
    "returns": "",
    "state": null,
    "example": "local hint = SetTimeout(5000, function() ShowNotification('Press E at the door.') end)\nClearTimeout(hint)",
@@ -17646,7 +17673,26 @@
    "side": "client script",
    "category": "Events",
    "description": "The same as TriggerServerEvent, for scripts from elsewhere: big events are always sent in pieces, so the speed is not needed.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "bytesPerSecond",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "...",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
    "returns": "boolean",
    "state": null,
    "example": "TriggerLatentServerEvent('drawing:save', 50000, {1, 2, 3})",
@@ -17668,7 +17714,20 @@
    "side": "client script",
    "category": "Callbacks",
    "description": "Asks the server and waits for what the handler of RegisterServerCallback returns: `local price = TriggerServerCallback('shop:price', 'rope')`. nil after 15 seconds or if nobody answers. Use it in a thread or handler.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "...",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
    "returns": "values",
    "state": null,
    "example": "local price = TriggerServerCallback('shop:price', 'rope')\nif price then ShowNotification('$' .. price) end",
@@ -17679,7 +17738,20 @@
    "side": "client script",
    "category": "Callbacks",
    "description": "Answers TriggerClientCallback(id, name, ...) of the server: handler(...) may wait, and what it returns goes back.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    }
+   ],
    "returns": "",
    "state": null,
    "example": "RegisterClientCallback('radio:volume', function() return GetResourceKvp('volume') or 5 end)",
@@ -17750,7 +17822,14 @@
    "side": "client script",
    "category": "Commands and keys",
    "description": "The key the command is on for this player, such as 'E', to show it in a hint. nil if no script called RegisterKeyMapping for it.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "command",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
    "returns": "text",
    "state": null,
    "example": "DrawText('[' .. (GetKeyMapping('clock') or '?') .. '] clock', 0.5, 0.95)",
@@ -17801,7 +17880,14 @@
    "side": "client script",
    "category": "Resources",
    "description": "Reads a file named in client_files of batmanifest.lua. nil if it is not there. LoadResourceFile(resource, path) reads one of another resource.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "path",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
    "returns": "text",
    "state": null,
    "example": "local words = json.decode(LoadResourceFile('words.json') or '{}')",
@@ -17812,7 +17898,14 @@
    "side": "client script",
    "category": "Resources",
    "description": "Runs another Lua file of this resource once and gives what it returns: `require 'modules.shop'` is modules/shop.lua, which client_files names.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "module",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
    "returns": "value",
    "state": null,
    "example": "local draw = require 'modules.draw'             -- named in client_files",
@@ -18527,7 +18620,14 @@
    "side": "client script",
    "category": "Web pages",
    "description": "Which page lies on top: -1000 to 1000, normally 0. Put a HUD at -1, so menus cover it.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "z",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
    "returns": "",
    "state": null,
    "example": "SetNuiZindex(-1)                                -- our HUD lies under menus",
@@ -18538,7 +18638,14 @@
    "side": "client script",
    "category": "Web pages",
    "description": "Shows a page of this resource, like 'ui/news.html' from files, on the video screens around the city and on televisions. nil gives them back. EXPERIMENTAL: not tried in the game yet.",
-   "parameters": [],
+   "parameters": [
+    {
+     "name": "page",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
    "returns": "",
    "state": null,
    "example": "ShowPageOnCityScreens('ui/news.html')",
