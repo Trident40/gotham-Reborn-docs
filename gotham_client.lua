@@ -135,7 +135,7 @@ function TriggerServerCallback(name, ...) end
 ---@param handler function
 function RegisterClientCallback(name, handler) end
 
----Adds /name in this player's chat box. handler(source, args, text): source is 0, args the list of words, text the whole line. It hides a command of the server with the same name.
+---Adds /name in this player's chat box and name in their console (F8). handler(source, args, text): source is 0, args the list of words, text the whole line. It hides a command of the server with the same name.
 ---@param name string
 ---@param handler function
 function RegisterCommand(name, handler) end
@@ -156,6 +156,10 @@ function GetKeyMapping(command) end
 ---@param text string
 ---@return boolean # boolean
 function ExecuteCommand(text) end
+
+---Writes a line to this player's console (F8) and their gothamrp.log. ^1 to ^9 in the text change its colour: ^1 red, ^2 green, ^3 yellow, ^4 blue, ^5 light blue, ^6 purple, ^7 normal, ^8 orange, ^9 grey.
+---@param ... any
+function print(...) end
 
 ---Name of the resource this script belongs to.
 ---@return string # text
@@ -237,6 +241,22 @@ function GetPlayers() end
 ---@param align? any
 ---@param font? any
 function DrawText(text, x, y, size, color, align, font) end
+
+---Draws a PNG picture of this resource for one frame: `DrawImage('img/badge.png', 0.9, 0.05, 0.05)`. client_files names it; '@other/img/badge.png' is one of another resource. Without a height it keeps its shape. color tints it, 0xFFFFFF80 is half see-through. Up to 2048 x 2048 points, not interlaced. Large pictures belong into a page.
+---@param file any
+---@param x number
+---@param y number
+---@param width number
+---@param height? number
+---@param color? any
+---@param degrees? any
+function DrawImage(file, x, y, width, height, color, degrees) end
+
+---The size of such a picture in points.
+---@param file any
+---@return any # width
+---@return any # height
+function GetImageSize(file) end
 
 ---Fills a box for one frame; x and y are its top left corner, all from 0 to 1.
 ---@param x number
@@ -472,6 +492,29 @@ function GetPlayerAnims(filter) end
 ---@return vector3? position
 ---@return string? what
 function GetPlayerAim(range) end
+
+---Makes the character smaller or bigger on their own screen, 0.5 to 2, with the space they take up.
+---@param scale number number
+---@return boolean done
+function SetPlayerScale(scale) end
+
+---Tells the size set with SetPlayerScale; 1 is the usual size.
+---@return number? scale
+function GetPlayerScale() end
+
+---Gives the game's own armour against blows or bullets: hits of the game's people take it away before the health.
+---@param kind string text
+---@param amount integer number
+---@param most? integer number
+---@return boolean done
+function SetPlayerArmour(kind, amount, most) end
+
+---Reads the armour against blows and against bullets, and the most of each.
+---@return integer? blows
+---@return integer? bullets
+---@return integer? mostBlows
+---@return integer? mostBullets
+function GetPlayerArmour() end
 
 ---Makes the character turn their head to a place.
 ---@param position vector3 vector3
@@ -885,6 +928,28 @@ function SetPlayerPlateVisible(target, visible) end
 ---@return string? key
 function GetRegisteredKey(action) end
 
+---Tells the voice mode (empty = off), how far it carries (0 = radio), and whom the player hears, one id per line.
+---@return string? mode
+---@return boolean? talking
+---@return number? metres
+---@return boolean? muted
+---@return string? speaking
+function GetVoiceState() end
+
+---Makes one person's voice quieter or louder for this player, 0 to 2; 1 is normal again. Ends when either leaves.
+---@param player integer number
+---@param volume number number
+---@return boolean done
+function SetPlayerVoiceVolume(player, volume) end
+
+---Asks the player to move to another server, always showing its address, and takes them there on a yes.
+---@param address string text
+---@param name? string text
+---@param text? string text
+---@param seconds? number seconds
+---@return boolean? accepted
+function OfferServer(address, name, text, seconds) end
+
 ---Reports a key such as E, F6 or MOUSE4 with keyPressed. The player may pick another; [key:ACTION] in a text shows it.
 ---@param action string text
 ---@param key string text
@@ -1248,7 +1313,7 @@ function ShowGameWarning(text) end
 ---@return boolean? open
 function IsPauseMenuOpen() end
 
----Keeps the game's pause menu and mission wheel from opening, during a race or scene; our own menu on F8 still opens.
+---Keeps the game's pause menu and mission wheel from opening, during a race or scene; our own menus still open.
 ---@param blocked boolean boolean
 ---@return boolean done
 function SetPauseMenuBlocked(blocked) end

@@ -59,11 +59,11 @@
   if (filter) {
     const rows = $$('.az tbody tr').map(tr => [tr, tr.textContent.toLowerCase()]);
     const run = () => {
-      const words = filter.value.toLowerCase().split(/\s+/).filter(Boolean), side = $('[name=side]:checked').value; let n = 0;
-      for (const [tr, text] of rows) { const on = (!side || tr.dataset.side === side) && words.every(w => text.includes(w)); tr.hidden = !on; n += on; }
+      const words = filter.value.toLowerCase().split(/\s+/).filter(Boolean), side = $('[name=side]:checked').value, test = $('#test') ? $('#test').value : ''; let n = 0;
+      for (const [tr, text] of rows) { const on = (!side || tr.dataset.side === side) && (!test || tr.dataset.test === test) && words.every(w => text.includes(w)); tr.hidden = !on; n += on; }
       $('#count').textContent = n === 1 ? '1 function' : n + ' functions';
     };
-    $('.filter').addEventListener('input', run); run();
+    $('.filter').addEventListener('input', run); $('.filter').addEventListener('change', run); run();
   }
 
   // search

@@ -24,6 +24,7 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Fights and abilities](https://trident40.github.io/gotham-Reborn-docs/guides/fights.html): Decide who can hurt whom and what happens to the loser, and how much of Batman your players get.
 - [Menus, forms and talk](https://trident40.github.io/gotham-Reborn-docs/guides/windows.html): Lists with sliders, forms, people who talk, letters, scoreboards and small tests. Built into the game, one line each.
 - [Guns and shooting](https://trident40.github.io/gotham-Reborn-docs/guides/guns.html): Make your own guns, sell them, count every round and decide where nobody shoots.
+- [The chat box](https://trident40.github.io/gotham-Reborn-docs/guides/chat.html): The chat is built in. Give lines a tag, an icon and a tab, add your own ways to talk, and restyle the box without writing a page.
 - [Cars and trucks](https://trident40.github.io/gotham-Reborn-docs/guides/cars.html): Put cars, vans, trucks, tanks and a drone on the street for everybody. Lock them, sell them, wreck them, repair them.
 - [Voice](https://trident40.github.io/gotham-Reborn-docs/guides/voice.html): Voice chat is built in. Give people radios, phones and megaphones, or take their voice away.
 - [Web page parts](https://trident40.github.io/gotham-Reborn-docs/guides/ui-parts.html): Menus, forms, wheels, notices and skill checks in one line of Lua each. You write no HTML.
@@ -34,6 +35,7 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [The character creator](https://trident40.github.io/gotham-Reborn-docs/guides/character-creator.html): Decide what new players are asked and which outfits they may pick, or bring a creator of your own.
 - [Web requests](https://trident40.github.io/gotham-Reborn-docs/guides/web-requests.html): Talk to Discord, your website or any other service from a server script, and let them talk to you.
 - [Never trust the player's PC](https://trident40.github.io/gotham-Reborn-docs/guides/safety.html): Server scripts can't be read or changed by players. Client scripts and pages can, and what comes from a player can be faked.
+- [The console](https://trident40.github.io/gotham-Reborn-docs/guides/console.html): Every player has a console on F8. It shows what your client scripts print, their errors with file and line, and what each resource costs.
 - [Testing and finding errors](https://trident40.github.io/gotham-Reborn-docs/guides/testing.html): Find mistakes before your players do, and find out what went wrong when they do it first.
 - [Helper resources](https://trident40.github.io/gotham-Reborn-docs/reference/core-resources.html): A few small helpers that come with the server. Run them, change them or leave them out.
 - [Credits and licences](https://trident40.github.io/gotham-Reborn-docs/credits.html): Fonts, pictures and icons used on this site.

@@ -198,13 +198,14 @@ function SaveResourceFile(path, text) end
 ---@param kind? string
 function NotifyPlayer(id, text, kind) end
 
----Sends a chat line in the colour of the channel: say, action, whisper, shout, looc, ooc, radio, crew, private, staff, announcement or emergency. The last two also show at the top of the screen. id can be -1 for everyone or a list of ids; from is the id of the player who speaks, if there is one.
+---Sends a chat line in the colour of the channel: say, action, whisper, shout, looc, ooc, radio, crew, private, staff, announcement or emergency. The last two also show at the top of the screen. id can be -1 for everyone or a list of ids; from is the id of the player who speaks, if there is one. color, such as 0xFFCC00FF, replaces that of the channel.
 ---@param id integer|integer[]
 ---@param channel any
 ---@param name string
 ---@param text string
 ---@param from? integer
-function SendChatMessage(id, channel, name, text, from) end
+---@param color any
+function SendChatMessage(id, channel, name, text, from, color) end
 
 ---Sends a chat line to the player and everyone within that distance. Returns how many others heard it.
 ---@param id integer|integer[]
@@ -248,7 +249,7 @@ function SetPlace(name, coords) end
 ---@return boolean # boolean
 function RemovePlace(name) end
 
----Adds /name. handler(id, args, text): args is the list of words, text everything after the command. options is a table, all of it optional: help (the text for /commands, and what the player's chat box suggests while they type; "/pay WHO AMOUNT" is a good form), group (heading there), role ("staff" or "admin"; everyone else is told the command does not exist), permission (a name for HasPlayerPermission, in place of role), guests (true = also without a character), speech (true = refused while muted), visible (function(id) -> boolean, whether /commands lists it). true instead of a table means role = "staff".
+---Adds /name. handler(id, args, text): args is the list of words, text everything after the command. options is a table, all of it optional: help (the text for /commands, and what the player's chat box suggests while they type; "/pay WHO AMOUNT" is a good form), group (heading there), role ("staff" or "admin"; everyone else is told the command does not exist), permission (a name for HasPlayerPermission, in place of role), guests (true = also without a character), speech (true = refused while muted), visible (function(id) -> boolean, whether /commands lists it), chatMode (the command becomes a way to talk the player picks in the chat box with TAB: a name such as "Whisper", or {label = "Whisper", icon = "lips", color = 0xA8A8A8FF}). true instead of a table means role = "staff".
 ---@param name string
 ---@param handler function
 ---@param options table|boolean|nil
@@ -1988,7 +1989,7 @@ function SetCharacterLook(id, character, look, head) end
 ---@return string? # reason
 function PreviewLook(id, look, head) end
 
----Hides, moves, resizes or fades one part of our HUD: status, wanted, compass, names, waypoint, notifications, title, phone, chat, voice, speakers or turf. x and y move it, in screen heights (0.1 = a tenth). What you leave out stays. id -1 = everyone, also those who join later. Guide: custom-hud.md.
+---Hides, moves, resizes or fades one part of our HUD: status, wanted, compass, names, waypoint, notifications, title, phone, chat, voice, speakers, turf or joins (the chat lines about who comes and goes). x and y move it, in screen heights (0.1 = a tenth). What you leave out stays. id -1 = everyone, also those who join later. Guide: custom-hud.md.
 ---@param id integer|integer[]
 ---@param part any
 ---@param _visible__x__y__scale__opacity_ any
@@ -2172,6 +2173,33 @@ function GetPlayerAnims(id, filter) end
 ---@return vector3? position
 ---@return string? what
 function GetPlayerAim(id, range) end
+
+---Makes the character smaller or bigger on their own screen, 0.5 to 2, with the space they take up.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param scale number number
+---@return boolean sent
+function SetPlayerScale(id, scale) end
+
+---Tells the size set with SetPlayerScale; 1 is the usual size. Waits for the player's game.
+---@param id integer
+---@return number? scale
+function GetPlayerScale(id) end
+
+---Gives the game's own armour against blows or bullets: hits of the game's people take it away before the health.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param kind string text
+---@param amount integer number
+---@param most? integer number
+---@return boolean sent
+function SetPlayerArmour(id, kind, amount, most) end
+
+---Reads the armour against blows and against bullets, and the most of each. Waits for the player's game.
+---@param id integer
+---@return integer? blows
+---@return integer? bullets
+---@return integer? mostBlows
+---@return integer? mostBullets
+function GetPlayerArmour(id) end
 
 ---Makes the character turn their head to a place.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
@@ -2653,6 +2681,31 @@ function SetPlayerPlateVisible(id, target, visible) end
 ---@return string? key
 function GetRegisteredKey(id, action) end
 
+---Tells the voice mode (empty = off), how far it carries (0 = radio), and whom the player hears, one id per line. Waits for the player's game.
+---@param id integer
+---@return string? mode
+---@return boolean? talking
+---@return number? metres
+---@return boolean? muted
+---@return string? speaking
+function GetVoiceState(id) end
+
+---Makes one person's voice quieter or louder for this player, 0 to 2; 1 is normal again. Ends when either leaves.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param player integer number
+---@param volume number number
+---@return boolean sent
+function SetPlayerVoiceVolume(id, player, volume) end
+
+---Asks the player to move to another server, always showing its address, and takes them there on a yes. Waits for the player's game.
+---@param id integer
+---@param address string text
+---@param name? string text
+---@param text? string text
+---@param seconds? number seconds
+---@return boolean? accepted
+function OfferServer(id, address, name, text, seconds) end
+
 ---Reports a key such as E, F6 or MOUSE4 with keyPressed. The player may pick another; [key:ACTION] in a text shows it.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param action string text
@@ -3069,7 +3122,7 @@ function ShowGameWarning(id, text) end
 ---@return boolean? open
 function IsPauseMenuOpen(id) end
 
----Keeps the game's pause menu and mission wheel from opening, during a race or scene; our own menu on F8 still opens.
+---Keeps the game's pause menu and mission wheel from opening, during a race or scene; our own menus still open.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param blocked boolean boolean
 ---@return boolean sent
