@@ -772,7 +772,7 @@ function SetPlayerDowned(id, seconds) end
 ---@return boolean # boolean
 function IsPlayerDowned(id) end
 
----Every vehicle there is: {model, label, kind, seats}. kind: car, truck, armour, tank or flyer.
+---Every vehicle there is: {model, label, kind, seats, colours}. kind: car, truck, armour, tank or flyer. colours: the ones the game has for it, empty if only one; SetVehicleColour takes any other too.
 ---@return table[] # list
 function GetVehicleModels() end
 
@@ -2227,6 +2227,11 @@ function SetHudFeed(id, on) end
 ---@param range any
 function SetHudPoint(id, name, coords, range) end
 
+---Writes on our plate in the top right corner whatever your server is about: big = the large text ("$415", "82 HP"), side = beside it, line = under it, icon = a name from ui-kit.md, stars = 0 to 5 under the plate. All of it optional; each call replaces the one before. Without a table: no plate. Nobody has one until a script sets it. id -1 = everyone, also those who join later.
+---@param id integer|integer[]
+---@param _big__side__line__icon__stars_ any
+function SetHudStatus(id, _big__side__line__icon__stars_) end
+
 ---A place nobody sees: only the events entityEntered and entityLeft, worked out by the server. height is up and down from the coords, 3 metres if you don't say. Counts as a marker.
 ---@param coords vector3
 ---@param radius? number
@@ -2275,3 +2280,64 @@ function GetPlayersNear(coords, metres, bucket) end
 ---@param invisible any
 ---@return boolean # boolean
 function SetPlayerInvisible(id, invisible) end
+
+---Whether that seat exists and nobody sits on it. 0 drives.
+---@param vehicle any
+---@param seat any
+---@return boolean # boolean
+function IsVehicleSeatFree(vehicle, seat) end
+
+---Repaints it: a colour like 0xFFCC00FF, or nil for the one it comes with. The cars, the pickup, the taxis and the small van take any colour; on the others it may not show.
+---@param vehicle any
+---@param color any
+---@return boolean # boolean
+function SetVehicleColour(vehicle, color) end
+
+---Its colour, or nil if it has the one it comes with.
+---@param vehicle any
+---@return number # number
+function GetVehicleColour(vehicle) end
+
+---0 to 100, shown to who sits in it. At 0 it does not drive. Your script counts it down. nil: no fuel gauge, and it always drives.
+---@param vehicle any
+---@param percent any
+---@return boolean # boolean
+function SetVehicleFuel(vehicle, percent) end
+
+---Whole percent, or nil if no script set it.
+---@param vehicle any
+---@return number # number
+function GetVehicleFuel(vehicle) end
+
+---Its number, up to 10 letters. Players read it when they stand next to it.
+---@param vehicle any
+---@param text string
+---@return boolean # boolean
+function SetVehiclePlate(vehicle, text) end
+
+---Empty if it has none.
+---@param vehicle any
+---@return string # text
+function GetVehiclePlate(vehicle) end
+
+---Everything worth saving: model, colour, health, fuel, plate, maxSpeed, power, locked, coords and heading.
+---@param vehicle any
+---@return any # table
+function GetVehicleProperties(vehicle) end
+
+---Gives a vehicle what GetVehicleProperties returned: colour, health, fuel, plate, maxSpeed, power and locked, as far as they are in the table. It does not move it.
+---@param vehicle any
+---@param properties any
+---@return boolean # boolean
+function SetVehicleProperties(vehicle, properties) end
+
+---Which players can see it: those in the same routing bucket. New ones are in 0; -1 = all buckets. Who sits in it keeps it.
+---@param vehicle any
+---@param bucket integer
+---@return boolean # boolean
+function SetVehicleRoutingBucket(vehicle, bucket) end
+
+---The bucket it is in.
+---@param vehicle any
+---@return number # number
+function GetVehicleRoutingBucket(vehicle) end

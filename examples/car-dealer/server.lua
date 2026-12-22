@@ -14,8 +14,7 @@ local function park(id)
     if not car or not DoesVehicleExist(car) then return end
     local mine = GetPlayerData(id, 'dealer:car')
     if mine then
-        mine.health = GetVehicleHealth(car)
-        SetPlayerData(id, 'dealer:car', mine)
+        SetPlayerData(id, 'dealer:car', GetVehicleProperties(car))   -- model, paint, damage, fuel, plate
     end
     DeleteVehicle(car)
 end
@@ -52,7 +51,8 @@ RegisterCommand('mycar', function(id)
     if not car then return NotifyPlayer(id, why, 'warn') end
     out[id] = car
     SetVehicleKeys(car, id)
-    SetVehicleHealth(car, math.max(100, mine.health or 1000))  -- a wreck comes back barely running
+    mine.health = math.max(100, mine.health or 1000)           -- a wreck comes back barely running
+    SetVehicleProperties(car, mine)
 end, {help = '/mycar'})
 
 RegisterCommand('park', function(id)

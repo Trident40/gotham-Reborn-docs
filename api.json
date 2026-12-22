@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 11:58 AM Sydney time",
+ "built": "22 December 2026, 12:08 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -3382,6 +3382,30 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#GetHudParts"
   },
   {
+   "name": "SetHudStatus",
+   "side": "server",
+   "category": "The players' HUD",
+   "description": "Writes on our plate in the top right corner whatever your server is about: big = the large text (\"$415\", \"82 HP\"), side = beside it, line = under it, icon = a name from ui-kit.md, stars = 0 to 5 under the plate. All of it optional; each call replaces the one before. Without a table: no plate. Nobody has one until a script sets it. id -1 = everyone, also those who join later.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "_big__side__line__icon__stars_",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetHudStatus(id, {big = FormatMoney(GetPlayerMoney(id, 'cash')), line = GetPlayerJob(id), icon = 'cash'})\nSetHudStatus(id)                                -- no plate",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudStatus"
+  },
+  {
    "name": "SetHudFeed",
    "side": "server",
    "category": "The players' HUD",
@@ -3595,7 +3619,7 @@
    "name": "GetVehicleModels",
    "side": "server",
    "category": "Vehicles",
-   "description": "Every vehicle there is: {model, label, kind, seats}. kind: car, truck, armour, tank or flyer.",
+   "description": "Every vehicle there is: {model, label, kind, seats, colours}. kind: car, truck, armour, tank or flyer. colours: the ones the game has for it, empty if only one; SetVehicleColour takes any other too.",
    "parameters": [],
    "returns": "list",
    "state": null,
@@ -4344,6 +4368,240 @@
    "state": null,
    "example": "SetVehiclePower(car, 1.5)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehiclePower"
+  },
+  {
+   "name": "IsVehicleSeatFree",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Whether that seat exists and nobody sits on it. 0 drives.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "seat",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if IsVehicleSeatFree(car, 1) then PutPlayerInVehicle(id, car, 1) end      -- beside the driver",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#IsVehicleSeatFree"
+  },
+  {
+   "name": "SetVehicleColour",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Repaints it: a colour like 0xFFCC00FF, or nil for the one it comes with. The cars, the pickup, the taxis and the small van take any colour; on the others it may not show.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleColour(car, 0x8C1C13FF)               -- blood red\nSetVehicleColour(car, nil)                      -- as it came",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleColour"
+  },
+  {
+   "name": "GetVehicleColour",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Its colour, or nil if it has the one it comes with.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "if GetVehicleColour(car) then NotifyPlayer(id, 'Somebody painted this one.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleColour"
+  },
+  {
+   "name": "SetVehicleFuel",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "0 to 100, shown to who sits in it. At 0 it does not drive. Your script counts it down. nil: no fuel gauge, and it always drives.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "percent",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "CreateThread(function()\n    while DoesVehicleExist(car) do\n        Wait(10000)\n        local fuel = GetVehicleFuel(car) or 100\n        if IsVehicleEngineOn(car) then SetVehicleFuel(car, math.max(0, fuel - 1)) end\n    end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleFuel"
+  },
+  {
+   "name": "GetVehicleFuel",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Whole percent, or nil if no script set it.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "local fuel = GetVehicleFuel(car)\nif fuel and fuel < 10 then NotifyPlayer(id, 'Nearly empty.', 'warn') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleFuel"
+  },
+  {
+   "name": "SetVehiclePlate",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Its number, up to 10 letters. Players read it when they stand next to it.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehiclePlate(car, 'GTH ' .. math.random(100, 999))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehiclePlate"
+  },
+  {
+   "name": "GetVehiclePlate",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Empty if it has none.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "NotifyPlayer(id, 'The plate says ' .. GetVehiclePlate(car) .. '.')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehiclePlate"
+  },
+  {
+   "name": "GetVehicleProperties",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Everything worth saving: model, colour, health, fuel, plate, maxSpeed, power, locked, coords and heading.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "table",
+   "state": null,
+   "example": "SetPlayerData(id, 'garage:car', GetVehicleProperties(car))      -- all of it in one go\nDeleteVehicle(car)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleProperties"
+  },
+  {
+   "name": "SetVehicleProperties",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Gives a vehicle what GetVehicleProperties returned: colour, health, fuel, plate, maxSpeed, power and locked, as far as they are in the table. It does not move it.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "properties",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local saved = GetPlayerData(id, 'garage:car')\nif saved then\n    local back = CreateVehicle(saved.model, vector3(12, 0, 3), 90)\n    if back then SetVehicleProperties(back, saved) end\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleProperties"
+  },
+  {
+   "name": "SetVehicleRoutingBucket",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Which players can see it: those in the same routing bucket. New ones are in 0; -1 = all buckets. Who sits in it keeps it.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "bucket",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleRoutingBucket(car, 5)                 -- only for the players of that race",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleRoutingBucket"
+  },
+  {
+   "name": "GetVehicleRoutingBucket",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The bucket it is in.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "if GetVehicleRoutingBucket(car) ~= GetPlayerRoutingBucket(id) then return end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleRoutingBucket"
   },
   {
    "name": "RegisterWeapon",
