@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 12:43 PM Sydney time",
+ "built": "22 December 2026, 12:44 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
