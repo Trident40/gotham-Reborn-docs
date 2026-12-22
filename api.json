@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 5:07 PM Sydney time",
+ "built": "22 December 2026, 5:37 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -8188,7 +8188,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "FadeScreenOut(id, 0.5)\nWait(600)\nSetPlayerCoords(id, vector3(120, -40, 12), 90)\nFadeScreenIn(id, 0.5)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerCoords"
   },
@@ -8207,7 +8207,7 @@
    ],
    "returns": "position: vector3, heading: degrees",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local at, heading = GetPlayerCoordsNow(id)\nif at then print(at, heading) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerCoordsNow"
   },
@@ -8232,7 +8232,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerHeading(id, 180)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerHeading"
   },
@@ -8257,7 +8257,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "FreezePlayer(id, true)\nShowProgress(id, 'Being searched', 6)\nFreezePlayer(id, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#FreezePlayer"
   },
@@ -8288,7 +8288,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerControl(id, false, true)   -- can't move, can look around",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerControl"
   },
@@ -8313,7 +8313,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerInvincible(id, true)       -- safe inside the clinic",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerInvincible"
   },
@@ -8332,7 +8332,7 @@
    ],
    "returns": "health: number, maxHealth: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local health, most = GetPlayerHealth(id)\nif health and health < most / 2 then NotifyPlayer(id, 'You need a doctor.', 'warn') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerHealth"
   },
@@ -8363,7 +8363,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerHealth(id, 100)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerHealth"
   },
@@ -8388,7 +8388,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "DamagePlayer(id, 15)\nShowSubtitle(id, 'That stove was hot.', 3)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#DamagePlayer"
   },
@@ -8432,7 +8432,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerVisible(id, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerVisible"
   },
@@ -8457,7 +8457,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerSpeedScale(id, 0.6)    -- a heavy crate",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerSpeedScale"
   },
@@ -8482,7 +8482,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerVelocity(id, vector3(0, 0, 9))   -- up",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerVelocity"
   },
@@ -8544,7 +8544,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local first = (GetPlayerAnims(id, 'idle') or ''):match('[^\\n]+')\nif first then PlayPlayerAnim(id, first, true) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#PlayPlayerAnim"
   },
@@ -8563,7 +8563,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StopPlayerAnim(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#StopPlayerAnim"
   },
@@ -8594,7 +8594,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "for _, ability in ipairs({'glide', 'grapple', 'gadgets'}) do\n    SetPlayerAbility(id, ability, false)\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerAbility"
   },
@@ -8613,7 +8613,7 @@
    ],
    "returns": "movement: text, speed: metres/s, inVehicle: boolean, ragdoll: boolean, dead: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local movement, speed, inVehicle = GetPlayerState(id)\nif movement == 'falling' then ShowNotification(id, 'Mind the ground.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerState"
   },
@@ -8638,7 +8638,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerGravity(id, 0.4)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerGravity"
   },
@@ -8663,7 +8663,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerJumpHeight(id, 2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerJumpHeight"
   },
@@ -8688,7 +8688,7 @@
    ],
    "returns": "names: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = GetPlayerAnims(id, 'talk')\nprint(names)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerAnims"
   },
@@ -8713,7 +8713,7 @@
    ],
    "returns": "hit: boolean, position: vector3, what: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local hit, position, what = GetPlayerAim(id, 50)\nif hit then AddMarker(id, position, 1) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerAim"
   },
@@ -8738,7 +8738,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerScale(id, 0.8)                         -- a little smaller, 0.5 to 2",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerScale"
   },
@@ -8757,7 +8757,7 @@
    ],
    "returns": "scale: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if GetPlayerScale(id) ~= 1 then SetPlayerScale(id, 1) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerScale"
   },
@@ -8794,7 +8794,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerArmour(id, 'bullets', 50, 100)         -- a vest: 50 now, 100 at most",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerArmour"
   },
@@ -8813,7 +8813,7 @@
    ],
    "returns": "blows: number, bullets: number, mostBlows: number, mostBullets: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local blows, bullets = GetPlayerArmour(id)\nif (bullets or 0) == 0 then NotifyPlayer(id, 'Your vest is gone.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerArmour"
   },
@@ -8838,7 +8838,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PlayerLookAt(id, vector3(120, -40, 60))        -- something on the roof?\nWait(3000)\nPlayerStopLooking(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#PlayerLookAt"
   },
@@ -8857,7 +8857,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PlayerStopLooking(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#PlayerStopLooking"
   },
@@ -8882,7 +8882,7 @@
    ],
    "returns": "found: boolean, position: vector3, heading: degrees, speed: metres/s",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local found, coords = GetPlayerPosition(id, suspect)      -- as this player sees them\nif found then PlayerLookAt(id, coords) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerPosition"
   },
@@ -8907,7 +8907,7 @@
    ],
    "returns": "visible: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if IsPlayerVisible(officer, suspect) then NotifyPlayer(officer, 'There he is!') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#IsPlayerVisible"
   },
@@ -8932,7 +8932,7 @@
    ],
    "returns": "ids: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local ids = GetPlayersNearby(id, 20) or ''\nfor other in ids:gmatch('%d+') do NotifyPlayer(tonumber(other), 'Somebody is watching you.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayersNearby"
   },
@@ -8951,7 +8951,7 @@
    ],
    "returns": "state: text, velocity: vector3, metres/s, speed: metres/s, crouched: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local state = GetPlayerMovement(id)\nif state == 'crouch' then NotifyPlayer(id, 'Quiet as a mouse.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerMovement"
   },
@@ -9044,7 +9044,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerCrouching(id, true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerCrouching"
   },
@@ -9063,7 +9063,7 @@
    ],
    "returns": "movement: text, weapon: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local movement, weapon = GetPlayerStance(id)\nprint(movement, weapon)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerStance"
   },
@@ -9094,7 +9094,7 @@
    ],
    "returns": "position: vector3",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local head = GetPlayerBoneCoords(id, 0, 'head')     -- 0: the player's own character",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerBoneCoords"
   },
@@ -9131,7 +9131,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerHealthRegen(id, true, 2, 10)           -- 2 a second, 10 seconds after the last blow",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerHealthRegen"
   },
@@ -9156,7 +9156,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerHardLanding(id, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerHardLanding"
   },
@@ -9181,7 +9181,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = GetPlayerAnims(id, 'scratch')\nif names and names ~= '' then PlayPlayerGesture(id, names:match('[^\\n]+')) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#PlayPlayerGesture"
   },
@@ -9200,7 +9200,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StopPlayerGesture(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#StopPlayerGesture"
   },
@@ -9219,7 +9219,7 @@
    ],
    "returns": "playing: boolean",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "while IsPlayerInAnim(id) do Wait(200) end\nNotifyPlayer(id, 'Done.')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#IsPlayerInAnim"
   },
@@ -9244,7 +9244,7 @@
    ],
    "returns": "seconds: seconds",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local seconds = GetAnimDuration(id, anim)\nif seconds then Wait(math.floor(seconds * 1000)) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetAnimDuration"
   },
@@ -9269,7 +9269,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerAnimSpeed(id, 0.6)                     -- tired",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerAnimSpeed"
   },
@@ -9288,7 +9288,7 @@
    ],
    "returns": "kind: text, id: number, how: text, type: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local kind, who = GetPlayerLastDamage(id)\nif kind == 'player' then print('hurt by ' .. GetPlayerName(who)) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerLastDamage"
   },
@@ -9344,7 +9344,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetThugsIgnorePlayer(id, true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetThugsIgnorePlayer"
   },
@@ -9363,7 +9363,7 @@
    ],
    "returns": "inFight: boolean, underFire: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local fighting, underFire = GetPlayerDanger(id)\nif fighting or underFire then NotifyPlayer(id, 'Not during a fight.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerDanger"
   },
@@ -9388,7 +9388,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PlayPlayerVoice(id, 'Laugh')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#PlayPlayerVoice"
   },
@@ -9413,7 +9413,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetGameSpeed(id, 0.3)      -- slow motion\nWait(3000)\nSetGameSpeed(id, 1)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetGameSpeed"
   },
@@ -9438,7 +9438,7 @@
    ],
    "returns": "",
    "state": "seen working",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetCrowdEnabled(id, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetCrowdEnabled"
   },
@@ -9463,7 +9463,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetWorldGravity(-1, 0.2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetWorldGravity"
   },
@@ -9494,7 +9494,7 @@
    ],
    "returns": "hit: boolean, position: vector3, normal: direction, what: text, target: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local hit, position = Raycast(id, vector3(0, 0, 50), vector3(0, 0, 0))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#Raycast"
   },
@@ -9519,7 +9519,7 @@
    ],
    "returns": "found: boolean, ground: vector3",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local found, ground = GetGroundZ(id, vector3(120, -40, 60))\nif found then SetPlayerCoords(id, ground) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#GetGroundZ"
   },
@@ -9544,7 +9544,7 @@
    ],
    "returns": "loaded: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerCoords(id, there)\nwhile DoesPlayerExist(id) and not IsAreaLoaded(id, there) do Wait(250) end\nFadeScreenIn(id, 1)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#IsAreaLoaded"
   },
@@ -9569,7 +9569,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetRain(-1, 3)              -- a storm over everybody",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetRain"
   },
@@ -9600,7 +9600,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "LightningStrike(-1, 1)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#LightningStrike"
   },
@@ -9619,7 +9619,7 @@
    ],
    "returns": "area: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NotifyPlayer(id, 'You are in ' .. (GetAreaName(id) or 'the middle of nowhere') .. '.')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#GetAreaName"
   },
@@ -9644,7 +9644,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetLightningEnabled(-1, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetLightningEnabled"
   },
@@ -9706,7 +9706,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "LightningStrikeAt(-1, vector3(120, -40, 60))   -- -1: everybody sees it",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#LightningStrikeAt"
   },
@@ -9731,7 +9731,7 @@
    ],
    "returns": "raining: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local coords = GetPlayerCoords(id)\nif coords and IsRaining(id, coords) then NotifyPlayer(id, 'You are getting soaked.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#IsRaining"
   },
@@ -9756,7 +9756,7 @@
    ],
    "returns": "doors: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local doors = ListDoors(id, 10)\nfor line in (doors or ''):gmatch('[^\\n]+') do print(line) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#ListDoors"
   },
@@ -9787,7 +9787,7 @@
    ],
    "returns": "found: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local vault = vector3(12, 0, 3)                -- a place ListDoors told you\nfor _, player in ipairs(GetPlayers()) do SetDoorLocked(player, vault, true) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetDoorLocked"
   },
@@ -9818,7 +9818,7 @@
    ],
    "returns": "found: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local job, onDuty = GetPlayerJob(id)\nSetDoorUsable(id, vector3(12, 0, 3), job == 'Detective' and onDuty)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetDoorUsable"
   },
@@ -9868,7 +9868,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ResetDoors(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#ResetDoors"
   },
@@ -9905,7 +9905,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetWind(id, 90, 12, 6)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetWind"
   },
@@ -9924,7 +9924,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ResetWind(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#ResetWind"
   },
@@ -9949,7 +9949,7 @@
    ],
    "returns": "velocity: vector3, metres/s",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local wind = GetWind(id, GetPlayerCoords(id))\nif wind then print(math.floor(#wind) .. ' metres a second') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#GetWind"
   },
@@ -9998,7 +9998,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetFog(id, 0.4, 0x8899AAFF, 5, 80, 10)          -- rolls in over ten seconds",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetFog"
   },
@@ -10023,7 +10023,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ResetFog(id, 10)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#ResetFog"
   },
@@ -10042,7 +10042,7 @@
    ],
    "returns": "density: number, color: 0xRRGGBBAA, start: metres, end: metres",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print('fog here: ' .. (GetFog(id) or 0))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#GetFog"
   },
@@ -10073,7 +10073,7 @@
    ],
    "returns": "clear: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if HasLineOfSight(id, GetPlayerCoords(id) + vector3(0, 0, 1.6), there) then print('in plain view') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#HasLineOfSight"
   },
@@ -10110,7 +10110,7 @@
    ],
    "returns": "hit: boolean, position: vector3, normal: direction, kind: text, id: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local hit = SweepTrace(id, there, there + vector3(0, 0, 3), 0.5)\nif not hit then print('there is room') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SweepTrace"
   },
@@ -10141,7 +10141,7 @@
    ],
    "returns": "found: boolean, place: vector3",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "failed",
    "example": "local found, place = FindSafePlace(id, there, 10)\nif found then SetPlayerCoords(id, place) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#FindSafePlace"
   },
@@ -10166,7 +10166,7 @@
    ],
    "returns": "outside: number, rain: number, wetness: number",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local outside, rain = GetSurroundings(id, GetPlayerCoords(id))\nif (rain or 0) > 0.5 then NotifyPlayer(id, 'Find a roof.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#GetSurroundings"
   },
@@ -10191,7 +10191,7 @@
    ],
    "returns": "name: text, loaded: boolean, streets: boolean",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local area = GetAreaAt(id, GetPlayerCoords(id))\nif area then print(area) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#GetAreaAt"
   },
@@ -10210,7 +10210,7 @@
    ],
    "returns": "inside: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if IsInterior(id) then NotifyPlayer(id, 'No engines in here.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#IsInterior"
   },
@@ -10229,7 +10229,7 @@
    ],
    "returns": "loading: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "while IsWorldLoading(id) do Wait(250) end\nFadeScreenIn(id, 0.5)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#IsWorldLoading"
   },
@@ -10260,7 +10260,7 @@
    ],
    "returns": "list: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(ListGameObjects(id, 'ladder', 50))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#ListGameObjects"
   },
@@ -10297,7 +10297,7 @@
    ],
    "returns": "count: number",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetLampsEnabled(id, there, 60, false)           -- a power cut",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetLampsEnabled"
   },
@@ -10328,7 +10328,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "FadeScreenOut(id, 1)\nWait(1500)\nFadeScreenIn(id, 1)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#FadeScreenOut"
   },
@@ -10353,7 +10353,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "FadeScreenIn(id, 1)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#FadeScreenIn"
   },
@@ -10384,7 +10384,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShakeCamera(-1, 0.6, 2)     -- something fell over downtown",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#ShakeCamera"
   },
@@ -10415,7 +10415,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetCameraFov(id, 30, 1)     -- zoom in, over one second\nWait(4000)\nSetCameraFov(id, 0, 1)      -- and back",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetCameraFov"
   },
@@ -10458,7 +10458,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetLetterbox(id, true)\nSetCamera(id, vector3(10, 8, 6), vector3(0, 0, 2), 50)\nSetCamera(id, vector3(4, 8, 3), vector3(0, 0, 2), 40, 5)   -- glides there\nWait(5000)\nReleaseCamera(id, 1)\nSetLetterbox(id, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetCamera"
   },
@@ -10483,7 +10483,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ReleaseCamera(id, 1)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#ReleaseCamera"
   },
@@ -10508,7 +10508,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SpectatePlayer(id, suspect)\nWait(10000)\nSpectatePlayer(id, 0)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SpectatePlayer"
   },
@@ -10527,7 +10527,7 @@
    ],
    "returns": "position: vector3, direction: direction, degrees: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local position, direction = GetCamera(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#GetCamera"
   },
@@ -10558,7 +10558,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetScreenTint(id, 0x40000060, 0.2)   -- a red blink\nWait(300)\nSetScreenTint(id, 0, 0.6)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetScreenTint"
   },
@@ -10589,7 +10589,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetScreenEffect(id, 'scarecrow', true)\nWait(8000)\nSetScreenEffect(id, 'scarecrow', false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetScreenEffect"
   },
@@ -10614,7 +10614,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetLetterbox(id, true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetLetterbox"
   },
@@ -10633,7 +10633,7 @@
    ],
    "returns": "position: vector3, heading: degrees, pitch: number, degrees: number, direction: direction",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local position, heading, pitch = GetCameraView(id)\nif pitch and pitch > 60 then NotifyPlayer(id, 'Nothing up there but rain.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#GetCameraView"
   },
@@ -10658,7 +10658,7 @@
    ],
    "returns": "hit: boolean, position: vector3, kind: text, id: number, normal: direction",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local hit, position, kind, target = RaycastFromCamera(id, 5)\nif hit and kind == 'player' then NotifyPlayer(id, 'You look at ' .. GetPlayerName(target) .. '.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#RaycastFromCamera"
   },
@@ -10683,7 +10683,7 @@
    ],
    "returns": "onScreen: boolean, x: number, y: number, distance: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local on, x, y = WorldToScreen(id, vector3(12, 0, 5))\nif on then SetHudText(id, 'sign', 'Pawn shop', x, y) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#WorldToScreen"
   },
@@ -10702,7 +10702,7 @@
    ],
    "returns": "width: number, height: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local width, height = GetScreenSize(id)\nprint(width, height)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#GetScreenSize"
   },
@@ -10721,7 +10721,7 @@
    ],
    "returns": "seconds: number, perSecond: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local seconds, perSecond = GetFrameTime(id)\nprint(('%d frames a second'):format((perSecond or 0) // 1))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#GetFrameTime"
   },
@@ -10764,7 +10764,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetCameraAngles(id, there + vector3(0, 0, 40), vector3(-60, 90, 0), 70, 2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetCameraAngles"
   },
@@ -10807,7 +10807,7 @@
    ],
    "returns": "count: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "AddCameraPoint(id, there + vector3(20, 0, 10), there)\nAddCameraPoint(id, there + vector3(0, 20, 5), there, 4)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#AddCameraPoint"
   },
@@ -10832,7 +10832,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PlayCameraPath(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#PlayCameraPath"
   },
@@ -10851,7 +10851,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ClearCameraPath(id)\nReleaseCamera(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#ClearCameraPath"
   },
@@ -10870,7 +10870,7 @@
    ],
    "returns": "playing: boolean, progress: number, points: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "while GetCameraPath(id) do Wait(250) end\nReleaseCamera(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#GetCameraPath"
   },
@@ -10913,7 +10913,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "AttachCameraToPlayer(id, 0, vector3(-3, 1, 2), vector3(5, 0, 1))      -- over the shoulder",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#AttachCameraToPlayer"
   },
@@ -10956,7 +10956,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "AttachCameraToNpc(id, npc, vector3(1.2, 0, 1.7), vector3(0, 0, 1.6))  -- into their face",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#AttachCameraToNpc"
   },
@@ -10999,7 +10999,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "AttachCameraToObject(id, lift, vector3(-4, 0, 3), vector3(0, 0, 1))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#AttachCameraToObject"
   },
@@ -11030,7 +11030,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetCamera(id, there + vector3(0, 0, 12), there)\nPointCameraAtPlayer(id, 0)                      -- a camera on a wall that turns with them",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#PointCameraAtPlayer"
   },
@@ -11061,7 +11061,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PointCameraAtNpc(id, npc, vector3(0, 0, 1.6))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#PointCameraAtNpc"
   },
@@ -11092,7 +11092,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PointCameraAtObject(id, crate)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#PointCameraAtObject"
   },
@@ -11111,7 +11111,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StopPointingCamera(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#StopPointingCamera"
   },
@@ -11142,7 +11142,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StartCameraShake(id, 'quake', 0.6)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#StartCameraShake"
   },
@@ -11161,7 +11161,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StopCameraShake(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#StopCameraShake"
   },
@@ -11204,7 +11204,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShakeCameraAt(id, there, 1, 40, 0.8)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#ShakeCameraAt"
   },
@@ -11241,7 +11241,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetCameraFocus(id, 2, 0.8, 1)                   -- sharp at two metres",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetCameraFocus"
   },
@@ -11272,7 +11272,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetMotionBlur(id, 0)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetMotionBlur"
   },
@@ -11309,7 +11309,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPicture(id, 'saturation', 0, 3)              -- slowly to black and white",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetPicture"
   },
@@ -11346,7 +11346,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPictureColor(id, 0x3060A0FF, 0.4, 2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetPictureColor"
   },
@@ -11383,7 +11383,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPictureStyle(id, 'noir', 1, 2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetPictureStyle"
   },
@@ -11414,7 +11414,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPictureFilter(id, 4)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetPictureFilter"
   },
@@ -11439,7 +11439,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ResetPicture(id, 2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#ResetPicture"
   },
@@ -11470,7 +11470,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowNotification(id, 'Tide is out. The tunnel is open.', 0xE8C880FF)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowNotification"
   },
@@ -11501,7 +11501,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowHelpText(id, 'Press [E] to open', 5)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowHelpText"
   },
@@ -11520,7 +11520,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "HideHelpText(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#HideHelpText"
   },
@@ -11557,7 +11557,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowSubtitle(id, 'You are late.', 3, 'Finnegan')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowSubtitle"
   },
@@ -11588,7 +11588,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowTitle(id, 'Miagani Island', 'Where the money sleeps')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowTitle"
   },
@@ -11625,7 +11625,7 @@
    ],
    "returns": "finished: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if ShowProgress(id, 'Opening the safe', 12, true) then\n    AddPlayerMoney(id, 'cash', 400, 'safe')\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowProgress"
   },
@@ -11644,7 +11644,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StopProgress(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#StopProgress"
   },
@@ -11700,7 +11700,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "CloseMenu(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#CloseMenu"
   },
@@ -11829,7 +11829,7 @@
    ],
    "returns": "label: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local label = AddLabel(id, vector3(12, 0, 4), 'Harbour garage', 0xECE0C4FF, 30)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#AddLabel"
   },
@@ -11872,7 +11872,7 @@
    ],
    "returns": "marker: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local marker = AddMarker(id, vector3(12, 0, 3), 1.5, 0xE8C880FF)\nAddEventHandler('markerEnter', function(who, which)\n    if who == id and which == marker then ShowNotification(who, 'Loading bay') end\nend)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#AddMarker"
   },
@@ -11909,7 +11909,7 @@
    ],
    "returns": "blip: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local blip = AddBlip(id, vector3(120, -40, 12), 'Meeting point')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#AddBlip"
   },
@@ -11940,7 +11940,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetMarkerText(id, blip, 'Too late')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetMarkerText"
   },
@@ -11971,7 +11971,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "MoveMarker(id, blip, vector3(140, -40, 12))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#MoveMarker"
   },
@@ -11996,7 +11996,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "RemoveMarker(id, blip)\nRemoveMarker(id, 0)         -- all of them",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#RemoveMarker"
   },
@@ -12021,7 +12021,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetHudVisible(id, false)    -- your own page replaces it",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetHudVisible"
   },
@@ -12046,7 +12046,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetGameHudVisible(id, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetGameHudVisible"
   },
@@ -12101,7 +12101,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetHudText(id, 'zone', 'Miagani Island', 0.5, 0.05)\nSetHudText(id, 'zone')      -- takes it away",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetHudText"
   },
@@ -12144,7 +12144,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetHudBar(id, 'hunger', 0.6, 'Hunger', 0xE8C880FF)\nSetHudBar(id, 'hunger')     -- takes it away",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetHudBar"
   },
@@ -12175,7 +12175,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowCountdown(id, 60, 'The bomb')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowCountdown"
   },
@@ -12212,7 +12212,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "for _, other in ipairs(GetPlayers()) do\n    local far = GetPlayerDistance(other, id)\n    if far and far < 15 then ShowPlayerSpeech(other, other == id and 0 or id, 'Taxi!', 4) end\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowPlayerSpeech"
   },
@@ -12243,7 +12243,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "for _, other in ipairs(GetPlayers()) do\n    if other ~= id then SetPlayerPlate(other, id, 'GCPD Detective') end\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetPlayerPlate"
   },
@@ -12274,7 +12274,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "for _, other in ipairs(GetPlayers()) do\n    if other ~= id then SetPlayerPlateVisible(other, id, false) end        -- the mask is on\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetPlayerPlateVisible"
   },
@@ -12293,7 +12293,7 @@
    ],
    "returns": "mode: text, talking: boolean, metres: number, muted: boolean, speaking: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local mode, talking, metres = GetVoiceState(id)\nif mode == '' then NotifyPlayer(id, 'Your voice chat is off.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#GetVoiceState"
   },
@@ -12324,7 +12324,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerVoiceVolume(id, other, 0.3)            -- id hears other more quietly",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetPlayerVoiceVolume"
   },
@@ -12398,7 +12398,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetBlipIcon(id, blip, 'bank')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetBlipIcon"
   },
@@ -12441,7 +12441,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetMarkerStyle(id, blip, 0xC02020FF, 1.5)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetMarkerStyle"
   },
@@ -12472,7 +12472,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetMarkerFlashing(id, blip, true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetMarkerFlashing"
   },
@@ -12503,7 +12503,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetBlipRange(id, blip, 150)                     -- only when they are near",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetBlipRange"
   },
@@ -12534,7 +12534,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetBlipDisplay(id, blip, 'compass')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetBlipDisplay"
   },
@@ -12565,7 +12565,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetBlipProgress(id, blip, 0.35)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetBlipProgress"
   },
@@ -12596,7 +12596,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetMarkerVisible(id, blip, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetMarkerVisible"
   },
@@ -12627,7 +12627,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetMarkerCategory(id, blip, 'shops')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetMarkerCategory"
   },
@@ -12658,7 +12658,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetCategoryVisible(id, 'shops', false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetCategoryVisible"
   },
@@ -12701,7 +12701,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "AttachMarker(id, blip, 'npc', npc)              -- the blip goes where they go",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#AttachMarker"
   },
@@ -12744,7 +12744,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetRoute(id, there, 'The harbour')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetRoute"
   },
@@ -12763,7 +12763,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ClearRoute(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ClearRoute"
   },
@@ -12782,7 +12782,7 @@
    ],
    "returns": "active: boolean, position: vector3, distance: metres",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local active, _, metres = GetRoute(id)\nif active then print(math.floor(metres) .. ' metres to go') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#GetRoute"
   },
@@ -12837,7 +12837,7 @@
    ],
    "returns": "shape: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local ring = AddShape(id, there, 'ring', 2, 1, 0xE8C880FF, 60)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#AddShape"
   },
@@ -12886,7 +12886,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetShapeMotion(id, shape, true, true)           -- floats and turns",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetShapeMotion"
   },
@@ -12935,7 +12935,7 @@
    ],
    "returns": "prompt: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "AddPrompt(id, there, 'E', 'Search the crate', 2, 1.5)      -- hold for a second and a half",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#AddPrompt"
   },
@@ -12978,7 +12978,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetHeadBar(id, 'npc', npc, 0.4, 0xC02020FF)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetHeadBar"
   },
@@ -13021,7 +13021,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetHeadIcon(id, 'npc', npc, 'skull')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetHeadIcon"
   },
@@ -13040,7 +13040,7 @@
    ],
    "returns": "names: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(ListIcons(id))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ListIcons"
   },
@@ -13071,7 +13071,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPlayerNameColor(id, other, 0x4080FFFF)       -- your team is blue",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetPlayerNameColor"
   },
@@ -13096,7 +13096,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNameRange(id, 8)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetNameRange"
   },
@@ -13385,7 +13385,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowBoard(id, 'Tonight', 'Name\\t>Wins', {'*Selina\\t7', 'Edward\\t4'})",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowBoard"
   },
@@ -13404,7 +13404,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "HideBoard(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#HideBoard"
   },
@@ -13423,7 +13423,7 @@
    ],
    "returns": "window: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if GetOpenWindow(id) == '' then ShowMenu(id, 'Shop', {'Coffee', 'Pie'}) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#GetOpenWindow"
   },
@@ -13472,7 +13472,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowFeed(id, 'Gotham Gazette', 'Bank robbed again.\\nPolice clueless.', 'news')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowFeed"
   },
@@ -13521,7 +13521,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetTask(id, 'job', 'Deliver the crates', '2 of 5', 0.4, 'truck')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetTask"
   },
@@ -13546,7 +13546,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowKeyRow(id, {'E\\tDrop\\tA', 'G\\tThrow\\tX'})",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowKeyRow"
   },
@@ -13589,7 +13589,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowBigMessage(id, 'Job done', 'You earned $200', 'success')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowBigMessage"
   },
@@ -13626,7 +13626,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "FlashScreenEdge(id, 0xC02020FF, 0.5)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#FlashScreenEdge"
   },
@@ -13657,7 +13657,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetScreenEdge(id, 0.6)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetScreenEdge"
   },
@@ -13694,7 +13694,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "QueueSubtitle(id, 'You came.', 2, 'Selina')\nQueueSubtitle(id, 'I had nothing better to do.', 3, 'Edward')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#QueueSubtitle"
   },
@@ -13713,7 +13713,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ClearSubtitles(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ClearSubtitles"
   },
@@ -13762,7 +13762,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowTypedText(id, 'Miagani Island, 2 AM', 5)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowTypedText"
   },
@@ -13823,7 +13823,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetHudRing(id, 'breath', 0.7, 'health', 0x80C0E0FF, 0.1, 0.85)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetHudRing"
   },
@@ -13860,7 +13860,7 @@
    ],
    "returns": "finished: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if ShowProgressCircle(id, 'Filling up', 6, true) then NotifyPlayer(id, 'The tank is full.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowProgressCircle"
   },
@@ -13983,7 +13983,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetHudPartVisible(id, 'compass', false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetHudPartVisible"
   },
@@ -14020,7 +14020,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowGameMessage(id, 'Night falls', 'Stay off the streets')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowGameMessage"
   },
@@ -14064,7 +14064,7 @@
    ],
    "returns": "open: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if not IsPauseMenuOpen(id) then ShowBigMessage(id, 'Round one') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#IsPauseMenuOpen"
   },
@@ -14089,7 +14089,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetPauseMenuBlocked(id, true)                   -- and false after the race",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetPauseMenuBlocked"
   },
@@ -14114,7 +14114,7 @@
    ],
    "returns": "key: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local key = GetRegisteredKey(id, 'garage')\nif key == '' then RegisterKey(id, 'garage', 'E', false, 'Open the garage') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetRegisteredKey"
   },
@@ -14157,7 +14157,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "RegisterKey(id, 'lantern', 'L')\nAddEventHandler('keyPressed', function(who, action)\n    if action == 'lantern' then NotifyPlayer(who, 'Click.') end\nend)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#RegisterKey"
   },
@@ -14182,7 +14182,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "UnregisterKey(id, 'lantern')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#UnregisterKey"
   },
@@ -14207,7 +14207,7 @@
    ],
    "returns": "down: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if IsKeyDown(id, 'SHIFT') then NotifyPlayer(id, 'Careful, this is heavy.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#IsKeyDown"
   },
@@ -14232,7 +14232,7 @@
    ],
    "returns": "pressed: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if IsKeyPressed(id, 'E') then NotifyPlayer(id, 'You knock on the door.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#IsKeyPressed"
   },
@@ -14251,7 +14251,7 @@
    ],
    "returns": "x: number, y: number, wheel: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local x, y, wheel = GetMouseMove(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetMouseMove"
   },
@@ -14276,7 +14276,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "BlockAction(id, 'attack')            -- for a fifth of a second; repeat it to go on",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#BlockAction"
   },
@@ -14301,7 +14301,7 @@
    ],
    "returns": "seconds: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if GetKeyHeldTime(id, 'E') > 2 then NotifyPlayer(id, 'The door gives way.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetKeyHeldTime"
   },
@@ -14326,7 +14326,7 @@
    ],
    "returns": "down: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if IsPadDown(id, 'RB') then print('RB is down') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#IsPadDown"
   },
@@ -14345,7 +14345,7 @@
    ],
    "returns": "leftX: number, leftY: number, rightX: number, rightY: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local x, y = GetPadSticks(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetPadSticks"
   },
@@ -14364,7 +14364,7 @@
    ],
    "returns": "pad: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShowHelpText(id, IsUsingPad(id) and 'Press A' or 'Press E')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#IsUsingPad"
   },
@@ -14383,7 +14383,7 @@
    ],
    "returns": "right: number, forward: number",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local right, forward = GetMoveInput(id)\nif (forward or 0) > 0.5 then print('they want to walk') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetMoveInput"
   },
@@ -14420,7 +14420,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ShakeController(id, 0.4, 0.8)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#ShakeController"
   },
@@ -14445,7 +14445,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetCursorVisible(id, true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#SetCursorVisible"
   },
@@ -14464,7 +14464,7 @@
    ],
    "returns": "visible: boolean, x: number, y: number, left: boolean, right: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local visible, x, y, left = GetCursor(id)\nif visible and left and x < 0.5 then print('the left half') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetCursor"
   },
@@ -14501,7 +14501,7 @@
    ],
    "returns": "npc: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local npc, why = CreateNpc(id, vector3(12, 0, 3), 90, 'waitress')\nif not npc then return print(why) end\nSetNpcName(id, npc, 'Rosie')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#CreateNpc"
   },
@@ -14526,7 +14526,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "DeleteNpc(id, npc)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#DeleteNpc"
   },
@@ -14545,7 +14545,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "DeleteAllNpcs(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#DeleteAllNpcs"
   },
@@ -14582,7 +14582,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcCoords(id, npc, vector3(14, 0, 3), 180)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcCoords"
   },
@@ -14607,7 +14607,7 @@
    ],
    "returns": "position: vector3, heading: degrees",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local at = GetNpcCoords(id, npc)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#GetNpcCoords"
   },
@@ -14650,7 +14650,7 @@
    ],
    "returns": "arrived: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if NpcWalkTo(id, npc, vector3(20, 4, 3)) then NpcSay(id, npc, 'Here we are.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcWalkTo"
   },
@@ -14675,7 +14675,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NpcStop(id, npc)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcStop"
   },
@@ -14706,7 +14706,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NpcFacePlayer(id, npc, true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcFacePlayer"
   },
@@ -14737,7 +14737,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcHeading(id, npc, 270)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcHeading"
   },
@@ -14768,7 +14768,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcVisible(id, npc, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcVisible"
   },
@@ -14799,7 +14799,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcSolid(id, npc, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcSolid"
   },
@@ -14830,7 +14830,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcInvincible(id, npc, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcInvincible"
   },
@@ -14892,7 +14892,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcRagdoll(id, npc, -1)      -- stays down",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcRagdoll"
   },
@@ -14935,7 +14935,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PlayNpcAnim(id, npc, anim, true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#PlayNpcAnim"
   },
@@ -14960,7 +14960,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StopNpcAnim(id, npc)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#StopNpcAnim"
   },
@@ -14991,7 +14991,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcName(id, npc, 'Finnegan')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcName"
   },
@@ -15028,7 +15028,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NpcSay(id, npc, 'We are closed.', 4)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcSay"
   },
@@ -15053,7 +15053,7 @@
    ],
    "returns": "health: number, alive: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local health, alive = GetNpcHealth(id, npc)\nif not alive then AddPlayerMoney(id, 'cash', 80, 'cleared the alley') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#GetNpcHealth"
   },
@@ -15078,7 +15078,7 @@
    ],
    "returns": "exists: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if not NpcExists(id, npc) then npc = CreateNpc(id, vector3(12, 0, 3)) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcExists"
   },
@@ -15109,7 +15109,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcScale(id, npc, 1.2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcScale"
   },
@@ -15140,7 +15140,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcHealth(id, npc, 300)                     -- a tough one",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcHealth"
   },
@@ -15171,7 +15171,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NpcLookAt(id, npc)                             -- follows the player with his eyes\nNpcLookAt(id, npc, vector3(120, -40, 60))      -- or looks at a place",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcLookAt"
   },
@@ -15196,7 +15196,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NpcStopLooking(id, npc)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcStopLooking"
   },
@@ -15245,7 +15245,7 @@
    ],
    "returns": "arrived: boolean, why: text",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local arrived, why = NpcGoTo(id, npc, there, 1)\nif not arrived then print('gave up: ' .. tostring(why)) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcGoTo"
   },
@@ -15288,7 +15288,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NpcFollowPlayer(id, npc)                        -- until NpcStop(id, npc)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcFollowPlayer"
   },
@@ -15325,7 +15325,7 @@
    ],
    "returns": "arrived: boolean, why: text",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NpcFleeFrom(id, npc, GetPlayerCoords(id), 30)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcFleeFrom"
   },
@@ -15362,7 +15362,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NpcWander(id, npc, there, 15)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcWander"
   },
@@ -15387,7 +15387,7 @@
    ],
    "returns": "task: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if GetNpcTask(id, npc) == 'none' then NpcWander(id, npc) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#GetNpcTask"
   },
@@ -15418,7 +15418,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "NpcTurnTo(id, npc, 180)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcTurnTo"
   },
@@ -15455,7 +15455,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcStance(id, npc, 'cowering')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcStance"
   },
@@ -15480,7 +15480,7 @@
    ],
    "returns": "movement: text, weapon: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(GetNpcStance(id, npc))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#GetNpcStance"
   },
@@ -15511,7 +15511,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PlayNpcGesture(id, npc, anim)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#PlayNpcGesture"
   },
@@ -15536,7 +15536,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StopNpcGesture(id, npc)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#StopNpcGesture"
   },
@@ -15561,7 +15561,7 @@
    ],
    "returns": "playing: boolean",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "while IsNpcInAnim(id, npc) do Wait(200) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#IsNpcInAnim"
   },
@@ -15592,7 +15592,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcAnimSpeed(id, npc, 0)                     -- a statue",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcAnimSpeed"
   },
@@ -15623,7 +15623,7 @@
    ],
    "returns": "position: vector3",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local hand = GetNpcBoneCoords(id, npc, 'right hand')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#GetNpcBoneCoords"
   },
@@ -15648,7 +15648,7 @@
    ],
    "returns": "kind: text, id: number, how: text, type: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local kind, who = GetNpcLastDamage(id, npc)\nif kind == 'player' then print(GetPlayerName(who) .. ' did it') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#GetNpcLastDamage"
   },
@@ -15685,7 +15685,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PushNpcRagdoll(id, npc, vector3(4, 0, 2), 3)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#PushNpcRagdoll"
   },
@@ -15716,7 +15716,7 @@
    ],
    "returns": "sees: boolean",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if CanNpcSeePlayer(id, npc) then EntitySay(guard, 'Hey! You!') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#CanNpcSeePlayer"
   },
@@ -15747,7 +15747,7 @@
    ],
    "returns": "sees: boolean",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if not CanNpcSeePosition(id, npc, there) then print('nobody is looking') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#CanNpcSeePosition"
   },
@@ -15778,7 +15778,7 @@
    ],
    "returns": "npc: handle, distance: metres",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local nearest, metres = GetNearestNpc(id)\nif nearest and nearest ~= 0 then print(metres) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#GetNearestNpc"
   },
@@ -15803,7 +15803,7 @@
    ],
    "returns": "state: text, speed: metres/s, hostile: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if GetNpcMovement(id, npc) == 'down' then NotifyPlayer(id, 'Out cold.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#GetNpcMovement"
   },
@@ -15834,7 +15834,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "failed",
    "example": "NpcSpeak(id, npc, 'taunt')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcSpeak"
   },
@@ -15865,7 +15865,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PlayNpcVoice(id, npc, 'Fear')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#PlayNpcVoice"
   },
@@ -15908,7 +15908,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcFace(id, npc, 'E_KO', 1, 0.3)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcFace"
   },
@@ -15939,7 +15939,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcOpacity(id, npc, 0.4)                     -- a ghost",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcOpacity"
   },
@@ -15976,7 +15976,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcMaterialValue(id, npc, 'Wet_Dirt', 1)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcMaterialValue"
   },
@@ -16007,7 +16007,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetNpcHighlight(id, npc, 'positive')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcHighlight"
   },
@@ -16063,7 +16063,7 @@
    ],
    "returns": "people: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(ListGamePeople(id, 40))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#ListGamePeople"
   },
@@ -16094,7 +16094,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "FreezeGamePerson(id, thug, true)                -- a number from ListGamePeople",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#FreezeGamePerson"
   },
@@ -16169,7 +16169,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetThugsCanAttack(id, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetThugsCanAttack"
   },
@@ -16194,7 +16194,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetThugsFightingAtOnce(id, 2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetThugsFightingAtOnce"
   },
@@ -16249,7 +16249,7 @@
    ],
    "returns": "object: handle",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "failed",
    "example": "local model = (ListObjectModels(id, 'crate') or ''):match('[^\\n]+')\nlocal crate = model and CreateObject(id, model, vector3(12, 0, 3), 0, 1, true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#CreateObject"
   },
@@ -16274,7 +16274,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "DeleteObject(id, crate)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#DeleteObject"
   },
@@ -16311,7 +16311,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetObjectCoords(id, crate, vector3(12, 2, 3), 45)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectCoords"
   },
@@ -16354,7 +16354,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "GlideObject(id, lift, vector3(12, 0, 23), 8)   -- up 20 metres in 8 seconds",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#GlideObject"
   },
@@ -16379,7 +16379,7 @@
    ],
    "returns": "names: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(ListObjectModels(id, 'barrel'))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#ListObjectModels"
   },
@@ -16416,7 +16416,7 @@
    ],
    "returns": "effect: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local name = (ListEffects(id, 'smoke') or ''):match('[^\\n]+')\nif name then PlayEffect(id, name, vector3(12, 0, 3), 1) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#PlayEffect"
   },
@@ -16441,7 +16441,7 @@
    ],
    "returns": "names: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(ListEffects(id, 'steam'))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#ListEffects"
   },
@@ -16484,7 +16484,7 @@
    ],
    "returns": "light: handle",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local lamp = CreateLight(id, vector3(12, 0, 5), 0xFFE0B0FF, 10, 1)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#CreateLight"
   },
@@ -16533,7 +16533,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = ListObjectModels(id, 'bottle')\nlocal bottle = CreateObject(id, names:match('[^\\n]+'), GetPlayerCoords(id))\nAttachObjectToPlayer(id, bottle, 0, 'right hand')      -- 0: the player themselves",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#AttachObjectToPlayer"
   },
@@ -16582,7 +16582,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "AttachObjectToNpc(id, briefcase, npc, 'left hand')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#AttachObjectToNpc"
   },
@@ -16607,7 +16607,7 @@
    ],
    "returns": "",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "DetachObject(id, bottle)\nDeleteObject(id, bottle)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#DetachObject"
   },
@@ -16638,7 +16638,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetObjectVisible(id, crate, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectVisible"
   },
@@ -16669,7 +16669,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetObjectRotation(id, crate, vector3(0, 45, 0))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectRotation"
   },
@@ -16694,7 +16694,7 @@
    ],
    "returns": "position: vector3, degrees: direction",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local coords = GetObjectCoords(id, barrel)\nif coords then print(coords.x, coords.y, coords.z) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#GetObjectCoords"
   },
@@ -16719,7 +16719,7 @@
    ],
    "returns": "signal: handle",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local signal = CreateBatSignal(id, vector3(120, -40, 3))\nWait(60000)\nDeleteObject(id, signal)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#CreateBatSignal"
   },
@@ -16744,7 +16744,7 @@
    ],
    "returns": "exists: boolean",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "if not ObjectExists(id, crate) then print('gone') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#ObjectExists"
   },
@@ -16775,7 +16775,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = ListObjectModels(id, 'barrel')\nif names and names ~= '' then SetObjectModel(id, crate, names:match('[^\\n]+')) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectModel"
   },
@@ -16806,7 +16806,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetObjectScale(id, crate, vector3(1, 1, 3))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectScale"
   },
@@ -16837,7 +16837,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "failed",
    "example": "SetObjectSolid(id, crate, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectSolid"
   },
@@ -16862,7 +16862,7 @@
    ],
    "returns": "size: direction, center: vector3",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local size = GetObjectSize(id, crate)\nif size then print(size.z .. ' metres high') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#GetObjectSize"
   },
@@ -16893,7 +16893,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SpinObject(id, sign, vector3(0, 45, 0))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SpinObject"
   },
@@ -16936,7 +16936,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "AttachObjectToObject(id, lamp, crate, vector3(0, 0, 1.2))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#AttachObjectToObject"
   },
@@ -17060,7 +17060,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = ListMaterials(id, 'brick')\nif names and names ~= '' then SetObjectMaterial(id, crate, names:match('[^\\n]+')) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectMaterial"
   },
@@ -17091,7 +17091,7 @@
    ],
    "returns": "list: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(ListMaterials(id, 'gold'))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#ListMaterials"
   },
@@ -17208,7 +17208,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "ResetObjectMaterials(id, crate)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#ResetObjectMaterials"
   },
@@ -17263,7 +17263,7 @@
    ],
    "returns": "light: handle",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local spot = CreateSpotlight(id, there + vector3(0, 0, 8), there, 0xFFF0D0FF, 15, 30)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#CreateSpotlight"
   },
@@ -17306,7 +17306,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetLight(id, lamp, 0xC02020FF, 2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetLight"
   },
@@ -17343,7 +17343,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "FlickerLight(id, lamp, 0.6)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#FlickerLight"
   },
@@ -17374,7 +17374,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetEffectActive(id, smoke, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetEffectActive"
   },
@@ -17540,7 +17540,7 @@
    ],
    "returns": "decal: handle",
    "state": "experimental",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = ListMaterials(id, 'decal')\nif names and names ~= '' then\n    CreateDecal(id, names:match('[^\\n]+'), there + vector3(0, 0, 1), vector3(0, 0, -1), 1.5, 0, 60)\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#CreateDecal"
   },
@@ -17565,7 +17565,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "DeleteDecal(id, 0)                              -- all of them",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#DeleteDecal"
   },
@@ -17596,7 +17596,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local name = (ListSounds(id, 'door') or ''):match('[^\\n]+')\nif name then PlaySound(id, name) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#PlaySound"
   },
@@ -17615,7 +17615,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StopSounds(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#StopSounds"
   },
@@ -17640,7 +17640,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "PlayUiSound(id, 'cash')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#PlayUiSound"
   },
@@ -17665,7 +17665,7 @@
    ],
    "returns": "names: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(ListSounds(id, 'bell'))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#ListSounds"
   },
@@ -17702,7 +17702,7 @@
    ],
    "returns": "sound: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = ListSounds(id, 'alarm')\nif names and names ~= '' then\n    local alarm = StartSound(id, names:match('[^\\n]+'), there, true)\n    Wait(10000)\n    StopSound(id, alarm)\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#StartSound"
   },
@@ -17739,7 +17739,7 @@
    ],
    "returns": "sound: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = ListSounds(id, 'heart')\nif names and names ~= '' then StartSoundOnPlayer(id, names:match('[^\\n]+'), 0, true) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#StartSoundOnPlayer"
   },
@@ -17776,7 +17776,7 @@
    ],
    "returns": "sound: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = ListSounds(id, 'radio')\nif names and names ~= '' then StartSoundOnNpc(id, names:match('[^\\n]+'), npc, true) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#StartSoundOnNpc"
   },
@@ -17813,7 +17813,7 @@
    ],
    "returns": "sound: handle",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local names = ListSounds(id, 'engine')\nif names and names ~= '' then StartSoundOnObject(id, names:match('[^\\n]+'), crate, true) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#StartSoundOnObject"
   },
@@ -17838,7 +17838,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "StopSound(id, siren)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#StopSound"
   },
@@ -17869,7 +17869,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetSoundCoords(id, siren, there)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#SetSoundCoords"
   },
@@ -17900,7 +17900,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SeekSound(id, siren, 12)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#SeekSound"
   },
@@ -18030,7 +18030,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(ListSoundControls(id, 'state', 'music'))      -- which names there are",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#SetSoundState"
   },
@@ -18061,7 +18061,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetSoundMix(id, 'MIX_Water', true)              -- as if under water",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#SetSoundMix"
   },
@@ -18092,7 +18092,7 @@
    ],
    "returns": "list: text",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "print(ListSoundControls(id, 'mix'))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#ListSoundControls"
   },
@@ -18117,7 +18117,7 @@
    ],
    "returns": "",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "SetGameSoundMuted(id, true)                     -- while your own page plays music",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#SetGameSoundMuted"
   },
@@ -18167,7 +18167,7 @@
    ],
    "returns": "inVehicle: boolean, position: vector3, speed: metres/s",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local inside, position, speed = GetVehicle(id)\nif inside and speed > 30 then NotifyPlayer(id, 'Slow down.', 'warn') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/vehicles.html#GetVehicle"
   },
@@ -18255,7 +18255,7 @@
    ],
    "returns": "exists: boolean, position: vector3, heading: degrees, health: number",
    "state": "not tried in the game",
-   "game_test": null,
+   "game_test": "passed",
    "example": "local exists, coords = GetBatmobile(id)\nif exists then SetPlayerWaypoint(id, coords, 'The car') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/vehicles.html#GetBatmobile"
   },
