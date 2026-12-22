@@ -140,7 +140,7 @@ function FindPlayer(who, asker, allowSelf, within) end
 ---@return boolean # boolean
 function KickPlayer(id, reason) end
 
----Changes how the player looks until they leave; their saved look stays. Names as in /look list, head is optional. Normal players can only get thug looks: Batman and named characters are for staff.
+---Changes how the player looks until they leave; their saved look stays. Names as in /look list, head is optional. With `sv_player_looks` on "thugs", normal players can only get thug looks, not Batman or named characters.
 ---@param id integer|integer[]
 ---@param look string
 ---@param head? string
@@ -227,7 +227,7 @@ function SetPlayerWaypoint(id, coords, label, radius) end
 ---@param id integer|integer[]
 function ClearPlayerWaypoint(id) end
 
----The named places saved in the city with SetPlace.
+---The named places a script marked in the city with SetPlace.
 ---@return table[] # list of {name, coords}
 function GetPlaces() end
 
@@ -297,6 +297,60 @@ function SetNuiFocus(id, focus, cursor, keepInput) end
 ---@param handler function
 function RegisterNUICallback(name, handler) end
 
+---While the page has the input: whether the game gets it as well, for walking with a menu open. false if the page doesn't have the input.
+---@param id integer|integer[]
+---@param keep any
+---@return boolean # boolean
+function SetNuiFocusKeepInput(id, keep) end
+
+---Whether any page has the player's keyboard or mouse.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsNuiFocused(id) end
+
+---The resource whose page has the input, then whether it has the keyboard, the mouse pointer, and whether the game gets the input too. nil if no page has it.
+---@param id integer|integer[]
+---@return string # text
+---@return boolean # boolean
+---@return boolean # boolean
+---@return boolean # boolean
+function GetNuiFocus(id) end
+
+---Whether the page is loaded in that player's game. Without resource: this resource's page. Messages wait for the page by themselves, so this is only for things like starting a scene.
+---@param id integer|integer[]
+---@param resource any
+---@return boolean # boolean
+function IsNuiReady(id, resource) end
+
+---"loading", "ready", "failed" (files missing, or the page hung again and again) or "off" (no browser in that game, or the player typed /nui off). nil if the resource has no page. Without resource: this resource's page.
+---@param id integer|integer[]
+---@param resource any
+---@return string # text
+function GetNuiState(id, resource) end
+
+---Which page lies on top: -1000 to 1000, normally 0. With the same number, the page that took the input last is on top. Put a HUD at -1, so menus cover it.
+---@param id integer|integer[]
+---@param z any
+---@return boolean # boolean
+function SetNuiZindex(id, z) end
+
+---Shows a page of this resource on the video screens around the city and on televisions, like 'ui/news.html' from files. It gets the same messages as the resource's own page. nil gives the screens back. false if files doesn't have the page. EXPERIMENTAL: not tried in the game yet.
+---@param id integer|integer[]
+---@param page any
+---@return boolean # boolean
+function ShowPageOnCityScreens(id, page) end
+
+---FiveM's other spelling of SendNUIMessage: takes finished JSON text instead of a table.
+---@param id integer|integer[]
+---@param json any
+---@return boolean # boolean
+function SendNuiMessage(id, json) end
+
+---FiveM's other spelling of RegisterNUICallback.
+---@param name string
+---@param handler function
+function RegisterNuiCallback(name, handler) end
+
 ---Calls a game native and waits until the player's game has done it, also for natives that return nothing. true and the results, or false and the reason. For tests and for things that must have worked before you go on.
 ---@param id integer|integer[]
 ---@param name string
@@ -308,6 +362,30 @@ function TryNative(id, name, ...) end
 ---Runs the function beside everything else, starting in the next moment. Loops in it need a Wait.
 ---@param run function
 function CreateThread(run) end
+
+---Runs the function again and again, with that pause between. It ends with ClearInterval or with an error.
+---@param run function
+---@param milliseconds number
+---@return number # number
+function SetInterval(run, milliseconds) end
+
+---Ends a SetInterval.
+---@param number any
+function ClearInterval(number) end
+
+---Takes back a SetTimeout that has not run yet.
+---@param number any
+function ClearTimeout(number) end
+
+---Runs handler() at fixed times of the server's clock: minute, hour, day, month, weekday (0 is Sunday). '0 4 * * *' is every day at 4:00, '*/15 * * * *' every quarter of an hour, '0 20 * * 5,6' Friday and Saturday at 20:00.
+---@param when any
+---@param handler function
+---@return number # number
+function AddCronJob(when, handler) end
+
+---Takes it back.
+---@param number any
+function RemoveCronJob(number) end
 
 ---Runs the function once, later.
 ---@param milliseconds number
@@ -325,7 +403,7 @@ function GetGameTimer() end
 ---@return string # text
 function GetConvar(name, otherwise) end
 
----The same as a number.
+---The same as a number. yes, on and true are 1; no, off and false are 0.
 ---@param name string
 ---@param otherwise any
 ---@return number # number
@@ -1002,7 +1080,7 @@ function UnregisterWeapon(name) end
 ---@return table[] # list of weapons
 function GetWeapons() end
 
----Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: do that in your script.
+---Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: they are gone when the player leaves, unless your script keeps them with SetPlayerData.
 ---@param id integer|integer[]
 ---@param weapon any
 ---@param ammo any
@@ -1080,6 +1158,114 @@ function CanPlayerShoot(id) end
 ---@return boolean # boolean
 function IsPlayerAiming(id) end
 
+---Whether they reload right now.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsPlayerReloading(id) end
+
+---Makes them reload the gun in their hand. false if the magazine is full, there are no rounds, or they reload already.
+---@param id integer|integer[]
+---@return boolean # boolean
+function ReloadPlayerWeapon(id) end
+
+---Where a player who aims points the gun, in degrees; pitch above 0 is up. nil if they don't aim.
+---@param id integer|integer[]
+---@return any # yaw
+---@return any # pitch
+function GetPlayerAimAngles(id) end
+
+---Who may shoot from vehicles on this server: 'off' (at first), 'passengers' or 'everyone'. server.cfg: gun_from_vehicles 0, 1 or 2. Experimental: others see the gun only while it is used.
+---@param who any
+---@return boolean # boolean
+function SetVehicleShooting(who) end
+
+---true = reloading costs them no rounds; with noReload the magazine never gets empty either. Lasts until they leave.
+---@param id integer|integer[]
+---@param on any
+---@param noReload any
+---@return boolean # boolean
+function SetPlayerInfiniteAmmo(id, on, noReload) end
+
+---Times the damage this player does with guns, 0 to 100. 1 = normal. Lasts until they leave.
+---@param id integer|integer[]
+---@param factor any
+---@return boolean # boolean
+function SetPlayerWeaponDamageModifier(id, factor) end
+
+---Times the damage guns do to this player: 0.5 = half, for example with body armour. Lasts until they leave.
+---@param id integer|integer[]
+---@param factor any
+---@return boolean # boolean
+function SetPlayerWeaponDefenseModifier(id, factor) end
+
+---Rounds of a shared type of ammo (RegisterWeapon: ammo) outside the magazines, also without a gun for them. nil if the player has left.
+---@param id integer|integer[]
+---@param ammo any
+---@return number # number
+function GetPlayerAmmo(id, ammo) end
+
+---Sets them, up to the highest maxAmmo of the guns that use this type. false if no gun does.
+---@param id integer|integer[]
+---@param ammo any
+---@param rounds any
+---@return boolean # boolean
+function SetPlayerAmmo(id, ammo, rounds) end
+
+---Adds rounds of a shared type.
+---@param id integer|integer[]
+---@param ammo any
+---@param rounds any
+---@return boolean # boolean
+function AddPlayerAmmo(id, ammo, rounds) end
+
+---Makes something that can be put on a gun, or changes it for everybody who has it. options, all optional: label, weapons (a list of the guns it fits, none = all), silent (true = others don't hear the shots), and numbers that are times the gun's own: damage, range, spread, hipSpread, recoil, reload, magazine. It changes how the gun works, not how it looks: the game has no models for this.
+---@param name string
+---@param options table|boolean|nil
+---@return boolean # boolean
+function RegisterWeaponComponent(name, options) end
+
+---Removes a component, also from every gun.
+---@param name string
+---@return boolean # boolean
+function UnregisterWeaponComponent(name) end
+
+---Every component: {name, label, weapons, silent, damage, range, spread, hipSpread, recoil, reload, magazine}.
+---@return table[] # list of components
+function GetWeaponComponents() end
+
+---Puts a component on a gun they carry. false if they don't carry it, the component does not fit, or it is on already. Gone with the gun.
+---@param id integer|integer[]
+---@param weapon any
+---@param component any
+---@return boolean # boolean
+function GiveWeaponComponent(id, weapon, component) end
+
+---Takes it off.
+---@param id integer|integer[]
+---@param weapon any
+---@param component any
+---@return boolean # boolean
+function RemoveWeaponComponent(id, weapon, component) end
+
+---Whether it is on their gun.
+---@param id integer|integer[]
+---@param weapon any
+---@param component any
+---@return boolean # boolean
+function HasWeaponComponent(id, weapon, component) end
+
+---What is on their gun.
+---@param id integer|integer[]
+---@param weapon any
+---@return table[] # list of names
+function GetPlayerWeaponComponents(id, weapon) end
+
+---Their gun with everything that is on it, as in GetWeapons.
+---@param id integer|integer[]
+---@param weapon any
+---@return any # weapon
+function GetPlayerWeaponStats(id, weapon) end
+
 ---What the server counted since they joined: {shots, hits, headshots, walls, disputed, refused}. walls = hits other players' games saw a wall in front of; disputed = only the one who was hit says so; refused = shots that could not be true. For staff to judge, not proof. nil if the player has left.
 ---@param id integer|integer[]
 ---@return any # table
@@ -1136,12 +1322,33 @@ function SetEntityRoutingBucket(entity, bucket) end
 ---@return integer # bucket
 function GetEntityRoutingBucket(entity) end
 
+---Shows one of the ready-made values to players: "money" (cash and bank), "job" (job and duty), "wanted" (stars) or "crews" (crews and turf). All are off at the start, so a server without them shows nothing about them. The first change of such a value, AddPlayerMoney for example, switches its system on too. It goes off when no running resource uses it any more; the values stay saved.
+---@param system any
+function EnableSystem(system) end
+
+---Whether a resource uses that system right now.
+---@param system any
+---@return boolean # boolean
+function IsSystemEnabled(system) end
+
+---Switches the system "crews" on and sets its rules. rules is a table: commands (true = the server's own /crew, /turf and /c; false = only your scripts change crews), maxMembers (1 to 200), foundCost (dollars from the founder's cash), captureSeconds (how long a crew has to stand in a zone to take it; 0 = that does nothing), lockSeconds (how long a zone is safe after that), turfPay (dollars into the vault for each zone), turfPayMinutes. What is left out: no commands, 16 members, everything else 0. Without the system "money" nothing costs or pays anything. The rules go back to that when no resource uses crews any more.
+---@param rules any
+function SetCrewRules(rules) end
+
 ---Raises the event in a player's game, in client scripts that called RegisterNetEvent for it. id can be -1 for everyone or a list. false if a player is not in the city.
 ---@param event string
 ---@param id integer|integer[]
 ---@param ... any
 ---@return boolean # boolean
 function TriggerClientEvent(event, id, ...) end
+
+---The same as TriggerClientEvent, for scripts from elsewhere: big events are always sent in pieces, so the speed is not needed.
+---@param event string
+---@param id integer|integer[]
+---@param bytesPerSecond any
+---@param ... any
+---@return boolean # boolean
+function TriggerLatentClientEvent(event, id, bytesPerSecond, ...) end
 
 ---Lets client scripts raise this event here with TriggerServerEvent, and adds the handler if one is given. In the handler the global `source` is the player's number: keep it in a local before any Wait. Check everything a player sends.
 ---@param event string
@@ -1167,6 +1374,23 @@ function AddStateBagChangeHandler(key, bag, handler) end
 ---Takes it back.
 ---@param number any
 function RemoveStateBagChangeHandler(number) end
+
+---Runs another Lua file of this resource once and gives what it returns: `require 'modules.shop'` is modules/shop.lua. In client scripts the file has to be named in client_files.
+---@param module any
+---@return any # value
+function require(module) end
+
+---Answers TriggerServerCallback(name, ...) of client scripts: handler(id, ...) may wait, and what it returns goes back. Check what a player sends, as in any event.
+---@param name string
+---@param handler function
+function RegisterServerCallback(name, handler) end
+
+---Asks a player's game and waits for the answer of RegisterClientCallback there. nil after 15 seconds, if they left, or if nobody answers. The answer comes from the player's PC: don't trust it with money.
+---@param id integer|integer[]
+---@param name string
+---@param ... any
+---@return any # values
+function TriggerClientCallback(id, name, ...) end
 
 ---Starts another resource, a moment later. false if there is none with this name.
 ---@param name string
@@ -1243,6 +1467,24 @@ function GetPlayersInBucket(bucket) end
 ---@return boolean # boolean
 function BanPlayer(who, reason, minutes) end
 
+---The nearest other player in the same bucket and how far away they are. nil if nobody is within that distance.
+---@param id integer|integer[]
+---@param metres any
+---@return integer? # id
+---@return number? # metres
+function GetClosestPlayer(id, metres) end
+
+---Makes a text from which nobody gets the password back, to keep in a database: for lockers, phones, web logins. It takes the server some hundredths of a second, so not in loops.
+---@param password any
+---@return string # text
+function GetPasswordHash(password) end
+
+---Whether it is the password of a GetPasswordHash.
+---@param password any
+---@param hash any
+---@return boolean # boolean
+function VerifyPasswordHash(password, hash) end
+
 ---Lifts a ban, by the name of the account.
 ---@param account string
 ---@return boolean # boolean
@@ -1253,6 +1495,54 @@ function UnbanPlayer(account) end
 ---@param minutes any
 ---@return boolean # boolean
 function MutePlayer(id, minutes) end
+
+---Answers requests from outside to http://SERVER:PORT/RESOURCE/..., for a website, a Discord bot or a payment service that calls back. handler(req, res): req has method, path (what follows the name of the resource, with its question mark part), headers (names in lower case), body and address; res.writeHead(status, headers) if you need it, then res.send(text), within 30 seconds. Off until server.cfg has set http_port NUMBER; the result is 0 then. Only this computer can reach it unless set http_public 1. One handler for each resource.
+---@param run function
+---@return any # port
+function SetHttpHandler(run) end
+
+---How far a player's voice carries when they "talk" (20 as built), "whisper" (4) or "shout" (50). 0 switches that mode off, nothing brings back the standard. id -1 = everyone, also those who join later.
+---@param id integer|integer[]
+---@param mode any
+---@param metres any
+---@return boolean # boolean
+function SetVoiceRange(id, mode, metres) end
+
+---The same for one player's normal talking: 60 for a megaphone, 2 for a gag. nil: as before.
+---@param id integer|integer[]
+---@param metres any
+---@return boolean # boolean
+function SetPlayerVoiceRange(id, metres) end
+
+---How far this player's voice carries right now, as all resources together left it.
+---@param id integer|integer[]
+---@param mode any
+---@return number? # metres
+function GetVoiceRange(id, mode) end
+
+---Nobody hears this player on voice chat, on no channel either. Typing still works; staff mute both with /mute.
+---@param id integer|integer[]
+---@param on any
+---@return boolean # boolean
+function SetPlayerVoiceMuted(id, on) end
+
+---Whether any resource muted this player with SetPlayerVoiceMuted.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsPlayerVoiceMuted(id) end
+
+---This player hears nobody on voice chat: knocked out, in a sealed room.
+---@param id integer|integer[]
+---@param on any
+---@return boolean # boolean
+function SetPlayerDeafened(id, on) end
+
+---With false the first player never hears the second, on any way. true takes it back.
+---@param listener any
+---@param speaker any
+---@param hears any
+---@return boolean # boolean
+function SetPlayerHearsPlayer(listener, speaker, hears) end
 
 ---Tunes the player's radio (the radio mode of the voice key) to one channel, a text or a number of yours: everybody on it hears them, wherever they are. Replaces the one this resource set before and the radio of their crew. nil = off.
 ---@param id integer|integer[]
@@ -1276,29 +1566,27 @@ function SetPlayerVoiceCall(id, call) end
 ---@return string # text
 function GetPlayerVoiceCall(id) end
 
----The same for one player's normal talking: 60 for a megaphone, 2 for a gag. nil: as before.
+---The same with more to choose, and in several channels at once: scanners, dispatchers, loudspeakers. talk = false: only listens. always = true: everything they say goes there, not only the radio mode. sound = "radio" or "clear": how they hear it. label: what their badge says in radio mode.
 ---@param id integer|integer[]
----@param metres any
----@return boolean # boolean
-function SetPlayerVoiceRange(id, metres) end
+---@param channel any
+---@param _talk__always__sound__label_ any
+function AddPlayerToVoiceChannel(id, channel, _talk__always__sound__label_) end
 
----Nobody hears this player on voice chat, on no channel either. Typing still works; staff mute both with /mute.
+---Takes the player out of a channel this resource put them in; without a channel out of all of them. false = they were in none.
 ---@param id integer|integer[]
----@param on any
+---@param channel any
 ---@return boolean # boolean
-function SetPlayerVoiceMuted(id, on) end
+function RemovePlayerFromVoiceChannel(id, channel) end
 
----Whether any resource muted this player with SetPlayerVoiceMuted.
+---Everybody in a channel.
+---@param channel any
+---@return integer[] # list of ids
+function GetVoiceChannelPlayers(channel) end
+
+---The channels a player is in.
 ---@param id integer|integer[]
----@return boolean # boolean
-function IsPlayerVoiceMuted(id) end
-
----With false the first player never hears the second, on any way. true takes it back.
----@param listener any
----@param speaker any
----@param hears any
----@return boolean # boolean
-function SetPlayerHearsPlayer(listener, speaker, hears) end
+---@return table[] # list of names
+function GetPlayerVoiceChannels(id) end
 
 ---Whether the player talks right now, and how: talk, whisper, shout or radio. See also the event playerStartedTalking.
 ---@param id integer|integer[]
@@ -2208,6 +2496,12 @@ function SetPlayerPlate(id, target, text) end
 ---@return boolean sent
 function SetPlayerPlateVisible(id, target, visible) end
 
+---Tells which key the player uses for an action of RegisterKey; empty if there is none. Waits for the player's game.
+---@param id integer
+---@param action string text
+---@return string? key
+function GetRegisteredKey(id, action) end
+
 ---Reports a key such as E, F6 or MOUSE4 with keyPressed. The player may pick another; [key:ACTION] in a text shows it.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param action string text
@@ -2247,732 +2541,6 @@ function GetMouseMove(id) end
 ---@param action string text
 ---@return boolean sent
 function BlockAction(id, action) end
-
----Puts a person in this player's game, standing still, and returns their number. Waits for the player's game.
----@param id integer
----@param position vector3 vector3
----@param heading? number degrees
----@param look? string text
----@return integer? npc
-function CreateNpc(id, position, heading, look) end
-
----Removes a person made by CreateNpc.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@return boolean sent
-function DeleteNpc(id, npc) end
-
----Removes every person scripts made in this player's game.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@return boolean sent
-function DeleteAllNpcs(id) end
-
----Moves a person to another place at once.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param position vector3 vector3
----@param heading? number degrees
----@return boolean sent
-function SetNpcCoords(id, npc, position, heading) end
-
----Tells where a person is. Waits for the player's game.
----@param id integer
----@param npc integer handle
----@return vector3? position
----@return number? heading
-function GetNpcCoords(id, npc) end
-
----Walks a person in a straight line to a place and answers when they are there or stuck. Waits for the player's game.
----@param id integer
----@param npc integer handle
----@param position vector3 vector3
----@param run? boolean boolean
----@param timeout? number seconds
----@return boolean? arrived
-function NpcWalkTo(id, npc, position, run, timeout) end
-
----Makes a walking person stand still.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@return boolean sent
-function NpcStop(id, npc) end
-
----Turns a person to the player, once or all the time.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param keep? boolean boolean
----@return boolean sent
-function NpcFacePlayer(id, npc, keep) end
-
----Turns a person.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param heading number degrees
----@return boolean sent
-function SetNpcHeading(id, npc, heading) end
-
----Hides or shows a person.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param visible boolean boolean
----@return boolean sent
-function SetNpcVisible(id, npc, visible) end
-
----Decides whether the player bumps into a person or walks through them.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param solid boolean boolean
----@return boolean sent
-function SetNpcSolid(id, npc, solid) end
-
----Decides whether a person can be hurt. New people can't be.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param invincible boolean boolean
----@return boolean sent
-function SetNpcInvincible(id, npc, invincible) end
-
----Gives a person the game's own thug behaviour, so they attack, or takes it away.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param hostile boolean boolean
----@return boolean sent
-function SetNpcHostile(id, npc, hostile) end
-
----Makes a person fall limp for a while; 0 gets them up, below 0 leaves them down.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param seconds number seconds
----@return boolean sent
-function SetNpcRagdoll(id, npc, seconds) end
-
----Plays an animation the game has loaded for this person.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param anim string text
----@param loop? boolean boolean
----@param speed? number number
----@return boolean sent
-function PlayNpcAnim(id, npc, anim, loop, speed) end
-
----Ends the animation started by PlayNpcAnim.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@return boolean sent
-function StopNpcAnim(id, npc) end
-
----Shows a name above a person, or takes it away.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param name? string text
----@return boolean sent
-function SetNpcName(id, npc, name) end
-
----Shows what a person says above their head for a while.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param text string text
----@param seconds? number seconds
----@return boolean sent
-function NpcSay(id, npc, text, seconds) end
-
----Reads a person's health. Waits for the player's game.
----@param id integer
----@param npc integer handle
----@return integer? health
----@return boolean? alive
-function GetNpcHealth(id, npc) end
-
----Tells whether a person is still in the player's game. Waits for the player's game.
----@param id integer
----@param npc integer handle
----@return boolean? exists
-function NpcExists(id, npc) end
-
----Makes a person smaller or bigger, 0.2 to 5, with the space they take up.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param scale number number
----@return boolean sent
-function SetNpcScale(id, npc, scale) end
-
----Sets a person's health, from 1 up; it can be more than they started with.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param health integer number
----@return boolean sent
-function SetNpcHealth(id, npc, health) end
-
----Makes a person look at a place, or follow the player with their eyes without one.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@param position? vector3 vector3
----@return boolean sent
-function NpcLookAt(id, npc, position) end
-
----Ends NpcLookAt.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param npc integer handle
----@return boolean sent
-function NpcStopLooking(id, npc) end
-
----Puts a loaded mesh in the world; a loose one falls and can be knocked about. Waits for the player's game.
----@param id integer
----@param mesh string text
----@param position vector3 vector3
----@param heading? number degrees
----@param scale? number number
----@param solid? boolean boolean
----@param loose? boolean boolean
----@return integer? object
-function CreateObject(id, mesh, position, heading, scale, solid, loose) end
-
----Removes an object, light or effect; 0 removes all of them.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param object integer handle
----@return boolean sent
-function DeleteObject(id, object) end
-
----Moves an object, light or effect.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param object integer handle
----@param position vector3 vector3
----@param heading? number degrees
----@return boolean sent
-function SetObjectCoords(id, object, position, heading) end
-
----Moves an object, light or effect smoothly to a place, for doors, lifts and carts.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param object integer handle
----@param position vector3 vector3
----@param seconds number seconds
----@param heading? number degrees
----@return boolean sent
-function GlideObject(id, object, position, seconds, heading) end
-
----Lists loaded meshes whose name contains a text, one per line, as many as fit. Waits for the player's game.
----@param id integer
----@param filter string text
----@return string? names
-function ListObjectModels(id, filter) end
-
----Plays a particle effect the player's game has loaded. Waits for the player's game.
----@param id integer
----@param effect string text
----@param position vector3 vector3
----@param scale? number number
----@return integer? effect
-function PlayEffect(id, effect, position, scale) end
-
----Lists loaded particle effects whose name contains a text. Waits for the player's game.
----@param id integer
----@param filter string text
----@return string? names
-function ListEffects(id, filter) end
-
----Puts a light in the world. Waits for the player's game.
----@param id integer
----@param position vector3 vector3
----@param color integer 0xRRGGBBAA
----@param radius? number metres
----@param brightness? number number
----@return integer? light
-function CreateLight(id, position, color, radius, brightness) end
-
----Puts an object in a player's hand or on their body; 0 is the player themselves.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param object integer handle
----@param target integer id
----@param place? string text
----@param offset? vector3 direction
----@param rotation? vector3 direction
----@return boolean sent
-function AttachObjectToPlayer(id, object, target, place, offset, rotation) end
-
----Puts an object in the hand or on the body of a person made by CreateNpc.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param object integer handle
----@param npc integer handle
----@param place? string text
----@param offset? vector3 direction
----@param rotation? vector3 direction
----@return boolean sent
-function AttachObjectToNpc(id, object, npc, place, offset, rotation) end
-
----Lets go of an object; it stays in the air where it was.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param object integer handle
----@return boolean sent
-function DetachObject(id, object) end
-
----Hides or shows an object, light or effect.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param object integer handle
----@param visible boolean boolean
----@return boolean sent
-function SetObjectVisible(id, object, visible) end
-
----Turns an object: up and down, heading, and to the side.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param object integer handle
----@param degrees vector3 direction
----@return boolean sent
-function SetObjectRotation(id, object, degrees) end
-
----Tells where an object is, also a loose one that rolled away. Waits for the player's game.
----@param id integer
----@param object integer handle
----@return vector3? position
----@return vector3? degrees
-function GetObjectCoords(id, object) end
-
----Lights the bat signal in the clouds above a place; DeleteObject puts it out. Waits for the player's game.
----@param id integer
----@param position vector3 vector3
----@return integer? signal
-function CreateBatSignal(id, position) end
-
----Plays one of the game's own sounds by its event name, on the player or at a place.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param event string text
----@param position? vector3 vector3
----@return boolean sent
-function PlaySound(id, event, position) end
-
----Stops the sounds started by PlaySound.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@return boolean sent
-function StopSounds(id) end
-
----Plays one of our own short sounds.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param sound string text
----@return boolean sent
-function PlayUiSound(id, sound) end
-
----Lists the game's loaded sounds whose name contains a text. Waits for the player's game.
----@param id integer
----@param filter string text
----@return string? names
-function ListSounds(id, filter) end
-
----Puts the Batmobile at a place on a road in this player's game.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param position vector3 vector3
----@param heading? number degrees
----@return boolean sent
-function SummonBatmobile(id, position, heading) end
-
----Tells about the vehicle the player is in. Waits for the player's game.
----@param id integer
----@return boolean? inVehicle
----@return vector3? position
----@return number? speed
-function GetVehicle(id) end
-
----Moves the vehicle the player is in.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param position vector3 vector3
----@param heading? number degrees
----@return boolean sent
-function SetVehicleCoords(id, position, heading) end
-
----Gives the Batmobile its full armour back.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@return boolean sent
-function RepairBatmobile(id) end
-
----Makes the player get out of the vehicle the way the game does it.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@return boolean sent
-function LeaveVehicle(id) end
-
----Tells where the Batmobile stands in this player's game. Waits for the player's game.
----@param id integer
----@return boolean? exists
----@return vector3? position
----@return number? heading
----@return integer? health
-function GetBatmobile(id) end
-
----Opens or closes the roof of the Batmobile.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param open boolean boolean
----@return boolean sent
-function SetBatmobileCockpit(id, open) end
-
----Gives the Batmobile endless power for its boost and weapons, or takes it away.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param endless boolean boolean
----@return boolean sent
-function SetBatmobilePower(id, endless) end
-
----Shows one of the ready-made values to players: "money" (cash and bank), "job" (job and duty), "wanted" (stars) or "crews" (crews and turf). All are off at the start, so a server without them shows nothing about them. The first change of such a value, AddPlayerMoney for example, switches its system on too. It goes off when no running resource uses it any more; the values stay saved.
----@param system any
-function EnableSystem(system) end
-
----Whether a resource uses that system right now.
----@param system any
----@return boolean # boolean
-function IsSystemEnabled(system) end
-
----Switches the system "crews" on and sets its rules. rules is a table: commands (true = the server's own /crew, /turf and /c; false = only your scripts change crews), maxMembers (1 to 200), foundCost (dollars from the founder's cash), captureSeconds (how long a crew has to stand in a zone to take it; 0 = that does nothing), lockSeconds (how long a zone is safe after that), turfPay (dollars into the vault for each zone), turfPayMinutes. What is left out: no commands, 16 members, everything else 0. Without the system "money" nothing costs or pays anything. The rules go back to that when no resource uses crews any more.
----@param rules any
-function SetCrewRules(rules) end
-
----How far a player's voice carries when they "talk" (20 as built), "whisper" (4) or "shout" (50). 0 switches that mode off, nothing brings back the standard. id -1 = everyone, also those who join later.
----@param id integer|integer[]
----@param mode any
----@param metres any
----@return boolean # boolean
-function SetVoiceRange(id, mode, metres) end
-
----How far this player's voice carries right now, as all resources together left it.
----@param id integer|integer[]
----@param mode any
----@return number? # metres
-function GetVoiceRange(id, mode) end
-
----This player hears nobody on voice chat: knocked out, in a sealed room.
----@param id integer|integer[]
----@param on any
----@return boolean # boolean
-function SetPlayerDeafened(id, on) end
-
----The same with more to choose, and in several channels at once: scanners, dispatchers, loudspeakers. talk = false: only listens. always = true: everything they say goes there, not only the radio mode. sound = "radio" or "clear": how they hear it. label: what their badge says in radio mode.
----@param id integer|integer[]
----@param channel any
----@param _talk__always__sound__label_ any
-function AddPlayerToVoiceChannel(id, channel, _talk__always__sound__label_) end
-
----Takes the player out of a channel this resource put them in; without a channel out of all of them. false = they were in none.
----@param id integer|integer[]
----@param channel any
----@return boolean # boolean
-function RemovePlayerFromVoiceChannel(id, channel) end
-
----Everybody in a channel.
----@param channel any
----@return integer[] # list of ids
-function GetVoiceChannelPlayers(channel) end
-
----The channels a player is in.
----@param id integer|integer[]
----@return table[] # list of names
-function GetPlayerVoiceChannels(id) end
-
----Tells which key the player uses for an action of RegisterKey; empty if there is none. Waits for the player's game.
----@param id integer
----@param action string text
----@return string? key
-function GetRegisteredKey(id, action) end
-
----While the page has the input: whether the game gets it as well, for walking with a menu open. false if the page doesn't have the input.
----@param id integer|integer[]
----@param keep any
----@return boolean # boolean
-function SetNuiFocusKeepInput(id, keep) end
-
----Whether any page has the player's keyboard or mouse.
----@param id integer|integer[]
----@return boolean # boolean
-function IsNuiFocused(id) end
-
----The resource whose page has the input, then whether it has the keyboard, the mouse pointer, and whether the game gets the input too. nil if no page has it.
----@param id integer|integer[]
----@return string # text
----@return boolean # boolean
----@return boolean # boolean
----@return boolean # boolean
-function GetNuiFocus(id) end
-
----Whether the page is loaded in that player's game. Without resource: this resource's page. Messages wait for the page by themselves, so this is only for things like starting a scene.
----@param id integer|integer[]
----@param resource any
----@return boolean # boolean
-function IsNuiReady(id, resource) end
-
----"loading", "ready", "failed" (files missing, or the page hung again and again) or "off" (no browser in that game, or the player typed /nui off). nil if the resource has no page. Without resource: this resource's page.
----@param id integer|integer[]
----@param resource any
----@return string # text
-function GetNuiState(id, resource) end
-
----Which page lies on top: -1000 to 1000, normally 0. With the same number, the page that took the input last is on top. Put a HUD at -1, so menus cover it.
----@param id integer|integer[]
----@param z any
----@return boolean # boolean
-function SetNuiZindex(id, z) end
-
----Shows a page of this resource on the video screens around the city and on televisions, like 'ui/news.html' from files. It gets the same messages as the resource's own page. nil gives the screens back. false if files doesn't have the page. EXPERIMENTAL: not tried in the game yet.
----@param id integer|integer[]
----@param page any
----@return boolean # boolean
-function ShowPageOnCityScreens(id, page) end
-
----FiveM's other spelling of SendNUIMessage: takes finished JSON text instead of a table.
----@param id integer|integer[]
----@param json any
----@return boolean # boolean
-function SendNuiMessage(id, json) end
-
----FiveM's other spelling of RegisterNUICallback.
----@param name string
----@param handler function
-function RegisterNuiCallback(name, handler) end
-
----Whether they reload right now.
----@param id integer|integer[]
----@return boolean # boolean
-function IsPlayerReloading(id) end
-
----Makes them reload the gun in their hand. false if the magazine is full, there are no rounds, or they reload already.
----@param id integer|integer[]
----@return boolean # boolean
-function ReloadPlayerWeapon(id) end
-
----Where a player who aims points the gun, in degrees; pitch above 0 is up. nil if they don't aim.
----@param id integer|integer[]
----@return any # yaw
----@return any # pitch
-function GetPlayerAimAngles(id) end
-
----Who may shoot from vehicles on this server: 'off' (at first), 'passengers' or 'everyone'. server.cfg: gun_from_vehicles 0, 1 or 2. Experimental: others see the gun only while it is used.
----@param who any
----@return boolean # boolean
-function SetVehicleShooting(who) end
-
----true = reloading costs them no rounds; with noReload the magazine never gets empty either. Lasts until they leave.
----@param id integer|integer[]
----@param on any
----@param noReload any
----@return boolean # boolean
-function SetPlayerInfiniteAmmo(id, on, noReload) end
-
----Times the damage this player does with guns, 0 to 100. 1 = normal. Lasts until they leave.
----@param id integer|integer[]
----@param factor any
----@return boolean # boolean
-function SetPlayerWeaponDamageModifier(id, factor) end
-
----Times the damage guns do to this player: 0.5 = half, for example with body armour. Lasts until they leave.
----@param id integer|integer[]
----@param factor any
----@return boolean # boolean
-function SetPlayerWeaponDefenseModifier(id, factor) end
-
----Rounds of a shared type of ammo (RegisterWeapon: ammo) outside the magazines, also without a gun for them. nil if the player has left.
----@param id integer|integer[]
----@param ammo any
----@return number # number
-function GetPlayerAmmo(id, ammo) end
-
----Sets them, up to the highest maxAmmo of the guns that use this type. false if no gun does.
----@param id integer|integer[]
----@param ammo any
----@param rounds any
----@return boolean # boolean
-function SetPlayerAmmo(id, ammo, rounds) end
-
----Adds rounds of a shared type.
----@param id integer|integer[]
----@param ammo any
----@param rounds any
----@return boolean # boolean
-function AddPlayerAmmo(id, ammo, rounds) end
-
----Makes something that can be put on a gun, or changes it for everybody who has it. options, all optional: label, weapons (a list of the guns it fits, none = all), silent (true = others don't hear the shots), and numbers that are times the gun's own: damage, range, spread, hipSpread, recoil, reload, magazine. It changes how the gun works, not how it looks: the game has no models for this.
----@param name string
----@param options table|boolean|nil
----@return boolean # boolean
-function RegisterWeaponComponent(name, options) end
-
----Removes a component, also from every gun.
----@param name string
----@return boolean # boolean
-function UnregisterWeaponComponent(name) end
-
----Every component: {name, label, weapons, silent, damage, range, spread, hipSpread, recoil, reload, magazine}.
----@return table[] # list of components
-function GetWeaponComponents() end
-
----Puts a component on a gun they carry. false if they don't carry it, the component does not fit, or it is on already. Gone with the gun.
----@param id integer|integer[]
----@param weapon any
----@param component any
----@return boolean # boolean
-function GiveWeaponComponent(id, weapon, component) end
-
----Takes it off.
----@param id integer|integer[]
----@param weapon any
----@param component any
----@return boolean # boolean
-function RemoveWeaponComponent(id, weapon, component) end
-
----Whether it is on their gun.
----@param id integer|integer[]
----@param weapon any
----@param component any
----@return boolean # boolean
-function HasWeaponComponent(id, weapon, component) end
-
----What is on their gun.
----@param id integer|integer[]
----@param weapon any
----@return table[] # list of names
-function GetPlayerWeaponComponents(id, weapon) end
-
----Their gun with everything that is on it, as in GetWeapons.
----@param id integer|integer[]
----@param weapon any
----@return any # weapon
-function GetPlayerWeaponStats(id, weapon) end
-
----The fastest it goes backwards, up to 180. 0 = as the game made it.
----@param vehicle any
----@param kmh any
----@return boolean # boolean
-function SetVehicleReverseSpeed(vehicle, kmh) end
-
----km/h, as SetVehicleMaxSpeed set it; 0 = as the game made it.
----@param vehicle any
----@return number # number
-function GetVehicleMaxSpeed(vehicle) end
-
----As SetVehiclePower set it; 1 = as the game made it.
----@param vehicle any
----@return number # number
-function GetVehiclePower(vehicle) end
-
----Sounds its horn once, for everybody near. Drivers do it with H, which triggers vehicleHorn. The game has horns for cars; false if it has just sounded.
----@param vehicle any
----@return boolean # boolean
-function SoundVehicleHorn(vehicle) end
-
----Takes a part off until RepairVehicle: door_front_left, door_front_right, door_rear_left, door_rear_right, bonnet, boot, bumper_front, bumper_rear, wheels_front, wheels_rear or windows. A vehicle without that part stays as it is.
----@param vehicle any
----@param part any
----@return boolean # boolean
-function BreakVehiclePart(vehicle, part) end
-
----Whether BreakVehiclePart took it off. Parts lost in a crash are not known here.
----@param vehicle any
----@param part any
----@return boolean # boolean
-function IsVehiclePartMissing(vehicle, part) end
-
----The names of the parts BreakVehiclePart took off.
----@param vehicle any
----@return table[] # list
-function GetVehicleMissingParts(vehicle) end
-
----A dent and scratches that cost no health, for the players who are near now. ahead: 1 = the front, -1 = the back; right: 1 = the right side, -1 = the left; strength 0 to 1 (default 0.5).
----@param vehicle any
----@param ahead any
----@param right any
----@param strength any
----@return boolean # boolean
-function DentVehicle(vehicle, ahead, right, strength) end
-
----Pushes it: metres per second as a vector3. Works with and without a driver; without one it rolls to a stop. false and a reason if it is towed, frozen, on a route, or no player is near.
----@param vehicle any
----@param velocity any
----@return boolean # boolean
-function SetVehicleVelocity(vehicle, velocity) end
-
----Hitches a vehicle up behind another one; it follows until ReleaseTowedVehicle. Within 50 m, one behind each, nobody at its wheel. Riding along in it works. false and a reason if not.
----@param vehicle any
----@param by any
----@return boolean # boolean
-function TowVehicle(vehicle, by) end
-
----Lets go of a towed vehicle where it is.
----@param vehicle any
----@return boolean # boolean
-function ReleaseTowedVehicle(vehicle) end
-
----The one it hangs behind, or nil.
----@param vehicle any
----@return any # vehicle
-function GetVehicleTowedBy(vehicle) end
-
----The one that hangs behind it, or nil.
----@param vehicle any
----@return any # vehicle
-function GetVehicleTowing(vehicle) end
-
----The server drives it along up to 500 points, the same for every player: buses, taxis, convoys. Players can ride along. Take the points on the road, for example with GetVehicleCoords while driving; it does not steer around anything. vehicleArrived comes at the end; with loop it goes round until StopVehicleRoute.
----@param vehicle any
----@param points any
----@param kmh any
----@param loop any
----@return boolean # boolean
-function SetVehicleRoute(vehicle, points, kmh, loop) end
-
----It stops where it is and players can drive it again.
----@param vehicle any
----@return boolean # boolean
-function StopVehicleRoute(vehicle) end
-
----Whether SetVehicleRoute still drives it.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleOnRoute(vehicle) end
-
----Puts it on its wheels where it is.
----@param vehicle any
----@return boolean # boolean
-function SetVehicleOnGround(vehicle) end
-
----Degrees, -180 to 180. Nose up and leaning to the right are positive.
----@param vehicle any
----@return any # pitch
----@return any # roll
----@return any # yaw
-function GetVehicleRotation(vehicle) end
-
----false when it lies on its side or roof.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleUpright(vehicle) end
-
----Whether it stands still.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleStopped(vehicle) end
-
----What its driver does: -1 to 1 (right is positive), -1 to 1 (backwards is negative), 0 to 1.
----@param vehicle any
----@return any # steering
----@return any # throttle
----@return any # brake
-function GetVehicleControls(vehicle) end
-
----The player who drives it or drove it last, or nil if they left or nobody did.
----@param vehicle any
----@return integer? # id
-function GetVehicleLastDriver(vehicle) end
-
----Whether SetVehicleLights turned the headlights on.
----@param vehicle any
----@return boolean # boolean
-function AreVehicleLightsOn(vehicle) end
-
----Whether SetVehicleSiren turned it on.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleSirenOn(vehicle) end
-
----Whether SetVehicleFrozen holds it.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleFrozen(vehicle) end
-
----Whether SetVehicleInvincible protects it.
----@param vehicle any
----@return boolean # boolean
-function IsVehicleInvincible(vehicle) end
 
 ---Gives a blip a picture such as car, bank or skull (ListIcons names them); without one it is a diamond again.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
@@ -3136,7 +2704,7 @@ function SetPlayerNameColor(id, target, color) end
 ---@return boolean sent
 function SetNameRange(id, range) end
 
----Opens a list with icons, lists inside lists, ticks, sliders and choices; choice 0 if closed. See scripting.md. Waits for the player's game.
+---Opens a list with icons, lists inside lists, ticks, sliders and choices; choice 0 if closed. The guide "Menus, forms and talk" shows how. Waits for the player's game.
 ---@param id integer
 ---@param title string text
 ---@param options string|string[] text
@@ -3154,7 +2722,7 @@ function ShowList(id, title, options, description, selected, more) end
 ---@return boolean sent
 function UpdateListRow(id, line, option) end
 
----Asks for several things at once, one field per line, and answers one line per field. See scripting.md. Waits for the player's game.
+---Asks for several things at once, one field per line, and answers one line per field. The guide "Menus, forms and talk" shows how. Waits for the player's game.
 ---@param id integer
 ---@param title string text
 ---@param fields string|string[] text
@@ -3190,7 +2758,7 @@ function ShowLetter(id, title, text, signature, look) end
 ---@return boolean? ok
 function ShowColorPicker(id, title, color) end
 
----Shows a table such as a scoreboard until HideBoard: one row per line, tabs between the cells. See scripting.md.
+---Shows a table such as a scoreboard until HideBoard: one row per line, tabs between the cells. The guide "Menus, forms and talk" shows how.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param title string text
 ---@param columns string text
@@ -3409,6 +2977,174 @@ function SetCursorVisible(id, visible) end
 ---@return boolean? left
 ---@return boolean? right
 function GetCursor(id) end
+
+---Puts a person in this player's game, standing still, and returns their number. Waits for the player's game.
+---@param id integer
+---@param position vector3 vector3
+---@param heading? number degrees
+---@param look? string text
+---@return integer? npc
+function CreateNpc(id, position, heading, look) end
+
+---Removes a person made by CreateNpc.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@return boolean sent
+function DeleteNpc(id, npc) end
+
+---Removes every person scripts made in this player's game.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@return boolean sent
+function DeleteAllNpcs(id) end
+
+---Moves a person to another place at once.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param position vector3 vector3
+---@param heading? number degrees
+---@return boolean sent
+function SetNpcCoords(id, npc, position, heading) end
+
+---Tells where a person is. Waits for the player's game.
+---@param id integer
+---@param npc integer handle
+---@return vector3? position
+---@return number? heading
+function GetNpcCoords(id, npc) end
+
+---Walks a person in a straight line to a place and answers when they are there or stuck. Waits for the player's game.
+---@param id integer
+---@param npc integer handle
+---@param position vector3 vector3
+---@param run? boolean boolean
+---@param timeout? number seconds
+---@return boolean? arrived
+function NpcWalkTo(id, npc, position, run, timeout) end
+
+---Makes a walking person stand still.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@return boolean sent
+function NpcStop(id, npc) end
+
+---Turns a person to the player, once or all the time.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param keep? boolean boolean
+---@return boolean sent
+function NpcFacePlayer(id, npc, keep) end
+
+---Turns a person.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param heading number degrees
+---@return boolean sent
+function SetNpcHeading(id, npc, heading) end
+
+---Hides or shows a person.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param visible boolean boolean
+---@return boolean sent
+function SetNpcVisible(id, npc, visible) end
+
+---Decides whether the player bumps into a person or walks through them.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param solid boolean boolean
+---@return boolean sent
+function SetNpcSolid(id, npc, solid) end
+
+---Decides whether a person can be hurt. New people can't be.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param invincible boolean boolean
+---@return boolean sent
+function SetNpcInvincible(id, npc, invincible) end
+
+---Gives a person the game's own thug behaviour, so they attack, or takes it away.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param hostile boolean boolean
+---@return boolean sent
+function SetNpcHostile(id, npc, hostile) end
+
+---Makes a person fall limp for a while; 0 gets them up, below 0 leaves them down.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param seconds number seconds
+---@return boolean sent
+function SetNpcRagdoll(id, npc, seconds) end
+
+---Plays an animation the game has loaded for this person.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param anim string text
+---@param loop? boolean boolean
+---@param speed? number number
+---@return boolean sent
+function PlayNpcAnim(id, npc, anim, loop, speed) end
+
+---Ends the animation started by PlayNpcAnim.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@return boolean sent
+function StopNpcAnim(id, npc) end
+
+---Shows a name above a person, or takes it away.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param name? string text
+---@return boolean sent
+function SetNpcName(id, npc, name) end
+
+---Shows what a person says above their head for a while.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param text string text
+---@param seconds? number seconds
+---@return boolean sent
+function NpcSay(id, npc, text, seconds) end
+
+---Reads a person's health. Waits for the player's game.
+---@param id integer
+---@param npc integer handle
+---@return integer? health
+---@return boolean? alive
+function GetNpcHealth(id, npc) end
+
+---Tells whether a person is still in the player's game. Waits for the player's game.
+---@param id integer
+---@param npc integer handle
+---@return boolean? exists
+function NpcExists(id, npc) end
+
+---Makes a person smaller or bigger, 0.2 to 5, with the space they take up.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param scale number number
+---@return boolean sent
+function SetNpcScale(id, npc, scale) end
+
+---Sets a person's health, from 1 up; it can be more than they started with.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param health integer number
+---@return boolean sent
+function SetNpcHealth(id, npc, health) end
+
+---Makes a person look at a place, or follow the player with their eyes without one.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param position? vector3 vector3
+---@return boolean sent
+function NpcLookAt(id, npc, position) end
+
+---Ends NpcLookAt.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@return boolean sent
+function NpcStopLooking(id, npc) end
 
 ---Keeps the player crouched until it is called again with false.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
@@ -3737,6 +3473,197 @@ function SetThugsCanAttack(id, allowed) end
 ---@param most? integer number
 ---@return boolean sent
 function SetThugsFightingAtOnce(id, most) end
+
+---Puts a loaded mesh in the world; a loose one falls and can be knocked about. Waits for the player's game.
+---@param id integer
+---@param mesh string text
+---@param position vector3 vector3
+---@param heading? number degrees
+---@param scale? number number
+---@param solid? boolean boolean
+---@param loose? boolean boolean
+---@return integer? object
+function CreateObject(id, mesh, position, heading, scale, solid, loose) end
+
+---Removes an object, light or effect; 0 removes all of them.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@return boolean sent
+function DeleteObject(id, object) end
+
+---Moves an object, light or effect.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param position vector3 vector3
+---@param heading? number degrees
+---@return boolean sent
+function SetObjectCoords(id, object, position, heading) end
+
+---Moves an object, light or effect smoothly to a place, for doors, lifts and carts.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param position vector3 vector3
+---@param seconds number seconds
+---@param heading? number degrees
+---@return boolean sent
+function GlideObject(id, object, position, seconds, heading) end
+
+---Lists loaded meshes whose name contains a text, one per line, as many as fit. Waits for the player's game.
+---@param id integer
+---@param filter string text
+---@return string? names
+function ListObjectModels(id, filter) end
+
+---Plays a particle effect the player's game has loaded. Waits for the player's game.
+---@param id integer
+---@param effect string text
+---@param position vector3 vector3
+---@param scale? number number
+---@return integer? effect
+function PlayEffect(id, effect, position, scale) end
+
+---Lists loaded particle effects whose name contains a text. Waits for the player's game.
+---@param id integer
+---@param filter string text
+---@return string? names
+function ListEffects(id, filter) end
+
+---Puts a light in the world. Waits for the player's game.
+---@param id integer
+---@param position vector3 vector3
+---@param color integer 0xRRGGBBAA
+---@param radius? number metres
+---@param brightness? number number
+---@return integer? light
+function CreateLight(id, position, color, radius, brightness) end
+
+---Puts an object in a player's hand or on their body; 0 is the player themselves.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param target integer id
+---@param place? string text
+---@param offset? vector3 direction
+---@param rotation? vector3 direction
+---@return boolean sent
+function AttachObjectToPlayer(id, object, target, place, offset, rotation) end
+
+---Puts an object in the hand or on the body of a person made by CreateNpc.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param npc integer handle
+---@param place? string text
+---@param offset? vector3 direction
+---@param rotation? vector3 direction
+---@return boolean sent
+function AttachObjectToNpc(id, object, npc, place, offset, rotation) end
+
+---Lets go of an object; it stays in the air where it was.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@return boolean sent
+function DetachObject(id, object) end
+
+---Hides or shows an object, light or effect.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param visible boolean boolean
+---@return boolean sent
+function SetObjectVisible(id, object, visible) end
+
+---Turns an object: up and down, heading, and to the side.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param degrees vector3 direction
+---@return boolean sent
+function SetObjectRotation(id, object, degrees) end
+
+---Tells where an object is, also a loose one that rolled away. Waits for the player's game.
+---@param id integer
+---@param object integer handle
+---@return vector3? position
+---@return vector3? degrees
+function GetObjectCoords(id, object) end
+
+---Lights the bat signal in the clouds above a place; DeleteObject puts it out. Waits for the player's game.
+---@param id integer
+---@param position vector3 vector3
+---@return integer? signal
+function CreateBatSignal(id, position) end
+
+---Plays one of the game's own sounds by its event name, on the player or at a place.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param event string text
+---@param position? vector3 vector3
+---@return boolean sent
+function PlaySound(id, event, position) end
+
+---Stops the sounds started by PlaySound.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@return boolean sent
+function StopSounds(id) end
+
+---Plays one of our own short sounds.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param sound string text
+---@return boolean sent
+function PlayUiSound(id, sound) end
+
+---Lists the game's loaded sounds whose name contains a text. Waits for the player's game.
+---@param id integer
+---@param filter string text
+---@return string? names
+function ListSounds(id, filter) end
+
+---Puts the Batmobile at a place on a road in this player's game.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param position vector3 vector3
+---@param heading? number degrees
+---@return boolean sent
+function SummonBatmobile(id, position, heading) end
+
+---Tells about the vehicle the player is in. Waits for the player's game.
+---@param id integer
+---@return boolean? inVehicle
+---@return vector3? position
+---@return number? speed
+function GetVehicle(id) end
+
+---Moves the vehicle the player is in.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param position vector3 vector3
+---@param heading? number degrees
+---@return boolean sent
+function SetVehicleCoords(id, position, heading) end
+
+---Gives the Batmobile its full armour back.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@return boolean sent
+function RepairBatmobile(id) end
+
+---Makes the player get out of the vehicle the way the game does it.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@return boolean sent
+function LeaveVehicle(id) end
+
+---Tells where the Batmobile stands in this player's game. Waits for the player's game.
+---@param id integer
+---@return boolean? exists
+---@return vector3? position
+---@return number? heading
+---@return integer? health
+function GetBatmobile(id) end
+
+---Opens or closes the roof of the Batmobile.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param open boolean boolean
+---@return boolean sent
+function SetBatmobileCockpit(id, open) end
+
+---Gives the Batmobile endless power for its boost and weapons, or takes it away.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param endless boolean boolean
+---@return boolean sent
+function SetBatmobilePower(id, endless) end
 
 ---Sets the wind: where it blows to, how fast, and how strong the gusts are.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
@@ -4298,74 +4225,153 @@ function ListSoundControls(id, kind, filter) end
 ---@return boolean sent
 function SetGameSoundMuted(id, muted) end
 
----Runs the function again and again, with that pause between. It ends with ClearInterval or with an error.
----@param run function
----@param milliseconds number
----@return number # number
-function SetInterval(run, milliseconds) end
-
----Ends a SetInterval.
----@param number any
-function ClearInterval(number) end
-
----Takes back a SetTimeout that has not run yet.
----@param number any
-function ClearTimeout(number) end
-
----Runs handler() at fixed times of the server's clock: minute, hour, day, month, weekday (0 is Sunday). '0 4 * * *' is every day at 4:00, '*/15 * * * *' every quarter of an hour, '0 20 * * 5,6' Friday and Saturday at 20:00.
----@param when any
----@param handler function
----@return number # number
-function AddCronJob(when, handler) end
-
----Takes it back.
----@param number any
-function RemoveCronJob(number) end
-
----The same as TriggerClientEvent, for scripts from elsewhere: big events are always sent in pieces, so the speed is not needed.
----@param event string
+---Does what typing the line would do, as this player: talk, or a command with their own rights. For a chat box of your own. false for commands of the player's own game such as /voice.
 ---@param id integer|integer[]
----@param bytesPerSecond any
----@param ... any
+---@param line any
 ---@return boolean # boolean
-function TriggerLatentClientEvent(event, id, bytesPerSecond, ...) end
+function SubmitChatLine(id, line) end
 
----Runs another Lua file of this resource once and gives what it returns: `require 'modules.shop'` is modules/shop.lua. In client scripts the file has to be named in client_files.
----@param module any
----@return any # value
-function require(module) end
+---The fastest it goes backwards, up to 180. 0 = as the game made it.
+---@param vehicle any
+---@param kmh any
+---@return boolean # boolean
+function SetVehicleReverseSpeed(vehicle, kmh) end
 
----Answers TriggerServerCallback(name, ...) of client scripts: handler(id, ...) may wait, and what it returns goes back. Check what a player sends, as in any event.
----@param name string
----@param handler function
-function RegisterServerCallback(name, handler) end
+---km/h, as SetVehicleMaxSpeed set it; 0 = as the game made it.
+---@param vehicle any
+---@return number # number
+function GetVehicleMaxSpeed(vehicle) end
 
----Asks a player's game and waits for the answer of RegisterClientCallback there. nil after 15 seconds, if they left, or if nobody answers. The answer comes from the player's PC: don't trust it with money.
----@param id integer|integer[]
----@param name string
----@param ... any
----@return any # values
-function TriggerClientCallback(id, name, ...) end
+---As SetVehiclePower set it; 1 = as the game made it.
+---@param vehicle any
+---@return number # number
+function GetVehiclePower(vehicle) end
 
----The nearest other player in the same bucket and how far away they are. nil if nobody is within that distance.
----@param id integer|integer[]
----@param metres any
+---Sounds its horn once, for everybody near. Drivers do it with H, which triggers vehicleHorn. The game has horns for cars; false if it has just sounded.
+---@param vehicle any
+---@return boolean # boolean
+function SoundVehicleHorn(vehicle) end
+
+---Takes a part off until RepairVehicle: door_front_left, door_front_right, door_rear_left, door_rear_right, bonnet, boot, bumper_front, bumper_rear, wheels_front, wheels_rear or windows. A vehicle without that part stays as it is.
+---@param vehicle any
+---@param part any
+---@return boolean # boolean
+function BreakVehiclePart(vehicle, part) end
+
+---Whether BreakVehiclePart took it off. Parts lost in a crash are not known here.
+---@param vehicle any
+---@param part any
+---@return boolean # boolean
+function IsVehiclePartMissing(vehicle, part) end
+
+---The names of the parts BreakVehiclePart took off.
+---@param vehicle any
+---@return table[] # list
+function GetVehicleMissingParts(vehicle) end
+
+---A dent and scratches that cost no health, for the players who are near now. ahead: 1 = the front, -1 = the back; right: 1 = the right side, -1 = the left; strength 0 to 1 (default 0.5).
+---@param vehicle any
+---@param ahead any
+---@param right any
+---@param strength any
+---@return boolean # boolean
+function DentVehicle(vehicle, ahead, right, strength) end
+
+---Pushes it: metres per second as a vector3. Works with and without a driver; without one it rolls to a stop. false and a reason if it is towed, frozen, on a route, or no player is near.
+---@param vehicle any
+---@param velocity any
+---@return boolean # boolean
+function SetVehicleVelocity(vehicle, velocity) end
+
+---Hitches a vehicle up behind another one; it follows until ReleaseTowedVehicle. Within 50 m, one behind each, nobody at its wheel. Riding along in it works. false and a reason if not.
+---@param vehicle any
+---@param by any
+---@return boolean # boolean
+function TowVehicle(vehicle, by) end
+
+---Lets go of a towed vehicle where it is.
+---@param vehicle any
+---@return boolean # boolean
+function ReleaseTowedVehicle(vehicle) end
+
+---The one it hangs behind, or nil.
+---@param vehicle any
+---@return any # vehicle
+function GetVehicleTowedBy(vehicle) end
+
+---The one that hangs behind it, or nil.
+---@param vehicle any
+---@return any # vehicle
+function GetVehicleTowing(vehicle) end
+
+---The server drives it along up to 500 points, the same for every player: buses, taxis, convoys. Players can ride along. Take the points on the road, for example with GetVehicleCoords while driving; it does not steer around anything. vehicleArrived comes at the end; with loop it goes round until StopVehicleRoute.
+---@param vehicle any
+---@param points any
+---@param kmh any
+---@param loop any
+---@return boolean # boolean
+function SetVehicleRoute(vehicle, points, kmh, loop) end
+
+---It stops where it is and players can drive it again.
+---@param vehicle any
+---@return boolean # boolean
+function StopVehicleRoute(vehicle) end
+
+---Whether SetVehicleRoute still drives it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleOnRoute(vehicle) end
+
+---Puts it on its wheels where it is.
+---@param vehicle any
+---@return boolean # boolean
+function SetVehicleOnGround(vehicle) end
+
+---Degrees, -180 to 180. Nose up and leaning to the right are positive.
+---@param vehicle any
+---@return any # pitch
+---@return any # roll
+---@return any # yaw
+function GetVehicleRotation(vehicle) end
+
+---false when it lies on its side or roof.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleUpright(vehicle) end
+
+---Whether it stands still.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleStopped(vehicle) end
+
+---What its driver does: -1 to 1 (right is positive), -1 to 1 (backwards is negative), 0 to 1.
+---@param vehicle any
+---@return any # steering
+---@return any # throttle
+---@return any # brake
+function GetVehicleControls(vehicle) end
+
+---The player who drives it or drove it last, or nil if they left or nobody did.
+---@param vehicle any
 ---@return integer? # id
----@return number? # metres
-function GetClosestPlayer(id, metres) end
+function GetVehicleLastDriver(vehicle) end
 
----Makes a text from which nobody gets the password back, to keep in a database: for lockers, phones, web logins. It takes the server some hundredths of a second, so not in loops.
----@param password any
----@return string # text
-function GetPasswordHash(password) end
-
----Whether it is the password of a GetPasswordHash.
----@param password any
----@param hash any
+---Whether SetVehicleLights turned the headlights on.
+---@param vehicle any
 ---@return boolean # boolean
-function VerifyPasswordHash(password, hash) end
+function AreVehicleLightsOn(vehicle) end
 
----Answers requests from outside to http://SERVER:PORT/RESOURCE/..., for a website, a Discord bot or a payment service that calls back. handler(req, res): req has method, path (what follows the name of the resource, with its question mark part), headers (names in lower case), body and address; res.writeHead(status, headers) if you need it, then res.send(text), within 30 seconds. Off until server.cfg has set http_port NUMBER; the result is 0 then. Only this computer can reach it unless set http_public 1. One handler for each resource.
----@param run function
----@return any # port
-function SetHttpHandler(run) end
+---Whether SetVehicleSiren turned it on.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleSirenOn(vehicle) end
+
+---Whether SetVehicleFrozen holds it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleFrozen(vehicle) end
+
+---Whether SetVehicleInvincible protects it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleInvincible(vehicle) end

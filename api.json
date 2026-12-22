@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 12:51 PM Sydney time",
+ "built": "22 December 2026, 12:58 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -305,7 +305,7 @@
    "name": "SetPlayerLook",
    "side": "server",
    "category": "Players",
-   "description": "Changes how the player looks until they leave; their saved look stays. Names as in /look list, head is optional. Normal players can only get thug looks: Batman and named characters are for staff.",
+   "description": "Changes how the player looks until they leave; their saved look stays. Names as in /look list, head is optional. With `sv_player_looks` on \"thugs\", normal players can only get thug looks, not Batman or named characters.",
    "parameters": [
     {
      "name": "id",
@@ -1084,7 +1084,7 @@
    "name": "GetPlaces",
    "side": "server",
    "category": "Places",
-   "description": "The named places saved in the city with SetPlace.",
+   "description": "The named places a script marked in the city with SetPlace.",
    "parameters": [],
    "returns": "list of {name, coords}",
    "state": null,
@@ -1777,7 +1777,7 @@
    "name": "GetConvarNumber",
    "side": "server",
    "category": "Server",
-   "description": "The same as a number.",
+   "description": "The same as a number. yes, on and true are 1; no, off and false are 0.",
    "parameters": [
     {
      "name": "name",
@@ -4861,7 +4861,7 @@
    "name": "GiveWeapon",
    "side": "server",
    "category": "Weapons",
-   "description": "Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: do that in your script.",
+   "description": "Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: they are gone when the player leaves, unless your script keeps them with SetPlayerData.",
    "parameters": [
     {
      "name": "id",
@@ -6079,6 +6079,24 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/state-bags.html#RemoveStateBagChangeHandler"
   },
   {
+   "name": "require",
+   "side": "server",
+   "category": "Resources",
+   "description": "Runs another Lua file of this resource once and gives what it returns: `require 'modules.shop'` is modules/shop.lua. In client scripts the file has to be named in client_files.",
+   "parameters": [
+    {
+     "name": "module",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "value",
+   "state": null,
+   "example": "local shop = require 'modules.shop'             -- modules/shop.lua returns a table\nshop.open()",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/resources.html#require"
+  },
+  {
    "name": "StartResource",
    "side": "server",
    "category": "Resources",
@@ -6196,24 +6214,6 @@
    "state": null,
    "example": "for i = 0, GetNumResourceMetadata('my-garage', 'branch') - 1 do\n    print(GetResourceMetadata('my-garage', 'branch', i))\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/resources.html#GetNumResourceMetadata"
-  },
-  {
-   "name": "require",
-   "side": "server",
-   "category": "Resources",
-   "description": "Runs another Lua file of this resource once and gives what it returns: `require 'modules.shop'` is modules/shop.lua. In client scripts the file has to be named in client_files.",
-   "parameters": [
-    {
-     "name": "module",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "value",
-   "state": null,
-   "example": "local shop = require 'modules.shop'             -- modules/shop.lua returns a table\nshop.open()",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/resources.html#require"
   },
   {
    "name": "RegisterServerCallback",
@@ -7750,6 +7750,30 @@
    "state": null,
    "example": "SetHudFeed(-1, {rate = 20, groups = {'money', 'position'}})",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudFeed"
+  },
+  {
+   "name": "SubmitChatLine",
+   "side": "server",
+   "category": "The players' HUD",
+   "description": "Does what typing the line would do, as this player: talk, or a command with their own rights. For a chat box of your own. false for commands of the player's own game such as /voice.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "line",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RegisterNUICallback('say', function(id, data, cb)       -- from the chat box on your own page\n    if type(data) == 'table' and type(data.text) == 'string' then SubmitChatLine(id, data.text) end\n    cb('ok')\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SubmitChatLine"
   },
   {
    "name": "SetHudPoint",
@@ -12375,7 +12399,7 @@
    "name": "ShowList",
    "side": "client",
    "category": "HUD",
-   "description": "Opens a list with icons, lists inside lists, ticks, sliders and choices; choice 0 if closed. See scripting.md.",
+   "description": "Opens a list with icons, lists inside lists, ticks, sliders and choices; choice 0 if closed. The guide \"Menus, forms and talk\" shows how.",
    "parameters": [
     {
      "name": "id",
@@ -12453,7 +12477,7 @@
    "name": "ShowForm",
    "side": "client",
    "category": "HUD",
-   "description": "Asks for several things at once, one field per line, and answers one line per field. See scripting.md.",
+   "description": "Asks for several things at once, one field per line, and answers one line per field. The guide \"Menus, forms and talk\" shows how.",
    "parameters": [
     {
      "name": "id",
@@ -12609,7 +12633,7 @@
    "name": "ShowBoard",
    "side": "client",
    "category": "HUD",
-   "description": "Shows a table such as a scoreboard until HideBoard: one row per line, tabs between the cells. See scripting.md.",
+   "description": "Shows a table such as a scoreboard until HideBoard: one row per line, tabs between the cells. The guide \"Menus, forms and talk\" shows how.",
    "parameters": [
     {
      "name": "id",
@@ -13338,6 +13362,30 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetPauseMenuBlocked"
   },
   {
+   "name": "GetRegisteredKey",
+   "side": "client",
+   "category": "Keys",
+   "description": "Tells which key the player uses for an action of RegisterKey; empty if there is none.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "action",
+     "optional": false,
+     "type": "string",
+     "note": "text"
+    }
+   ],
+   "returns": "key: text",
+   "state": "not tried in the game",
+   "example": "local key = GetRegisteredKey(id, 'garage')\nif key == '' then RegisterKey(id, 'garage', 'E', false, 'Open the garage') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetRegisteredKey"
+  },
+  {
    "name": "RegisterKey",
    "side": "client",
    "category": "Keys",
@@ -13672,30 +13720,6 @@
    "state": "not tried in the game",
    "example": "local visible, x, y, left = GetCursor(id)\nif visible and left and x < 0.5 then print('the left half') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetCursor"
-  },
-  {
-   "name": "GetRegisteredKey",
-   "side": "client",
-   "category": "Keys",
-   "description": "Tells which key the player uses for an action of RegisterKey; empty if there is none.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer",
-     "note": ""
-    },
-    {
-     "name": "action",
-     "optional": false,
-     "type": "string",
-     "note": "text"
-    }
-   ],
-   "returns": "key: text",
-   "state": "not tried in the game",
-   "example": "local key = GetRegisteredKey(id, 'garage')\nif key == '' then RegisterKey(id, 'garage', 'E', false, 'Open the garage') end",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetRegisteredKey"
   },
   {
    "name": "CreateNpc",
@@ -17464,20 +17488,7 @@
    "side": "client script",
    "category": "Threads and time",
    "description": "Runs the function again and again, with that pause between. It ends with ClearInterval or with an error.",
-   "parameters": [
-    {
-     "name": "run",
-     "optional": false,
-     "type": "function",
-     "note": ""
-    },
-    {
-     "name": "milliseconds",
-     "optional": false,
-     "type": "number",
-     "note": ""
-    }
-   ],
+   "parameters": [],
    "returns": "number",
    "state": null,
    "example": "SetInterval(function() print(GetPlayerCoordsNow()) end, 5000)",
@@ -17488,14 +17499,7 @@
    "side": "client script",
    "category": "Threads and time",
    "description": "Ends a SetInterval.",
-   "parameters": [
-    {
-     "name": "number",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
+   "parameters": [],
    "returns": "",
    "state": null,
    "example": "local timer = SetInterval(function() print('tick') end, 1000)\nSetTimeout(5000, function() ClearInterval(timer) end)",
@@ -17506,14 +17510,7 @@
    "side": "client script",
    "category": "Threads and time",
    "description": "Takes back a SetTimeout that has not run yet.",
-   "parameters": [
-    {
-     "name": "number",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
+   "parameters": [],
    "returns": "",
    "state": null,
    "example": "local hint = SetTimeout(5000, function() ShowNotification('Press E at the door.') end)\nClearTimeout(hint)",
@@ -17649,26 +17646,7 @@
    "side": "client script",
    "category": "Events",
    "description": "The same as TriggerServerEvent, for scripts from elsewhere: big events are always sent in pieces, so the speed is not needed.",
-   "parameters": [
-    {
-     "name": "event",
-     "optional": false,
-     "type": "string",
-     "note": ""
-    },
-    {
-     "name": "bytesPerSecond",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    },
-    {
-     "name": "...",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
+   "parameters": [],
    "returns": "boolean",
    "state": null,
    "example": "TriggerLatentServerEvent('drawing:save', 50000, {1, 2, 3})",
@@ -17690,20 +17668,7 @@
    "side": "client script",
    "category": "Callbacks",
    "description": "Asks the server and waits for what the handler of RegisterServerCallback returns: `local price = TriggerServerCallback('shop:price', 'rope')`. nil after 15 seconds or if nobody answers. Use it in a thread or handler.",
-   "parameters": [
-    {
-     "name": "name",
-     "optional": false,
-     "type": "string",
-     "note": ""
-    },
-    {
-     "name": "...",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
+   "parameters": [],
    "returns": "values",
    "state": null,
    "example": "local price = TriggerServerCallback('shop:price', 'rope')\nif price then ShowNotification('$' .. price) end",
@@ -17714,20 +17679,7 @@
    "side": "client script",
    "category": "Callbacks",
    "description": "Answers TriggerClientCallback(id, name, ...) of the server: handler(...) may wait, and what it returns goes back.",
-   "parameters": [
-    {
-     "name": "name",
-     "optional": false,
-     "type": "string",
-     "note": ""
-    },
-    {
-     "name": "handler",
-     "optional": false,
-     "type": "function",
-     "note": ""
-    }
-   ],
+   "parameters": [],
    "returns": "",
    "state": null,
    "example": "RegisterClientCallback('radio:volume', function() return GetResourceKvp('volume') or 5 end)",
@@ -17798,14 +17750,7 @@
    "side": "client script",
    "category": "Commands and keys",
    "description": "The key the command is on for this player, such as 'E', to show it in a hint. nil if no script called RegisterKeyMapping for it.",
-   "parameters": [
-    {
-     "name": "command",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
+   "parameters": [],
    "returns": "text",
    "state": null,
    "example": "DrawText('[' .. (GetKeyMapping('clock') or '?') .. '] clock', 0.5, 0.95)",
@@ -17856,14 +17801,7 @@
    "side": "client script",
    "category": "Resources",
    "description": "Reads a file named in client_files of batmanifest.lua. nil if it is not there. LoadResourceFile(resource, path) reads one of another resource.",
-   "parameters": [
-    {
-     "name": "path",
-     "optional": false,
-     "type": "string",
-     "note": ""
-    }
-   ],
+   "parameters": [],
    "returns": "text",
    "state": null,
    "example": "local words = json.decode(LoadResourceFile('words.json') or '{}')",
@@ -17874,14 +17812,7 @@
    "side": "client script",
    "category": "Resources",
    "description": "Runs another Lua file of this resource once and gives what it returns: `require 'modules.shop'` is modules/shop.lua, which client_files names.",
-   "parameters": [
-    {
-     "name": "module",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
+   "parameters": [],
    "returns": "value",
    "state": null,
    "example": "local draw = require 'modules.draw'             -- named in client_files",
@@ -18805,7 +18736,7 @@
     "damage",
     "health"
    ],
-   "desc": "A player hurt a shared person who can be hurt. how: strike, counter, takedown, gadget, vehicle or other.",
+   "desc": "A player hurt a shared person who can be hurt. how: strike, counter, takedown, gadget, gun, vehicle or other.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#entityDamaged"
   },
@@ -19286,7 +19217,7 @@
     "damage: number",
     "knockout: boolean"
    ],
-   "desc": "The player hit another player in their own game. how is strike, counter, takedown, gadget, vehicle or other. Nothing has happened to the target yet.",
+   "desc": "The player hit another player in their own game. how is strike, counter, takedown, gadget, gun, vehicle or other. Nothing has happened to the target yet.",
    "side": "client",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/events.html#playerHitPlayer"
   },
