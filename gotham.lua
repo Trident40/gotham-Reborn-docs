@@ -74,7 +74,7 @@ function HasPlayerRole(id, role) end
 ---@return vector3? # vector3
 function GetPlayerCoords(id) end
 
----Distance to another player (id) or to a vector3. nil if a position is unknown.
+---Distance to another player (id) or to a vector3. nil if a position is unknown, or the other player is in another bucket.
 ---@param id integer|integer[]
 ---@param other any
 ---@return number? # metres
@@ -527,48 +527,48 @@ function CreateWorldMarker(coords, radius, color, range) end
 function CreateWorldBlip(coords, text, color) end
 
 ---Removes it for everybody. When a resource stops, everything it made goes by itself.
----@param entity any
+---@param entity integer
 ---@return boolean # boolean
 function DeleteEntity(entity) end
 
 ---Whether it is still there.
----@param entity any
+---@param entity integer
 ---@return boolean # boolean
 function DoesEntityExist(entity) end
 
 ---npc, object, light, effect, label, marker or blip.
----@param entity any
+---@param entity integer
 ---@return string # text
 function GetEntityType(entity) end
 
 ---Where it is now, also on its way.
----@param entity any
+---@param entity integer
 ---@return vector3? # coords
 ---@return any # heading
 function GetEntityCoords(entity) end
 
 ---Moves it at once and ends its route.
----@param entity any
+---@param entity integer
 ---@param coords vector3
 ---@param heading any
 ---@return boolean # boolean
 function SetEntityCoords(entity, coords, heading) end
 
 ---Turns a person or an object.
----@param entity any
+---@param entity integer
 ---@param heading any
 ---@return boolean # boolean
 function SetEntityHeading(entity, heading) end
 
 ---A person walks there in a straight line (1.4 metres a second if you don't say; from 2.3 they run), an object, light or effect glides. entityArrived follows.
----@param entity any
+---@param entity integer
 ---@param coords vector3
 ---@param speed any
 ---@return boolean # boolean
 function MoveEntityTo(entity, coords, speed) end
 
 ---Goes from point to point; with loop true round and round, for patrols and carts. points is a list of coords.
----@param entity any
+---@param entity integer
 ---@param points any
 ---@param speed any
 ---@param loop any
@@ -576,54 +576,54 @@ function MoveEntityTo(entity, coords, speed) end
 function SetEntityRoute(entity, points, speed, loop) end
 
 ---Ends its way where it is now.
----@param entity any
+---@param entity integer
 ---@return boolean # boolean
 function StopEntity(entity) end
 
 ---Whether it is on its way.
----@param entity any
+---@param entity integer
 ---@return boolean # boolean
 function IsEntityMoving(entity) end
 
 ---The name above a person, or the text of a label or blip. nil takes a person's name away.
----@param entity any
+---@param entity integer
 ---@param text string
 ---@return boolean # boolean
 function SetEntityName(entity, text) end
 
 ---What a person says, above their head, for everybody near them. 6 seconds if you don't say.
----@param entity any
+---@param entity integer
 ---@param text string
 ---@param seconds any
 ---@return boolean # boolean
 function EntitySay(entity, text, seconds) end
 
 ---Hides or shows a person.
----@param entity any
+---@param entity integer
 ---@param visible any
 ---@return boolean # boolean
 function SetEntityVisible(entity, visible) end
 
 ---Whether players bump into a person.
----@param entity any
+---@param entity integer
 ---@param solid any
 ---@return boolean # boolean
 function SetEntitySolid(entity, solid) end
 
 ---Makes a person smaller or bigger, 0.2 to 5.
----@param entity any
+---@param entity integer
 ---@param scale any
 ---@return boolean # boolean
 function SetEntityScale(entity, scale) end
 
 ---The person looks at the player: in everybody's own game at them. Good for shopkeepers.
----@param entity any
+---@param entity integer
 ---@param on any
 ---@return boolean # boolean
 function FaceEntityToPlayers(entity, on) end
 
 ---Plays an animation of the game on a person. A looping one goes on for players who come later.
----@param entity any
+---@param entity integer
 ---@param anim any
 ---@param loop any
 ---@param speed any
@@ -631,35 +631,35 @@ function FaceEntityToPlayers(entity, on) end
 function PlayEntityAnim(entity, anim, loop, speed) end
 
 ---Ends the animation.
----@param entity any
+---@param entity integer
 ---@return boolean # boolean
 function StopEntityAnim(entity) end
 
 ---Whether players can hurt a person. New ones can't be hurt. The server checks every blow and keeps the health.
----@param entity any
+---@param entity integer
 ---@param invincible any
 ---@return boolean # boolean
 function SetEntityInvincible(entity, invincible) end
 
 ---A person's health; they start with 100. 0 = knocked out.
----@param entity any
+---@param entity integer
 ---@return number # number
 function GetEntityHealth(entity) end
 
 ---0 knocks a person out for everybody; above 0 brings a knocked-out person back on their feet.
----@param entity any
+---@param entity integer
 ---@param health any
 ---@return boolean # boolean
 function SetEntityHealth(entity, health) end
 
 ---From how far it is there. 0 = everywhere. Usual: people 120, objects 150, lights and effects 80, labels and circles 60, blips everywhere.
----@param entity any
+---@param entity integer
 ---@param metres any
 ---@return boolean # boolean
 function SetEntityRange(entity, metres) end
 
 ---Only these players see it: an id or a list. nil or -1 = everybody.
----@param entity any
+---@param entity integer
 ---@param ids any
 ---@return boolean # boolean
 function SetEntityPlayers(entity, ids) end
@@ -677,7 +677,7 @@ function GetEntities(type) end
 function GetEntitiesNear(coords, metres, type) end
 
 ---The resource that made it.
----@param entity any
+---@param entity integer
 ---@return string # text
 function GetEntityOwner(entity) end
 
@@ -1609,6 +1609,102 @@ function SetBatmobileCockpit(id, open) end
 ---@return boolean sent
 function SetBatmobilePower(id, endless) end
 
+---Calls a game native and waits until the player's game has done it, also for natives that return nothing. true and the results, or false and the reason. For tests and for things that must have worked before you go on.
+---@param id integer|integer[]
+---@param name string
+---@param ... any
+---@return boolean # boolean
+---@return any # results
+function TryNative(id, name, ...) end
+
+---Puts a shared object in a player's hand or on their body, for everybody. place: right hand (if you don't say), left hand, head, chest, back, hips, right foot, left foot, or a bone of the game. offset is in metres, rotation in degrees (pitch, yaw, roll); both optional. The object is deleted when the player leaves.
+---@param entity integer
+---@param id integer|integer[]
+---@param place any
+---@param offset any
+---@param rotation any
+---@return boolean # boolean
+function AttachEntityToPlayer(entity, id, place, offset, rotation) end
+
+---Puts a shared object in the hand of a shared person. It goes when the person is deleted.
+---@param entity integer
+---@param npc any
+---@param place any
+---@param offset any
+---@param rotation any
+---@return boolean # boolean
+function AttachEntityToEntity(entity, npc, place, offset, rotation) end
+
+---Lets go of a held object. It stays where the holder is.
+---@param entity integer
+---@return boolean # boolean
+function DetachEntity(entity) end
+
+---Moves a shared entity into a bucket: only players in it see it. New ones are in 0; -1 = all buckets.
+---@param entity integer
+---@param bucket integer
+---@return boolean # boolean
+function SetEntityRoutingBucket(entity, bucket) end
+
+---Moves the player into another copy of the city, at once: for apartments, missions, a match of their own. Players only see, hear nearby, and fight those in the same bucket, and only meet shared entities in it. 0 is the normal city. Crew radio, private messages and /ooc still reach everybody. It goes back to 0 when they leave or change character.
+---@param id integer|integer[]
+---@param bucket integer
+---@return boolean # boolean
+function SetPlayerRoutingBucket(id, bucket) end
+
+---The bucket the player is in, 0 for the normal city.
+---@param id integer|integer[]
+---@return integer # bucket
+function GetPlayerRoutingBucket(id) end
+
+---The player's character plays an animation of the game, and everybody sees it. It ends when they walk off. GetPlayerAnims lists the names.
+---@param id integer|integer[]
+---@param anim any
+---@param loop any
+---@param speed any
+---@return boolean # boolean
+function PlayEmote(id, anim, loop, speed) end
+
+---Ends it.
+---@param id integer|integer[]
+---@return boolean # boolean
+function StopEmote(id) end
+
+---Shows a text above the player's head for everybody within that distance (20 metres if you don't say), such as an action or something said. 6 seconds if you don't say.
+---@param id integer|integer[]
+---@param text string
+---@param seconds any
+---@param metres any
+---@return boolean # boolean
+function PlayerSay(id, text, seconds, metres) end
+
+---A small line above the player's name that everybody sees, such as a rank. nil takes it away.
+---@param id integer|integer[]
+---@param text string
+---@return boolean # boolean
+function SetPlayerTag(id, text) end
+
+---Hides the name above a player from everybody, for masks. Chat and the player list still show it.
+---@param id integer|integer[]
+---@param hidden any
+---@return boolean # boolean
+function SetPlayerNameHidden(id, hidden) end
+
+---The rain for everybody, also for who joins later: 0 none, 1 as the game has it, up to 3. nil gives it back to the game for who joins from now on.
+---@param amount integer
+---@return boolean # boolean
+function SetCityRain(amount) end
+
+---Whether lightning flashes now and then, for everybody.
+---@param on any
+---@return boolean # boolean
+function SetCityLightning(on) end
+
+---Whether the game's own thugs are in the streets, for everybody. Each player's game has its own.
+---@param on any
+---@return boolean # boolean
+function SetCityCrowd(on) end
+
 ---Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', the only gun the game always has loaded, or the path of a loaded SkeletalMesh), scale (1). It stays when the resource stops.
 ---@param name string
 ---@param options table|boolean|nil
@@ -1702,12 +1798,100 @@ function CanPlayerShoot(id) end
 ---@return boolean # boolean
 function IsPlayerAiming(id) end
 
----Makes the player take a bullet from another player, 0 = nobody. They flinch now and then, but can still run. Always leaves 1 health; use SetPlayerDowned to knock out. Waits for the player's game.
+---Tells where a player's body is on this screen; not found if they are too far to be shown. Waits for the player's game.
+---@param id integer
+---@param target integer id
+---@return boolean? found
+---@return vector3? position
+---@return number? heading
+---@return number? speed
+function GetPlayerPosition(id, target) end
+
+---Tells whether another player's body was drawn on this screen just now. Waits for the player's game.
+---@param id integer
+---@param target integer id
+---@return boolean? visible
+function IsPlayerVisible(id, target) end
+
+---Lists the other players shown within a range, nearest first, as ids with commas between them. Waits for the player's game.
+---@param id integer
+---@param range? number metres
+---@return string? ids
+function GetPlayersNearby(id, range) end
+
+---Tells foot, crouch, air, glide, grapple, climb, perch, fight, vehicle, scene or down, and the velocity. Waits for the player's game.
+---@param id integer
+---@return string? state
+---@return vector3? velocity
+---@return number? speed
+---@return boolean? crouched
+function GetPlayerMovement(id) end
+
+---The player takes a bullet from another one, 0 = nobody. They flinch now and then. Always leaves 1 health. Waits for the player's game.
 ---@param id integer
 ---@param attacker integer id
 ---@param damage integer number
 ---@return integer? health
 function ShootPlayer(id, attacker, damage) end
+
+---Tells where the camera is, its angles (pitch above 0 is up) and how wide it sees. Waits for the player's game.
+---@param id integer
+---@return vector3? position
+---@return number? heading
+---@return number? pitch
+---@return number? degrees
+---@return vector3? direction
+function GetCameraView(id) end
+
+---Tells what is in the middle of the screen: player, npc, object, vehicle, person, world or nothing. Waits for the player's game.
+---@param id integer
+---@param distance? number metres
+---@return boolean? hit
+---@return vector3? position
+---@return string? kind
+---@return integer? id
+---@return vector3? normal
+function RaycastFromCamera(id, distance) end
+
+---Tells where a place is on the screen, from 0 to 1; walls are not looked at. Waits for the player's game.
+---@param id integer
+---@param position vector3 vector3
+---@return boolean? onScreen
+---@return number? x
+---@return number? y
+---@return number? distance
+function WorldToScreen(id, position) end
+
+---Tells the size of the game's picture in pixels. Waits for the player's game.
+---@param id integer
+---@return integer? width
+---@return integer? height
+function GetScreenSize(id) end
+
+---Tells how long the last frame took and how many there are in a second. Waits for the player's game.
+---@param id integer
+---@return number? seconds
+---@return number? perSecond
+function GetFrameTime(id) end
+
+---Tells whether a key went down in this frame. Ask every frame; the first answer is always no. Waits for the player's game.
+---@param id integer
+---@param key string text
+---@return boolean? pressed
+function IsKeyPressed(id, key) end
+
+---Tells how far the mouse and its wheel moved in this frame; nothing while a menu or page has it. Waits for the player's game.
+---@param id integer
+---@return number? x
+---@return number? y
+---@return number? wheel
+function GetMouseMove(id) end
+
+---Stops move, look, buttons, attack or all for a fifth of a second; call it every frame to go on.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param action string text
+---@return boolean sent
+function BlockAction(id, action) end
 
 ---Every vehicle there is: {model, label, kind, seats}. kind: car, truck, armour, tank or flyer.
 ---@return table[] # list
@@ -1908,186 +2092,36 @@ function SetVehicleMaxSpeed(vehicle, kmh) end
 ---@return boolean # boolean
 function SetVehiclePower(vehicle, times) end
 
----Calls a game native and waits until the player's game has done it, also for natives that return nothing. true and the results, or false and the reason. For tests and for things that must have worked before you go on.
+---Asks a web service and calls callback(status, body, headers) when the answer is there; everything goes on meanwhile. method is "GET" if you don't say, data is text (json.encode a table), headers a table. status is the web server's number, 200 = fine; 0 means there was no answer, and body then says why. The names in headers are in lower case. https:// and http://, at most 30 seconds, 8 MB of answer, 1 MB sent and 64 waiting for each resource. Addresses inside your own network are refused unless server.cfg says set http_allow_private 1.
+---@param url string
+---@param callback? function
+---@param method? string
+---@param data? string
+---@param headers? table<string, string>
+function PerformHttpRequest(url, callback, method, data, headers) end
+
+---The same, but waits here for the answer.
+---@param url string
+---@param method? string
+---@param data? string
+---@param headers? table<string, string>
+---@return integer # status
+---@return string # body
+---@return table<string, string> # headers
+function PerformHttpRequestAwait(url, method, data, headers) end
+
+---The same as KickPlayer, under FiveM's name. Also works for a player who is held by playerConnecting.
 ---@param id integer|integer[]
----@param name string
----@param ... any
+---@param reason? string
 ---@return boolean # boolean
----@return any # results
-function TryNative(id, name, ...) end
+function DropPlayer(id, reason) end
 
----Puts a shared object in a player's hand or on their body, for everybody. place: right hand (if you don't say), left hand, head, chest, back, hips, right foot, left foot, or a bone of the game. offset is in metres, rotation in degrees (pitch, yaw, roll); both optional. The object is deleted when the player leaves.
----@param entity any
+---Who the player is, whatever character they use: {"account:NAME", "accountid:NUMBER"}. The number never changes. Empty for guests. There are no IP addresses here on purpose.
 ---@param id integer|integer[]
----@param place any
----@param offset any
----@param rotation any
----@return boolean # boolean
-function AttachEntityToPlayer(entity, id, place, offset, rotation) end
+---@return string[] # list of texts
+function GetPlayerIdentifiers(id) end
 
----Puts a shared object in the hand of a shared person. It goes when the person is deleted.
----@param entity any
----@param npc any
----@param place any
----@param offset any
----@param rotation any
----@return boolean # boolean
-function AttachEntityToEntity(entity, npc, place, offset, rotation) end
-
----Lets go of a held object. It stays where the holder is.
----@param entity any
----@return boolean # boolean
-function DetachEntity(entity) end
-
----Which players can see it: those in the same routing bucket. New ones are in 0; -1 = all buckets.
----@param entity any
----@param bucket any
----@return boolean # boolean
-function SetEntityRoutingBucket(entity, bucket) end
-
----Puts a player in a world of its own, for interiors, races or character creation: players in different buckets don't see, hear or hit each other. Everybody starts in 0.
----@param id integer|integer[]
----@param bucket any
----@return boolean # boolean
-function SetPlayerRoutingBucket(id, bucket) end
-
----The bucket a player is in.
----@param id integer|integer[]
----@return number # number
-function GetPlayerRoutingBucket(id) end
-
----The player's character plays an animation of the game, and everybody sees it. It ends when they walk off. GetPlayerAnims lists the names.
----@param id integer|integer[]
----@param anim any
----@param loop any
----@param speed any
----@return boolean # boolean
-function PlayEmote(id, anim, loop, speed) end
-
----Ends it.
----@param id integer|integer[]
----@return boolean # boolean
-function StopEmote(id) end
-
----Shows a text above the player's head for everybody within that distance (20 metres if you don't say), such as an action or something said. 6 seconds if you don't say.
----@param id integer|integer[]
----@param text string
----@param seconds any
----@param metres any
----@return boolean # boolean
-function PlayerSay(id, text, seconds, metres) end
-
----A small line above the player's name that everybody sees, such as a rank. nil takes it away.
----@param id integer|integer[]
----@param text string
----@return boolean # boolean
-function SetPlayerTag(id, text) end
-
----Hides the name above a player from everybody, for masks. Chat and the player list still show it.
----@param id integer|integer[]
----@param hidden any
----@return boolean # boolean
-function SetPlayerNameHidden(id, hidden) end
-
----The rain for everybody, also for who joins later: 0 none, 1 as the game has it, up to 3. nil gives it back to the game for who joins from now on.
----@param amount integer
----@return boolean # boolean
-function SetCityRain(amount) end
-
----Whether lightning flashes now and then, for everybody.
----@param on any
----@return boolean # boolean
-function SetCityLightning(on) end
-
----Whether the game's own thugs are in the streets, for everybody. Each player's game has its own.
----@param on any
----@return boolean # boolean
-function SetCityCrowd(on) end
-
----Tells where a player's body is on this screen; not found if they are too far to be shown. Waits for the player's game.
----@param id integer
----@param target integer id
----@return boolean? found
----@return vector3? position
----@return number? heading
----@return number? speed
-function GetPlayerPosition(id, target) end
-
----Tells whether another player's body was drawn on this screen just now. Waits for the player's game.
----@param id integer
----@param target integer id
----@return boolean? visible
-function IsPlayerVisible(id, target) end
-
----Lists the other players shown within a range, nearest first, as ids with commas between them. Waits for the player's game.
----@param id integer
----@param range? number metres
----@return string? ids
-function GetPlayersNearby(id, range) end
-
----Tells foot, crouch, air, glide, grapple, climb, perch, fight, vehicle, scene or down, and the velocity. Waits for the player's game.
----@param id integer
----@return string? state
----@return vector3? velocity
----@return number? speed
----@return boolean? crouched
-function GetPlayerMovement(id) end
-
----Tells where the camera is, its angles (pitch above 0 is up) and how wide it sees. Waits for the player's game.
----@param id integer
----@return vector3? position
----@return number? heading
----@return number? pitch
----@return number? degrees
----@return vector3? direction
-function GetCameraView(id) end
-
----Tells what is in the middle of the screen: player, npc, object, vehicle, person, world or nothing. Waits for the player's game.
----@param id integer
----@param distance? number metres
----@return boolean? hit
----@return vector3? position
----@return string? kind
----@return integer? id
----@return vector3? normal
-function RaycastFromCamera(id, distance) end
-
----Tells where a place is on the screen, from 0 to 1; walls are not looked at. Waits for the player's game.
----@param id integer
----@param position vector3 vector3
----@return boolean? onScreen
----@return number? x
----@return number? y
----@return number? distance
-function WorldToScreen(id, position) end
-
----Tells the size of the game's picture in pixels. Waits for the player's game.
----@param id integer
----@return integer? width
----@return integer? height
-function GetScreenSize(id) end
-
----Tells how long the last frame took and how many there are in a second. Waits for the player's game.
----@param id integer
----@return number? seconds
----@return number? perSecond
-function GetFrameTime(id) end
-
----Tells whether a key went down in this frame. Ask every frame; the first answer is always no. Waits for the player's game.
----@param id integer
----@param key string text
----@return boolean? pressed
-function IsKeyPressed(id, key) end
-
----Tells how far the mouse and its wheel moved in this frame; nothing while a menu or page has it. Waits for the player's game.
----@param id integer
----@return number? x
----@return number? y
----@return number? wheel
-function GetMouseMove(id) end
-
----Stops move, look, buttons, attack or all for a fifth of a second; call it every frame to go on.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param action string text
----@return boolean sent
-function BlockAction(id, action) end
+---The bucket a shared entity is in. nil if it does not exist.
+---@param entity integer
+---@return integer # bucket
+function GetEntityRoutingBucket(entity) end

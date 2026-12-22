@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 11:26 AM Sydney time",
+ "built": "22 December 2026, 11:30 AM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -149,7 +149,7 @@
    "name": "GetPlayerDistance",
    "side": "server",
    "category": "Players",
-   "description": "Distance to another player (id) or to a vector3. nil if a position is unknown.",
+   "description": "Distance to another player (id) or to a vector3. nil if a position is unknown, or the other player is in another bucket.",
    "parameters": [
     {
      "name": "id",
@@ -364,7 +364,7 @@
     {
      "name": "bucket",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -570,6 +570,48 @@
    "state": null,
    "example": "for _, other in ipairs(GetPlayers()) do\n    local far = GetPlayerDistance(id, other)\n    if other ~= id and far and far < 3 and IsPlayerDowned(other) then SetPlayerDowned(other, 0) end\nend",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#IsPlayerDowned"
+  },
+  {
+   "name": "DropPlayer",
+   "side": "server",
+   "category": "Players",
+   "description": "The same as KickPlayer, under FiveM's name. Also works for a player who is held by playerConnecting.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "reason",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "DropPlayer(id, 'The city needs a rest. Back at eight.')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#DropPlayer"
+  },
+  {
+   "name": "GetPlayerIdentifiers",
+   "side": "server",
+   "category": "Players",
+   "description": "Who the player is, whatever character they use: {\"account:NAME\", \"accountid:NUMBER\"}. The number never changes. Empty for guests. There are no IP addresses here on purpose.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "list of texts",
+   "state": null,
+   "example": "for _, who in ipairs(GetPlayerIdentifiers(id)) do print(who) end      -- account:frank, accountid:12",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#GetPlayerIdentifiers"
   },
   {
    "name": "GetPlayerMoney",
@@ -2216,7 +2258,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2234,7 +2276,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2252,7 +2294,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2270,7 +2312,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2288,7 +2330,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2318,7 +2360,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2342,7 +2384,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2372,7 +2414,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2408,7 +2450,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2426,7 +2468,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2444,7 +2486,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2468,7 +2510,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2498,7 +2540,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2522,7 +2564,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2546,7 +2588,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2570,7 +2612,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2594,7 +2636,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2630,7 +2672,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2648,7 +2690,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2672,7 +2714,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2690,7 +2732,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2714,7 +2756,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2756,7 +2798,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2798,7 +2840,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2816,13 +2858,13 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
      "name": "bucket",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2840,7 +2882,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2864,7 +2906,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -2936,7 +2978,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2944,60 +2986,6 @@
    "state": null,
    "example": "print(GetEntityOwner(entity))                  -- such as \"city_people\"",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#GetEntityOwner"
-  },
-  {
-   "name": "SetCityRain",
-   "side": "server",
-   "category": "City",
-   "description": "The rain for everybody, also for who joins later: 0 none, 1 as the game has it, up to 3. nil gives it back to the game for who joins from now on.",
-   "parameters": [
-    {
-     "name": "amount",
-     "optional": false,
-     "type": "integer",
-     "note": ""
-    }
-   ],
-   "returns": "boolean",
-   "state": null,
-   "example": "SetCityRain(2)        -- twice the game's own rain, for everybody",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityRain"
-  },
-  {
-   "name": "SetCityLightning",
-   "side": "server",
-   "category": "City",
-   "description": "Whether lightning flashes now and then, for everybody.",
-   "parameters": [
-    {
-     "name": "on",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "boolean",
-   "state": null,
-   "example": "SetCityLightning(false)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityLightning"
-  },
-  {
-   "name": "SetCityCrowd",
-   "side": "server",
-   "category": "City",
-   "description": "Whether the game's own thugs are in the streets, for everybody. Each player's game has its own.",
-   "parameters": [
-    {
-     "name": "on",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "boolean",
-   "state": null,
-   "example": "SetCityCrowd(false)   -- only your own people in the streets",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityCrowd"
   },
   {
    "name": "GetVehicleModels",
@@ -3752,6 +3740,156 @@
    "state": null,
    "example": "SetVehiclePower(car, 1.5)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehiclePower"
+  },
+  {
+   "name": "SetCityRain",
+   "side": "server",
+   "category": "City",
+   "description": "The rain for everybody, also for who joins later: 0 none, 1 as the game has it, up to 3. nil gives it back to the game for who joins from now on.",
+   "parameters": [
+    {
+     "name": "amount",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetCityRain(2)        -- twice the game's own rain, for everybody",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityRain"
+  },
+  {
+   "name": "SetCityLightning",
+   "side": "server",
+   "category": "City",
+   "description": "Whether lightning flashes now and then, for everybody.",
+   "parameters": [
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetCityLightning(false)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityLightning"
+  },
+  {
+   "name": "SetCityCrowd",
+   "side": "server",
+   "category": "City",
+   "description": "Whether the game's own thugs are in the streets, for everybody. Each player's game has its own.",
+   "parameters": [
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetCityCrowd(false)   -- only your own people in the streets",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityCrowd"
+  },
+  {
+   "name": "PerformHttpRequest",
+   "side": "server",
+   "category": "Web requests",
+   "description": "Asks a web service and calls callback(status, body, headers) when the answer is there; everything goes on meanwhile. method is \"GET\" if you don't say, data is text (json.encode a table), headers a table. status is the web server's number, 200 = fine; 0 means there was no answer, and body then says why. The names in headers are in lower case. https:// and http://, at most 30 seconds, 8 MB of answer, 1 MB sent and 64 waiting for each resource. Addresses inside your own network are refused unless server.cfg says set http_allow_private 1.",
+   "parameters": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "callback",
+     "optional": true,
+     "type": "function",
+     "note": ""
+    },
+    {
+     "name": "method",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "data",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "headers",
+     "optional": true,
+     "type": "table<string,",
+     "note": "string>"
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "PerformHttpRequest('https://example.com/news.txt', function(status, body)\n    if status == 200 then SendChatMessage(-1, 'announcement', 'Gotham Gazette', body) end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-requests.html#PerformHttpRequest"
+  },
+  {
+   "name": "PerformHttpRequestAwait",
+   "side": "server",
+   "category": "Web requests",
+   "description": "The same, but waits here for the answer.",
+   "parameters": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "method",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "data",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "headers",
+     "optional": true,
+     "type": "table<string,",
+     "note": "string>"
+    }
+   ],
+   "returns": "status, body, headers",
+   "state": null,
+   "example": "local status, body = PerformHttpRequestAwait('https://example.com/price.json')\nlocal price = status == 200 and json.decode(body)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-requests.html#PerformHttpRequestAwait"
+  },
+  {
+   "name": "GetEntityRoutingBucket",
+   "side": "server",
+   "category": "Buckets",
+   "description": "The bucket a shared entity is in. nil if it does not exist.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "bucket",
+   "state": null,
+   "example": "SetPlayerRoutingBucket(id, GetEntityRoutingBucket(guard) or 0)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/buckets.html#GetEntityRoutingBucket"
   },
   {
    "name": "RegisterWeapon",
@@ -4818,7 +4956,7 @@
    "name": "ShootPlayer",
    "side": "client",
    "category": "Player",
-   "description": "Makes the player take a bullet from another player, 0 = nobody. They flinch now and then, but can still run. Always leaves 1 health; use SetPlayerDowned to knock out.",
+   "description": "The player takes a bullet from another one, 0 = nobody. They flinch now and then. Always leaves 1 health.",
    "parameters": [
     {
      "name": "id",
@@ -8181,6 +8319,18 @@
    "desc": "A resource is about to stop. What it saved is safe; use this to clean up in the city.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#onResourceStop"
+  },
+  {
+   "name": "playerConnecting",
+   "args": [
+    "name",
+    "setKickReason",
+    "deferrals",
+    "id"
+   ],
+   "desc": "Somebody wants to come in: signed in and with a character, but not in the city yet. `CancelEvent()` refuses them, with the text given to `setKickReason(text)`. To take longer, call `deferrals.defer()` first; then `deferrals.update(text)` tells them what they wait for, `deferrals.done()` lets them in and `deferrals.done(reason)` refuses them. update and done return false if the player gave up. GetPlayerName, GetPlayerAccount, GetPlayerRole, GetPlayerIdentifiers and HasPlayerPermission work with this id already.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerConnecting"
   },
   {
    "name": "playerJoined",
