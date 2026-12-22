@@ -12,7 +12,9 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Events and exports](https://trident40.github.io/gotham-Reborn-docs/guides/events.html): Hear what happens, tell others, and let resources use each other's functions.
 - [Saving things](https://trident40.github.io/gotham-Reborn-docs/guides/saving.html): Three places for your data, and the one rule that keeps money from vanishing.
 - [The player's game](https://trident40.github.io/gotham-Reborn-docs/guides/player-game.html): Fades, menus, cameras, people, markers and sounds in one player's game, called from the server.
-- [Things everybody sees](https://trident40.github.io/gotham-Reborn-docs/guides/world.html): The resource "world" shows people, objects, lights and markers to whoever is near, and takes them away again.
+- [Things everybody sees](https://trident40.github.io/gotham-Reborn-docs/guides/world.html): Shopkeepers, patrols, lamps and labels that the server owns, so every player sees the same one in the same place.
+- [Fights and abilities](https://trident40.github.io/gotham-Reborn-docs/guides/fights.html): Who can hurt whom, what happens to the loser, and how much of Batman your players get.
+- [Guns and shooting](https://trident40.github.io/gotham-Reborn-docs/guides/guns.html): Make your own guns, sell them, count every round and decide where nobody shoots.
 - [Web pages (NUI)](https://trident40.github.io/gotham-Reborn-docs/guides/web-pages.html): Show your own HTML over the game, from a small HUD to a whole phone.
 - [The page kit](https://trident40.github.io/gotham-Reborn-docs/guides/page-kit.html): Paper, leather, brass, icons, sounds and controls, so your page looks like the rest of Gotham.
 - [Never trust the player's PC](https://trident40.github.io/gotham-Reborn-docs/guides/safety.html): Your scripts can't be read or changed by players. What comes from a player can be faked.

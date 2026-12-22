@@ -472,6 +472,319 @@ function AddCrewMoney(crew, amount) end
 ---@return table[] # list of zones
 function GetTurf() end
 
+---Puts a person in the city that everybody nearby sees in the same place, also players who come later. look is a name of the /look list, optional. They stand still and can't be hurt until you say otherwise.
+---@param coords vector3
+---@param heading any
+---@param look string
+---@return any # entity
+function CreateWorldNpc(coords, heading, look) end
+
+---Puts a mesh in the city for everybody. It only shows in games that have the mesh loaded; see ListObjectModels.
+---@param mesh any
+---@param coords vector3
+---@param heading any
+---@param scale any
+---@param solid any
+---@return any # entity
+function CreateWorldObject(mesh, coords, heading, scale, solid) end
+
+---Puts a light in the city for everybody. The radius is in metres.
+---@param coords vector3
+---@param color any
+---@param radius? number
+---@param brightness any
+---@return any # entity
+function CreateWorldLight(coords, color, radius, brightness) end
+
+---Plays a particle effect for everybody nearby, and again for each player who comes near later. See ListEffects.
+---@param effect any
+---@param coords vector3
+---@param scale any
+---@return any # entity
+function CreateWorldEffect(effect, coords, scale) end
+
+---Hangs a text in the city for everybody.
+---@param coords vector3
+---@param text string
+---@param color any
+---@param range any
+---@return any # entity
+function CreateWorldLabel(coords, text, color, range) end
+
+---Draws a circle on the ground for everybody. entityEntered and entityLeft tell who walks in and out; the server works that out itself, so it can't be faked by a script on a player's PC.
+---@param coords vector3
+---@param radius? number
+---@param color any
+---@param range any
+---@return any # entity
+function CreateWorldMarker(coords, radius, color, range) end
+
+---Shows a place on everybody's screen, with its distance, from anywhere.
+---@param coords vector3
+---@param text string
+---@param color any
+---@return any # entity
+function CreateWorldBlip(coords, text, color) end
+
+---Removes it for everybody. When a resource stops, everything it made goes by itself.
+---@param entity any
+---@return boolean # boolean
+function DeleteEntity(entity) end
+
+---Whether it is still there.
+---@param entity any
+---@return boolean # boolean
+function DoesEntityExist(entity) end
+
+---npc, object, light, effect, label, marker or blip.
+---@param entity any
+---@return string # text
+function GetEntityType(entity) end
+
+---Where it is now, also on its way.
+---@param entity any
+---@return vector3? # coords
+---@return any # heading
+function GetEntityCoords(entity) end
+
+---Moves it at once and ends its route.
+---@param entity any
+---@param coords vector3
+---@param heading any
+---@return boolean # boolean
+function SetEntityCoords(entity, coords, heading) end
+
+---Turns a person or an object.
+---@param entity any
+---@param heading any
+---@return boolean # boolean
+function SetEntityHeading(entity, heading) end
+
+---A person walks there in a straight line (1.4 metres a second if you don't say; from 2.3 they run), an object, light or effect glides. entityArrived follows.
+---@param entity any
+---@param coords vector3
+---@param speed any
+---@return boolean # boolean
+function MoveEntityTo(entity, coords, speed) end
+
+---Goes from point to point; with loop true round and round, for patrols and carts. points is a list of coords.
+---@param entity any
+---@param points any
+---@param speed any
+---@param loop any
+---@return boolean # boolean
+function SetEntityRoute(entity, points, speed, loop) end
+
+---Ends its way where it is now.
+---@param entity any
+---@return boolean # boolean
+function StopEntity(entity) end
+
+---Whether it is on its way.
+---@param entity any
+---@return boolean # boolean
+function IsEntityMoving(entity) end
+
+---The name above a person, or the text of a label or blip. nil takes a person's name away.
+---@param entity any
+---@param text string
+---@return boolean # boolean
+function SetEntityName(entity, text) end
+
+---What a person says, above their head, for everybody near them. 6 seconds if you don't say.
+---@param entity any
+---@param text string
+---@param seconds any
+---@return boolean # boolean
+function EntitySay(entity, text, seconds) end
+
+---Hides or shows a person.
+---@param entity any
+---@param visible any
+---@return boolean # boolean
+function SetEntityVisible(entity, visible) end
+
+---Whether players bump into a person.
+---@param entity any
+---@param solid any
+---@return boolean # boolean
+function SetEntitySolid(entity, solid) end
+
+---Makes a person smaller or bigger, 0.2 to 5.
+---@param entity any
+---@param scale any
+---@return boolean # boolean
+function SetEntityScale(entity, scale) end
+
+---The person looks at the player: in everybody's own game at them. Good for shopkeepers.
+---@param entity any
+---@param on any
+---@return boolean # boolean
+function FaceEntityToPlayers(entity, on) end
+
+---Plays an animation of the game on a person. A looping one goes on for players who come later.
+---@param entity any
+---@param anim any
+---@param loop any
+---@param speed any
+---@return boolean # boolean
+function PlayEntityAnim(entity, anim, loop, speed) end
+
+---Ends the animation.
+---@param entity any
+---@return boolean # boolean
+function StopEntityAnim(entity) end
+
+---Whether players can hurt a person. New ones can't be hurt. The server checks every blow and keeps the health.
+---@param entity any
+---@param invincible any
+---@return boolean # boolean
+function SetEntityInvincible(entity, invincible) end
+
+---A person's health; they start with 100. 0 = knocked out.
+---@param entity any
+---@return number # number
+function GetEntityHealth(entity) end
+
+---0 knocks a person out for everybody; above 0 brings a knocked-out person back on their feet.
+---@param entity any
+---@param health any
+---@return boolean # boolean
+function SetEntityHealth(entity, health) end
+
+---From how far it is there. 0 = everywhere. Usual: people 120, objects 150, lights and effects 80, labels and circles 60, blips everywhere.
+---@param entity any
+---@param metres any
+---@return boolean # boolean
+function SetEntityRange(entity, metres) end
+
+---Only these players see it: an id or a list. nil or -1 = everybody.
+---@param entity any
+---@param ids any
+---@return boolean # boolean
+function SetEntityPlayers(entity, ids) end
+
+---All of them, or all of one type.
+---@param type any
+---@return table[] # list of entities
+function GetEntities(type) end
+
+---The ones within that distance, nearest first.
+---@param coords vector3
+---@param metres any
+---@param type any
+---@return table[] # list of entities
+function GetEntitiesNear(coords, metres, type) end
+
+---The resource that made it.
+---@param entity any
+---@return string # text
+function GetEntityOwner(entity) end
+
+---Knocks a player out for everybody: they fall and can't move, the others see them lying there, and nobody can hurt them. 0 gets them up. The game's retry screen does not come.
+---@param id integer|integer[]
+---@param seconds any
+---@return boolean # boolean
+function SetPlayerDowned(id, seconds) end
+
+---Whether SetPlayerDowned holds the player down now.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsPlayerDowned(id) end
+
+---Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', the only gun the game always has loaded, or the path of a loaded SkeletalMesh), scale (1). It stays when the resource stops.
+---@param name string
+---@param options table|boolean|nil
+---@return boolean # boolean
+function RegisterWeapon(name, options) end
+
+---Removes a kind of gun and takes it from everybody.
+---@param name string
+---@return boolean # boolean
+function UnregisterWeapon(name) end
+
+---Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale}.
+---@return table[] # list of weapons
+function GetWeapons() end
+
+---Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: the `weapons` resource does that.
+---@param id integer|integer[]
+---@param weapon any
+---@param ammo any
+---@return boolean # boolean
+function GiveWeapon(id, weapon, ammo) end
+
+---Takes a gun and its ammo away.
+---@param id integer|integer[]
+---@param weapon any
+---@return boolean # boolean
+function RemoveWeapon(id, weapon) end
+
+---Takes every gun away.
+---@param id integer|integer[]
+---@return boolean # boolean
+function RemoveAllWeapons(id) end
+
+---Whether they carry it.
+---@param id integer|integer[]
+---@param weapon any
+---@return boolean # boolean
+function HasWeapon(id, weapon) end
+
+---What they carry: {name, label, clip, ammo}. clip = rounds in the magazine, ammo = the rest. nil if the player has left.
+---@param id integer|integer[]
+---@return table[] # list of weapons
+function GetPlayerWeapons(id) end
+
+---The gun in their hand, nil if none.
+---@param id integer|integer[]
+---@return string? # name
+function GetCurrentWeapon(id) end
+
+---Puts a gun they carry into their hand; nil puts it away.
+---@param id integer|integer[]
+---@param weapon any
+---@return boolean # boolean
+function SetCurrentWeapon(id, weapon) end
+
+---Rounds in the magazine and outside it. nil if they don't have the gun.
+---@param id integer|integer[]
+---@param weapon any
+---@return any # clip
+---@return any # ammo
+function GetWeaponAmmo(id, weapon) end
+
+---Sets the rounds outside the magazine and, if given, in it.
+---@param id integer|integer[]
+---@param weapon any
+---@param ammo any
+---@param clip any
+---@return boolean # boolean
+function SetWeaponAmmo(id, weapon, ammo, clip) end
+
+---Adds rounds to a gun they carry, up to its maxAmmo.
+---@param id integer|integer[]
+---@param weapon any
+---@param ammo any
+---@return boolean # boolean
+function AddWeaponAmmo(id, weapon, ammo) end
+
+---false = the server refuses every shot of this player, for example in a safe zone. Lasts until they leave.
+---@param id integer|integer[]
+---@param allowed boolean
+---@return boolean # boolean
+function SetPlayerCanShoot(id, allowed) end
+
+---What SetPlayerCanShoot was set to; true at first.
+---@param id integer|integer[]
+---@return boolean # boolean
+function CanPlayerShoot(id) end
+
+---Whether they aim a gun right now.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsPlayerAiming(id) end
+
 ---Moves the player to a place in the world.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param position vector3 vector3
@@ -571,7 +884,7 @@ function PlayPlayerAnim(id, anim, loop, speed) end
 ---@return boolean sent
 function StopPlayerAnim(id) end
 
----Switches an ability: run, glide, grapple, gadgets, combat, takedown, ledge, cover or detective.
+---Gives or takes an ability, or all of them. Names and what is off at first: scripting.md, Batman's abilities.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param ability string text
 ---@param enabled boolean boolean
@@ -593,7 +906,7 @@ function GetPlayerState(id) end
 ---@return boolean sent
 function SetPlayerGravity(id, scale) end
 
----Makes jumps lower or higher, 0 to 10 (1 = normal).
+---Makes jumps lower or higher, 0 to 10 (1 = normal). Free jumps are rare here.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param scale number number
 ---@return boolean sent
@@ -612,6 +925,32 @@ function GetPlayerAnims(id, filter) end
 ---@return vector3? position
 ---@return string? what
 function GetPlayerAim(id, range) end
+
+---Makes the character turn their head to a place.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param position vector3 vector3
+---@return boolean sent
+function PlayerLookAt(id, position) end
+
+---Ends PlayerLookAt.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@return boolean sent
+function PlayerStopLooking(id) end
+
+---Makes the player take a blow from another player, 0 = nobody. Always leaves 1 health; use SetPlayerDowned to knock out. Waits for the player's game.
+---@param id integer
+---@param attacker integer id
+---@param damage integer number
+---@param heavy? boolean boolean
+---@return integer? health
+function HitPlayer(id, attacker, damage, heavy) end
+
+---Makes the player take a bullet from another player, 0 = nobody. They flinch now and then, but can still run. Always leaves 1 health; use SetPlayerDowned to knock out. Waits for the player's game.
+---@param id integer
+---@param attacker integer id
+---@param damage integer number
+---@return integer? health
+function ShootPlayer(id, attacker, damage) end
 
 ---Slows down or speeds up this player's whole game, 0.1 to 4 (1 = normal).
 ---@param id integer|integer[] a player, -1 for everyone, or a list
@@ -686,6 +1025,50 @@ function SetLightningEnabled(id, enabled) end
 ---@return boolean sent
 function CreateExplosion(id, position, damage, radius) end
 
+---Makes lightning strike at a place.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param position vector3 vector3
+---@return boolean sent
+function LightningStrikeAt(id, position) end
+
+---Tells whether rain falls on a place near the player, out of cover. Waits for the player's game.
+---@param id integer
+---@param position vector3 vector3
+---@return boolean? raining
+function IsRaining(id, position) end
+
+---Lists doors near the player, one per line: x y z, locked or unlocked, usable or off, opens or fixed. Waits for the player's game.
+---@param id integer
+---@param range? number metres
+---@return string? doors
+function ListDoors(id, range) end
+
+---Locks or unlocks the door at a place; one that isn't loaded follows when it is. Waits for the player's game.
+---@param id integer
+---@param door vector3 vector3
+---@param locked boolean boolean
+---@return boolean? found
+function SetDoorLocked(id, door, locked) end
+
+---Decides whether the player is offered the door at a place at all. Waits for the player's game.
+---@param id integer
+---@param door vector3 vector3
+---@param usable boolean boolean
+---@return boolean? found
+function SetDoorUsable(id, door, usable) end
+
+---Swings a door open or shut; only those ListDoors calls opens can. Waits for the player's game.
+---@param id integer
+---@param door vector3 vector3
+---@param open boolean boolean
+---@return boolean? found
+function SetDoorOpen(id, door, open) end
+
+---Gives every door back the way the game had it.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@return boolean sent
+function ResetDoors(id) end
+
 ---Fades the screen to black or another colour and keeps it there.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param seconds? number seconds
@@ -748,7 +1131,7 @@ function GetCamera(id) end
 ---@return boolean sent
 function SetScreenTint(id, color, seconds) end
 
----Switches an effect of the game on or off: scarecrow, detective or flash (once).
+---Switches an effect of the game on or off: sway (the drunken camera of the fear gas), detective or flash (once).
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param effect string text
 ---@param on? boolean boolean
@@ -924,6 +1307,28 @@ function SetHudBar(id, slot, value, label, color) end
 ---@return boolean sent
 function ShowCountdown(id, seconds, label) end
 
+---Shows what a player says above their head here; 0 is the player themselves.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param target integer id
+---@param text string text
+---@param seconds? number seconds
+---@return boolean sent
+function ShowPlayerSpeech(id, target, text, seconds) end
+
+---Puts a small line above another player's name, such as a rank; without a text it goes.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param target integer id
+---@param text? string text
+---@return boolean sent
+function SetPlayerPlate(id, target, text) end
+
+---Hides or shows the name above another player, for masks.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param target integer id
+---@param visible boolean boolean
+---@return boolean sent
+function SetPlayerPlateVisible(id, target, visible) end
+
 ---Reports a key such as E, F6 or MOUSE4 with the event keyPressed. The game still gets the key too.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param action string text
@@ -1085,12 +1490,32 @@ function GetNpcHealth(id, npc) end
 ---@return boolean? exists
 function NpcExists(id, npc) end
 
----Makes a person smaller or bigger, 0.2 to 5.
+---Makes a person smaller or bigger, 0.2 to 5, with the space they take up.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param npc integer handle
 ---@param scale number number
 ---@return boolean sent
 function SetNpcScale(id, npc, scale) end
+
+---Sets a person's health, from 1 up; it can be more than they started with.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param health integer number
+---@return boolean sent
+function SetNpcHealth(id, npc, health) end
+
+---Makes a person look at a place, or follow the player with their eyes without one.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@param position? vector3 vector3
+---@return boolean sent
+function NpcLookAt(id, npc, position) end
+
+---Ends NpcLookAt.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param npc integer handle
+---@return boolean sent
+function NpcStopLooking(id, npc) end
 
 ---Puts a loaded mesh in the world; a loose one falls and can be knocked about. Waits for the player's game.
 ---@param id integer
@@ -1116,6 +1541,15 @@ function DeleteObject(id, object) end
 ---@param heading? number degrees
 ---@return boolean sent
 function SetObjectCoords(id, object, position, heading) end
+
+---Moves an object, light or effect smoothly to a place, for doors, lifts and carts.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param position vector3 vector3
+---@param seconds number seconds
+---@param heading? number degrees
+---@return boolean sent
+function GlideObject(id, object, position, seconds, heading) end
 
 ---Lists loaded meshes whose name contains a text, one per line, as many as fit. Waits for the player's game.
 ---@param id integer
@@ -1145,6 +1579,59 @@ function ListEffects(id, filter) end
 ---@param brightness? number number
 ---@return integer? light
 function CreateLight(id, position, color, radius, brightness) end
+
+---Puts an object in a player's hand or on their body; 0 is the player themselves.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param target integer id
+---@param place? string text
+---@param offset? vector3 direction
+---@param rotation? vector3 direction
+---@return boolean sent
+function AttachObjectToPlayer(id, object, target, place, offset, rotation) end
+
+---Puts an object in the hand or on the body of a person made by CreateNpc.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param npc integer handle
+---@param place? string text
+---@param offset? vector3 direction
+---@param rotation? vector3 direction
+---@return boolean sent
+function AttachObjectToNpc(id, object, npc, place, offset, rotation) end
+
+---Lets go of an object; it stays in the air where it was.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@return boolean sent
+function DetachObject(id, object) end
+
+---Hides or shows an object, light or effect.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param visible boolean boolean
+---@return boolean sent
+function SetObjectVisible(id, object, visible) end
+
+---Turns an object: up and down, heading, and to the side.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param object integer handle
+---@param degrees vector3 direction
+---@return boolean sent
+function SetObjectRotation(id, object, degrees) end
+
+---Tells where an object is, also a loose one that rolled away. Waits for the player's game.
+---@param id integer
+---@param object integer handle
+---@return vector3? position
+---@return vector3? degrees
+function GetObjectCoords(id, object) end
+
+---Lights the bat signal in the clouds above a place; DeleteObject puts it out. Waits for the player's game.
+---@param id integer
+---@param position vector3 vector3
+---@return integer? signal
+function CreateBatSignal(id, position) end
 
 ---Plays one of the game's own sounds by its event name, on the player or at a place.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
@@ -1200,3 +1687,23 @@ function RepairBatmobile(id) end
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@return boolean sent
 function LeaveVehicle(id) end
+
+---Tells where the Batmobile stands in this player's game. Waits for the player's game.
+---@param id integer
+---@return boolean? exists
+---@return vector3? position
+---@return number? heading
+---@return integer? health
+function GetBatmobile(id) end
+
+---Opens or closes the roof of the Batmobile.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param open boolean boolean
+---@return boolean sent
+function SetBatmobileCockpit(id, open) end
+
+---Gives the Batmobile endless power for its boost and weapons, or takes it away.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param endless boolean boolean
+---@return boolean sent
+function SetBatmobilePower(id, endless) end

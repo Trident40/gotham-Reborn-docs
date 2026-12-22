@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 11:02 AM Sydney time",
+ "built": "22 December 2026, 11:08 AM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -348,6 +348,48 @@
    "state": null,
    "example": "local ok, why = SetPlayerLook(id, 'rioter2')\nif not ok then print(why) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#SetPlayerLook"
+  },
+  {
+   "name": "SetPlayerDowned",
+   "side": "server",
+   "category": "Players",
+   "description": "Knocks a player out for everybody: they fall and can't move, the others see them lying there, and nobody can hurt them. 0 gets them up. The game's retry screen does not come.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "seconds",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerDowned(id, 20)       -- out for 20 seconds, for everybody to see\nSetPlayerDowned(id, 0)        -- a medic helps them up",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#SetPlayerDowned"
+  },
+  {
+   "name": "IsPlayerDowned",
+   "side": "server",
+   "category": "Players",
+   "description": "Whether SetPlayerDowned holds the player down now.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "for _, other in ipairs(GetPlayers()) do\n    local far = GetPlayerDistance(id, other)\n    if other ~= id and far and far < 3 and IsPlayerDowned(other) then SetPlayerDowned(other, 0) end\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#IsPlayerDowned"
   },
   {
    "name": "GetPlayerMoney",
@@ -1716,6 +1758,1217 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/crews-and-turf.html#GetTurf"
   },
   {
+   "name": "CreateWorldNpc",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Puts a person in the city that everybody nearby sees in the same place, also players who come later. look is a name of the /look list, optional. They stand still and can't be hurt until you say otherwise.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "heading",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "look",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "entity",
+   "state": null,
+   "example": "local barman = CreateWorldNpc(vector3(12, 0, 3), 90, 'militia3')\nSetEntityName(barman, 'Finnegan')\nFaceEntityToPlayers(barman, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#CreateWorldNpc"
+  },
+  {
+   "name": "CreateWorldObject",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Puts a mesh in the city for everybody. It only shows in games that have the mesh loaded; see ListObjectModels.",
+   "parameters": [
+    {
+     "name": "mesh",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "heading",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "scale",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "solid",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "entity",
+   "state": null,
+   "example": "local names = ListObjectModels(id, 'crate')              -- what this player's game has loaded\nlocal crate = CreateWorldObject(names:match('[^\\n]+'), vector3(12, 0, 3), 0, 1, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#CreateWorldObject"
+  },
+  {
+   "name": "CreateWorldLight",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Puts a light in the city for everybody. The radius is in metres.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "radius",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "brightness",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "entity",
+   "state": null,
+   "example": "local lamp = CreateWorldLight(vector3(12, 0, 6), 0xFFD9A0FF, 8, 2)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#CreateWorldLight"
+  },
+  {
+   "name": "CreateWorldEffect",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Plays a particle effect for everybody nearby, and again for each player who comes near later. See ListEffects.",
+   "parameters": [
+    {
+     "name": "effect",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "scale",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "entity",
+   "state": null,
+   "example": "local names = ListEffects(id, 'smoke')\nlocal smoke = CreateWorldEffect(names:match('[^\\n]+'), vector3(12, 0, 3), 1)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#CreateWorldEffect"
+  },
+  {
+   "name": "CreateWorldLabel",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Hangs a text in the city for everybody.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "range",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "entity",
+   "state": null,
+   "example": "CreateWorldLabel(vector3(12, 0, 5), 'Pawn shop\\nopen all night', 0xD4AF37FF, 30)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#CreateWorldLabel"
+  },
+  {
+   "name": "CreateWorldMarker",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Draws a circle on the ground for everybody. entityEntered and entityLeft tell who walks in and out; the server works that out itself, so it can't be faked by a script on a player's PC.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "radius",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "range",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "entity",
+   "state": null,
+   "example": "local door = CreateWorldMarker(vector3(12, 0, 3), 2, 0xD4AF37FF)\nAddEventHandler('entityEntered', function(entity, player)\n    if entity == door then ShowHelpText(player, 'Type /enter to go in') end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#CreateWorldMarker"
+  },
+  {
+   "name": "CreateWorldBlip",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Shows a place on everybody's screen, with its distance, from anywhere.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "color",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "entity",
+   "state": null,
+   "example": "local fire = CreateWorldBlip(vector3(120, -40, 3), 'Fire', 0xC0392BFF)\nWait(5 * 60 * 1000)\nDeleteEntity(fire)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#CreateWorldBlip"
+  },
+  {
+   "name": "DeleteEntity",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Removes it for everybody. When a resource stops, everything it made goes by itself.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "for _, entity in ipairs(GetEntities('npc')) do\n    if GetEntityOwner(entity) == GetCurrentResourceName() then DeleteEntity(entity) end\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#DeleteEntity"
+  },
+  {
+   "name": "DoesEntityExist",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Whether it is still there.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not DoesEntityExist(guard) then guard = CreateWorldNpc(post, 0) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#DoesEntityExist"
+  },
+  {
+   "name": "GetEntityType",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "npc, object, light, effect, label, marker or blip.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "if GetEntityType(entity) == 'npc' then EntitySay(entity, 'Move along.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#GetEntityType"
+  },
+  {
+   "name": "GetEntityCoords",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Where it is now, also on its way.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "coords, heading",
+   "state": null,
+   "example": "local coords, heading = GetEntityCoords(guard)\nSetPlayerWaypoint(id, coords, 'The guard')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#GetEntityCoords"
+  },
+  {
+   "name": "SetEntityCoords",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Moves it at once and ends its route.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "heading",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetEntityCoords(barman, vector3(14, 0, 3), 180)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityCoords"
+  },
+  {
+   "name": "SetEntityHeading",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Turns a person or an object.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "heading",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetEntityHeading(barman, 270)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityHeading"
+  },
+  {
+   "name": "MoveEntityTo",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "A person walks there in a straight line (1.4 metres a second if you don't say; from 2.3 they run), an object, light or effect glides. entityArrived follows.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "speed",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "MoveEntityTo(guard, vector3(40, 10, 3), 1.4)\nAddEventHandler('entityArrived', function(entity)\n    if entity == guard then EntitySay(guard, 'All quiet here.') end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#MoveEntityTo"
+  },
+  {
+   "name": "SetEntityRoute",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Goes from point to point; with loop true round and round, for patrols and carts. points is a list of coords.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "points",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "speed",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "loop",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local corners = {vector3(0, 0, 3), vector3(30, 0, 3), vector3(30, 30, 3), vector3(0, 30, 3)}\nSetEntityRoute(guard, corners, 1.4, true)       -- true: round and round",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityRoute"
+  },
+  {
+   "name": "StopEntity",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Ends its way where it is now.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "StopEntity(guard)\nEntitySay(guard, 'Who goes there?')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#StopEntity"
+  },
+  {
+   "name": "IsEntityMoving",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Whether it is on its way.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not IsEntityMoving(guard) then MoveEntityTo(guard, post) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#IsEntityMoving"
+  },
+  {
+   "name": "SetEntityName",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "The name above a person, or the text of a label or blip. nil takes a person's name away.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetEntityName(barman, 'Finnegan')\nSetEntityName(barman, nil)          -- no name any more",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityName"
+  },
+  {
+   "name": "EntitySay",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "What a person says, above their head, for everybody near them. 6 seconds if you don't say.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "seconds",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "EntitySay(barman, 'What will it be?', 4)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#EntitySay"
+  },
+  {
+   "name": "SetEntityVisible",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Hides or shows a person.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "visible",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetEntityVisible(barman, false)     -- closing time",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityVisible"
+  },
+  {
+   "name": "SetEntitySolid",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Whether players bump into a person.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "solid",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetEntitySolid(guard, true)         -- nobody walks through him",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntitySolid"
+  },
+  {
+   "name": "SetEntityScale",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Makes a person smaller or bigger, 0.2 to 5.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "scale",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetEntityScale(guard, 1.15)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityScale"
+  },
+  {
+   "name": "FaceEntityToPlayers",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "The person looks at the player: in everybody's own game at them. Good for shopkeepers.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "FaceEntityToPlayers(barman, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#FaceEntityToPlayers"
+  },
+  {
+   "name": "PlayEntityAnim",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Plays an animation of the game on a person. A looping one goes on for players who come later.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "anim",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "loop",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "speed",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local names = GetPlayerAnims(id, 'idle')       -- what is loaded around this player\nPlayEntityAnim(barman, names:match('[^\\n]+'), true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#PlayEntityAnim"
+  },
+  {
+   "name": "StopEntityAnim",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Ends the animation.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "StopEntityAnim(barman)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#StopEntityAnim"
+  },
+  {
+   "name": "SetEntityInvincible",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Whether players can hurt a person. New ones can't be hurt. The server checks every blow and keeps the health.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "invincible",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local boxer = CreateWorldNpc(vector3(5, 5, 3), 0)\nSetEntityInvincible(boxer, false)              -- now players can hurt him\nSetEntityHealth(boxer, 300)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityInvincible"
+  },
+  {
+   "name": "GetEntityHealth",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "A person's health; they start with 100. 0 = knocked out.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "if GetEntityHealth(boxer) < 50 then EntitySay(boxer, 'Enough! Enough!') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#GetEntityHealth"
+  },
+  {
+   "name": "SetEntityHealth",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "0 knocks a person out for everybody; above 0 brings a knocked-out person back on their feet.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "health",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "AddEventHandler('entityDied', function(entity)\n    if entity ~= boxer then return end\n    Wait(10000)\n    SetEntityHealth(boxer, 100)                -- back on his feet\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityHealth"
+  },
+  {
+   "name": "SetEntityRange",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "From how far it is there. 0 = everywhere. Usual: people 120, objects 150, lights and effects 80, labels and circles 60, blips everywhere.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "metres",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetEntityRange(lamp, 200)\nSetEntityRange(lighthouse, 0)                  -- 0: from everywhere",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityRange"
+  },
+  {
+   "name": "SetEntityPlayers",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Only these players see it: an id or a list. nil or -1 = everybody.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "ids",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetEntityPlayers(informant, exports.jobs:getOnDuty('gcpd'))\nSetEntityPlayers(informant, -1)                -- everybody again",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityPlayers"
+  },
+  {
+   "name": "GetEntities",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "All of them, or all of one type.",
+   "parameters": [
+    {
+     "name": "type",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "list of entities",
+   "state": null,
+   "example": "print(#GetEntities('npc') .. ' people on the streets')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#GetEntities"
+  },
+  {
+   "name": "GetEntitiesNear",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "The ones within that distance, nearest first.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "metres",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "type",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "list of entities",
+   "state": null,
+   "example": "local coords = GetPlayerCoords(id)\nlocal nearest = coords and GetEntitiesNear(coords, 5, 'npc')[1]\nif nearest then EntitySay(nearest, 'Evening.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#GetEntitiesNear"
+  },
+  {
+   "name": "GetEntityOwner",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "The resource that made it.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "print(GetEntityOwner(entity))                  -- such as \"city_people\"",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#GetEntityOwner"
+  },
+  {
+   "name": "RegisterWeapon",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', the only gun the game always has loaded, or the path of a loaded SkeletalMesh), scale (1). It stays when the resource stops.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "options",
+     "optional": false,
+     "type": "table|boolean|nil",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RegisterWeapon('tommy', {\n    label = 'Tommy gun', damage = 10, shotsPerMinute = 700,\n    magazine = 50, maxAmmo = 200, range = 70, spread = 1.8,\n})",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#RegisterWeapon"
+  },
+  {
+   "name": "UnregisterWeapon",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Removes a kind of gun and takes it from everybody.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "AddEventHandler('onResourceStop', function(name)\n    if name == GetCurrentResourceName() then UnregisterWeapon('tommy') end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#UnregisterWeapon"
+  },
+  {
+   "name": "GetWeapons",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale}.",
+   "parameters": [],
+   "returns": "list of weapons",
+   "state": null,
+   "example": "for _, gun in ipairs(GetWeapons()) do print(gun.name, gun.label, gun.damage) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GetWeapons"
+  },
+  {
+   "name": "GiveWeapon",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: the `weapons` resource does that.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "ammo",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "GiveWeapon(id, 'rifle', 90)\nNotifyPlayer(id, 'Z takes it in your hand, R reloads.')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GiveWeapon"
+  },
+  {
+   "name": "RemoveWeapon",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Takes a gun and its ammo away.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if RemoveWeapon(id, 'shotgun') then NotifyPlayer(id, 'The guard takes your shotgun.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#RemoveWeapon"
+  },
+  {
+   "name": "RemoveAllWeapons",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Takes every gun away.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "AddEventHandler('playerArrested', function(id) RemoveAllWeapons(id) end)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#RemoveAllWeapons"
+  },
+  {
+   "name": "HasWeapon",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Whether they carry it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if HasWeapon(id, 'shotgun') then EntitySay(doorman, 'Not with that you don\\'t.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#HasWeapon"
+  },
+  {
+   "name": "GetPlayerWeapons",
+   "side": "server",
+   "category": "Weapons",
+   "description": "What they carry: {name, label, clip, ammo}. clip = rounds in the magazine, ammo = the rest. nil if the player has left.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "list of weapons",
+   "state": null,
+   "example": "for _, gun in ipairs(GetPlayerWeapons(id) or {}) do\n    NotifyPlayer(id, ('%s: %d + %d rounds'):format(gun.label, gun.clip, gun.ammo))\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GetPlayerWeapons"
+  },
+  {
+   "name": "GetCurrentWeapon",
+   "side": "server",
+   "category": "Weapons",
+   "description": "The gun in their hand, nil if none.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "name",
+   "state": null,
+   "example": "if GetCurrentWeapon(id) then NotifyPlayer(id, 'Put that away first.', 'warn') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GetCurrentWeapon"
+  },
+  {
+   "name": "SetCurrentWeapon",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Puts a gun they carry into their hand; nil puts it away.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetCurrentWeapon(id, 'rifle')\nSetCurrentWeapon(id, nil)           -- puts it away",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#SetCurrentWeapon"
+  },
+  {
+   "name": "GetWeaponAmmo",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Rounds in the magazine and outside it. nil if they don't have the gun.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "clip, ammo",
+   "state": null,
+   "example": "local clip, ammo = GetWeaponAmmo(id, 'rifle')\nif clip and clip + ammo == 0 then NotifyPlayer(id, 'Not one round left.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GetWeaponAmmo"
+  },
+  {
+   "name": "SetWeaponAmmo",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Sets the rounds outside the magazine and, if given, in it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "ammo",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "clip",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetWeaponAmmo(id, 'rifle', 60, 30)  -- 60 in the pocket, 30 in the magazine",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#SetWeaponAmmo"
+  },
+  {
+   "name": "AddWeaponAmmo",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Adds rounds to a gun they carry, up to its maxAmmo.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "weapon",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "ammo",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if RemovePlayerMoney(id, 'cash', 60, 'ammo') then AddWeaponAmmo(id, 'rifle', 60) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#AddWeaponAmmo"
+  },
+  {
+   "name": "SetPlayerCanShoot",
+   "side": "server",
+   "category": "Weapons",
+   "description": "false = the server refuses every shot of this player, for example in a safe zone. Lasts until they leave.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "allowed",
+     "optional": false,
+     "type": "boolean",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "AddEventHandler('entityEntered', function(entity, player) if entity == church then SetPlayerCanShoot(player, false) end end)\nAddEventHandler('entityLeft', function(entity, player) if entity == church then SetPlayerCanShoot(player, true) end end)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#SetPlayerCanShoot"
+  },
+  {
+   "name": "CanPlayerShoot",
+   "side": "server",
+   "category": "Weapons",
+   "description": "What SetPlayerCanShoot was set to; true at first.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not CanPlayerShoot(id) then NotifyPlayer(id, 'No shooting here.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#CanPlayerShoot"
+  },
+  {
+   "name": "IsPlayerAiming",
+   "side": "server",
+   "category": "Weapons",
+   "description": "Whether they aim a gun right now.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local far = GetPlayerDistance(robber, id)\nif IsPlayerAiming(robber) and far and far < 5 then ShowHelpText(id, 'Hands up!') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#IsPlayerAiming"
+  },
+  {
    "name": "SetPlayerCoords",
    "side": "client",
    "category": "Player",
@@ -1951,7 +3204,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "KillPlayer(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#KillPlayer"
   },
@@ -1999,7 +3252,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "SetPlayerSpeedScale(id, 0.6)    -- a heavy crate",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerSpeedScale"
   },
@@ -2109,7 +3362,7 @@
    "name": "SetPlayerAbility",
    "side": "client",
    "category": "Player",
-   "description": "Switches an ability: run, glide, grapple, gadgets, combat, takedown, ledge, cover or detective.",
+   "description": "Gives or takes an ability, or all of them. Names and what is off at first: scripting.md, Batman's abilities.",
    "parameters": [
     {
      "name": "id",
@@ -2173,7 +3426,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "SetPlayerGravity(id, 0.4)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#SetPlayerGravity"
   },
@@ -2181,7 +3434,7 @@
    "name": "SetPlayerJumpHeight",
    "side": "client",
    "category": "Player",
-   "description": "Makes jumps lower or higher, 0 to 10 (1 = normal).",
+   "description": "Makes jumps lower or higher, 0 to 10 (1 = normal). Free jumps are rare here.",
    "parameters": [
     {
      "name": "id",
@@ -2221,7 +3474,7 @@
     }
    ],
    "returns": "names: text",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "local names = GetPlayerAnims(id, 'talk')\nprint(names)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerAnims"
   },
@@ -2248,6 +3501,114 @@
    "state": "not tried in the game",
    "example": "local hit, position, what = GetPlayerAim(id, 50)\nif hit then AddMarker(id, position, 1) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerAim"
+  },
+  {
+   "name": "PlayerLookAt",
+   "side": "client",
+   "category": "Player",
+   "description": "Makes the character turn their head to a place.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "vector3",
+     "note": "vector3"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "PlayerLookAt(id, vector3(120, -40, 60))        -- something on the roof?\nWait(3000)\nPlayerStopLooking(id)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#PlayerLookAt"
+  },
+  {
+   "name": "PlayerStopLooking",
+   "side": "client",
+   "category": "Player",
+   "description": "Ends PlayerLookAt.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "PlayerStopLooking(id)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#PlayerStopLooking"
+  },
+  {
+   "name": "HitPlayer",
+   "side": "client",
+   "category": "Player",
+   "description": "Makes the player take a blow from another player, 0 = nobody. Always leaves 1 health; use SetPlayerDowned to knock out.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "attacker",
+     "optional": false,
+     "type": "integer",
+     "note": "id"
+    },
+    {
+     "name": "damage",
+     "optional": false,
+     "type": "integer",
+     "note": "number"
+    },
+    {
+     "name": "heavy",
+     "optional": true,
+     "type": "boolean",
+     "note": "boolean"
+    }
+   ],
+   "returns": "health: number",
+   "state": "experimental",
+   "example": "local health = HitPlayer(id, 0, 15)            -- 0: nobody in particular\nif health and health <= 1 then SetPlayerDowned(id, 20) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#HitPlayer"
+  },
+  {
+   "name": "ShootPlayer",
+   "side": "client",
+   "category": "Player",
+   "description": "Makes the player take a bullet from another player, 0 = nobody. They flinch now and then, but can still run. Always leaves 1 health; use SetPlayerDowned to knock out.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "attacker",
+     "optional": false,
+     "type": "integer",
+     "note": "id"
+    },
+    {
+     "name": "damage",
+     "optional": false,
+     "type": "integer",
+     "note": "number"
+    }
+   ],
+   "returns": "health: number",
+   "state": "experimental",
+   "example": "local health = ShootPlayer(id, 0, 25)          -- a shot from a dark window\nif health and health <= 1 then SetPlayerDowned(id, 20) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#ShootPlayer"
   },
   {
    "name": "SetGameSpeed",
@@ -2419,7 +3780,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "SetRain(-1, 3)              -- a storm over everybody",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetRain"
   },
@@ -2449,7 +3810,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "LightningStrike(-1, 1)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#LightningStrike"
   },
@@ -2491,7 +3852,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "SetLightningEnabled(-1, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetLightningEnabled"
   },
@@ -2530,6 +3891,186 @@
    "state": "experimental",
    "example": "CreateExplosion(-1, vector3(120, -40, 12), 20, 6)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#CreateExplosion"
+  },
+  {
+   "name": "LightningStrikeAt",
+   "side": "client",
+   "category": "World",
+   "description": "Makes lightning strike at a place.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "vector3",
+     "note": "vector3"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "LightningStrikeAt(-1, vector3(120, -40, 60))   -- -1: everybody sees it",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#LightningStrikeAt"
+  },
+  {
+   "name": "IsRaining",
+   "side": "client",
+   "category": "World",
+   "description": "Tells whether rain falls on a place near the player, out of cover.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "vector3",
+     "note": "vector3"
+    }
+   ],
+   "returns": "raining: boolean",
+   "state": "not tried in the game",
+   "example": "local coords = GetPlayerCoords(id)\nif coords and IsRaining(id, coords) then NotifyPlayer(id, 'You are getting soaked.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#IsRaining"
+  },
+  {
+   "name": "ListDoors",
+   "side": "client",
+   "category": "World",
+   "description": "Lists doors near the player, one per line: x y z, locked or unlocked, usable or off, opens or fixed.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "range",
+     "optional": true,
+     "type": "number",
+     "note": "metres"
+    }
+   ],
+   "returns": "doors: text",
+   "state": "not tried in the game",
+   "example": "local doors = ListDoors(id, 10)\nfor line in (doors or ''):gmatch('[^\\n]+') do print(line) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#ListDoors"
+  },
+  {
+   "name": "SetDoorLocked",
+   "side": "client",
+   "category": "World",
+   "description": "Locks or unlocks the door at a place; one that isn't loaded follows when it is.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "door",
+     "optional": false,
+     "type": "vector3",
+     "note": "vector3"
+    },
+    {
+     "name": "locked",
+     "optional": false,
+     "type": "boolean",
+     "note": "boolean"
+    }
+   ],
+   "returns": "found: boolean",
+   "state": "not tried in the game",
+   "example": "local vault = vector3(12, 0, 3)                -- a place ListDoors told you\nfor _, player in ipairs(GetPlayers()) do SetDoorLocked(player, vault, true) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetDoorLocked"
+  },
+  {
+   "name": "SetDoorUsable",
+   "side": "client",
+   "category": "World",
+   "description": "Decides whether the player is offered the door at a place at all.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "door",
+     "optional": false,
+     "type": "vector3",
+     "note": "vector3"
+    },
+    {
+     "name": "usable",
+     "optional": false,
+     "type": "boolean",
+     "note": "boolean"
+    }
+   ],
+   "returns": "found: boolean",
+   "state": "not tried in the game",
+   "example": "SetDoorUsable(id, vector3(12, 0, 3), exports.jobs:isOnDuty(id, 'gcpd'))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetDoorUsable"
+  },
+  {
+   "name": "SetDoorOpen",
+   "side": "client",
+   "category": "World",
+   "description": "Swings a door open or shut; only those ListDoors calls opens can.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "door",
+     "optional": false,
+     "type": "vector3",
+     "note": "vector3"
+    },
+    {
+     "name": "open",
+     "optional": false,
+     "type": "boolean",
+     "note": "boolean"
+    }
+   ],
+   "returns": "found: boolean",
+   "state": "experimental",
+   "example": "local found = SetDoorOpen(id, vector3(12, 0, 3), true)\nif not found then NotifyPlayer(id, 'There is no door here.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#SetDoorOpen"
+  },
+  {
+   "name": "ResetDoors",
+   "side": "client",
+   "category": "World",
+   "description": "Gives every door back the way the game had it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    }
+   ],
+   "returns": "",
+   "state": "not tried in the game",
+   "example": "ResetDoors(id)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#ResetDoors"
   },
   {
    "name": "FadeScreenOut",
@@ -2787,7 +4328,7 @@
    "name": "SetScreenEffect",
    "side": "client",
    "category": "Camera and screen",
-   "description": "Switches an effect of the game on or off: scarecrow, detective or flash (once).",
+   "description": "Switches an effect of the game on or off: sway (the drunken camera of the fear gas), detective or flash (once).",
    "parameters": [
     {
      "name": "id",
@@ -2809,7 +4350,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "SetScreenEffect(id, 'scarecrow', true)\nWait(8000)\nSetScreenEffect(id, 'scarecrow', false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetScreenEffect"
   },
@@ -3415,7 +4956,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "SetGameHudVisible(id, false)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetGameHudVisible"
   },
@@ -3544,6 +5085,102 @@
    "state": "not tried in the game",
    "example": "ShowCountdown(id, 60, 'The bomb')",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowCountdown"
+  },
+  {
+   "name": "ShowPlayerSpeech",
+   "side": "client",
+   "category": "HUD",
+   "description": "Shows what a player says above their head here; 0 is the player themselves.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "integer",
+     "note": "id"
+    },
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": "text"
+    },
+    {
+     "name": "seconds",
+     "optional": true,
+     "type": "number",
+     "note": "seconds"
+    }
+   ],
+   "returns": "",
+   "state": "not tried in the game",
+   "example": "for _, other in ipairs(GetPlayers()) do\n    local far = GetPlayerDistance(other, id)\n    if far and far < 15 then ShowPlayerSpeech(other, other == id and 0 or id, 'Taxi!', 4) end\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#ShowPlayerSpeech"
+  },
+  {
+   "name": "SetPlayerPlate",
+   "side": "client",
+   "category": "HUD",
+   "description": "Puts a small line above another player's name, such as a rank; without a text it goes.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "integer",
+     "note": "id"
+    },
+    {
+     "name": "text",
+     "optional": true,
+     "type": "string",
+     "note": "text"
+    }
+   ],
+   "returns": "",
+   "state": "not tried in the game",
+   "example": "for _, other in ipairs(GetPlayers()) do\n    if other ~= id then SetPlayerPlate(other, id, 'GCPD Detective') end\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetPlayerPlate"
+  },
+  {
+   "name": "SetPlayerPlateVisible",
+   "side": "client",
+   "category": "HUD",
+   "description": "Hides or shows the name above another player, for masks.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "integer",
+     "note": "id"
+    },
+    {
+     "name": "visible",
+     "optional": false,
+     "type": "boolean",
+     "note": "boolean"
+    }
+   ],
+   "returns": "",
+   "state": "not tried in the game",
+   "example": "for _, other in ipairs(GetPlayers()) do\n    if other ~= id then SetPlayerPlateVisible(other, id, false) end        -- the mask is on\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/hud.html#SetPlayerPlateVisible"
   },
   {
    "name": "RegisterKey",
@@ -4227,7 +5864,7 @@
    "name": "SetNpcScale",
    "side": "client",
    "category": "People (NPCs)",
-   "description": "Makes a person smaller or bigger, 0.2 to 5.",
+   "description": "Makes a person smaller or bigger, 0.2 to 5, with the space they take up.",
    "parameters": [
     {
      "name": "id",
@@ -4249,9 +5886,93 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "SetNpcScale(id, npc, 1.2)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcScale"
+  },
+  {
+   "name": "SetNpcHealth",
+   "side": "client",
+   "category": "People (NPCs)",
+   "description": "Sets a person's health, from 1 up; it can be more than they started with.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "npc",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    },
+    {
+     "name": "health",
+     "optional": false,
+     "type": "integer",
+     "note": "number"
+    }
+   ],
+   "returns": "",
+   "state": "not tried in the game",
+   "example": "SetNpcHealth(id, npc, 300)                     -- a tough one",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#SetNpcHealth"
+  },
+  {
+   "name": "NpcLookAt",
+   "side": "client",
+   "category": "People (NPCs)",
+   "description": "Makes a person look at a place, or follow the player with their eyes without one.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "npc",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    },
+    {
+     "name": "position",
+     "optional": true,
+     "type": "vector3",
+     "note": "vector3"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "NpcLookAt(id, npc)                             -- follows the player with his eyes\nNpcLookAt(id, npc, vector3(120, -40, 60))      -- or looks at a place",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcLookAt"
+  },
+  {
+   "name": "NpcStopLooking",
+   "side": "client",
+   "category": "People (NPCs)",
+   "description": "Ends NpcLookAt.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "npc",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "NpcStopLooking(id, npc)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/people-npcs.html#NpcStopLooking"
   },
   {
    "name": "CreateObject",
@@ -4327,7 +6048,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "DeleteObject(id, crate)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#DeleteObject"
   },
@@ -4366,6 +6087,48 @@
    "state": "experimental",
    "example": "SetObjectCoords(id, crate, vector3(12, 2, 3), 45)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectCoords"
+  },
+  {
+   "name": "GlideObject",
+   "side": "client",
+   "category": "Objects, lights and effects",
+   "description": "Moves an object, light or effect smoothly to a place, for doors, lifts and carts.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "object",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "vector3",
+     "note": "vector3"
+    },
+    {
+     "name": "seconds",
+     "optional": false,
+     "type": "number",
+     "note": "seconds"
+    },
+    {
+     "name": "heading",
+     "optional": true,
+     "type": "number",
+     "note": "degrees"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "GlideObject(id, lift, vector3(12, 0, 23), 8)   -- up 20 metres in 8 seconds",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#GlideObject"
   },
   {
    "name": "ListObjectModels",
@@ -4423,7 +6186,7 @@
     }
    ],
    "returns": "effect: handle",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "local name = (ListEffects(id, 'smoke') or ''):match('[^\\n]+')\nif name then PlayEffect(id, name, vector3(12, 0, 3), 1) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#PlayEffect"
   },
@@ -4494,6 +6257,234 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#CreateLight"
   },
   {
+   "name": "AttachObjectToPlayer",
+   "side": "client",
+   "category": "Objects, lights and effects",
+   "description": "Puts an object in a player's hand or on their body; 0 is the player themselves.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "object",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "integer",
+     "note": "id"
+    },
+    {
+     "name": "place",
+     "optional": true,
+     "type": "string",
+     "note": "text"
+    },
+    {
+     "name": "offset",
+     "optional": true,
+     "type": "vector3",
+     "note": "direction"
+    },
+    {
+     "name": "rotation",
+     "optional": true,
+     "type": "vector3",
+     "note": "direction"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "local names = ListObjectModels(id, 'bottle')\nlocal bottle = CreateObject(id, names:match('[^\\n]+'), GetPlayerCoords(id))\nAttachObjectToPlayer(id, bottle, 0, 'right hand')      -- 0: the player themselves",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#AttachObjectToPlayer"
+  },
+  {
+   "name": "AttachObjectToNpc",
+   "side": "client",
+   "category": "Objects, lights and effects",
+   "description": "Puts an object in the hand or on the body of a person made by CreateNpc.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "object",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    },
+    {
+     "name": "npc",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    },
+    {
+     "name": "place",
+     "optional": true,
+     "type": "string",
+     "note": "text"
+    },
+    {
+     "name": "offset",
+     "optional": true,
+     "type": "vector3",
+     "note": "direction"
+    },
+    {
+     "name": "rotation",
+     "optional": true,
+     "type": "vector3",
+     "note": "direction"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "AttachObjectToNpc(id, briefcase, npc, 'left hand')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#AttachObjectToNpc"
+  },
+  {
+   "name": "DetachObject",
+   "side": "client",
+   "category": "Objects, lights and effects",
+   "description": "Lets go of an object; it stays in the air where it was.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "object",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "DetachObject(id, bottle)\nDeleteObject(id, bottle)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#DetachObject"
+  },
+  {
+   "name": "SetObjectVisible",
+   "side": "client",
+   "category": "Objects, lights and effects",
+   "description": "Hides or shows an object, light or effect.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "object",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    },
+    {
+     "name": "visible",
+     "optional": false,
+     "type": "boolean",
+     "note": "boolean"
+    }
+   ],
+   "returns": "",
+   "state": "not tried in the game",
+   "example": "SetObjectVisible(id, crate, false)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectVisible"
+  },
+  {
+   "name": "SetObjectRotation",
+   "side": "client",
+   "category": "Objects, lights and effects",
+   "description": "Turns an object: up and down, heading, and to the side.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "object",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    },
+    {
+     "name": "degrees",
+     "optional": false,
+     "type": "vector3",
+     "note": "direction"
+    }
+   ],
+   "returns": "",
+   "state": "not tried in the game",
+   "example": "SetObjectRotation(id, crate, vector3(0, 45, 0))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#SetObjectRotation"
+  },
+  {
+   "name": "GetObjectCoords",
+   "side": "client",
+   "category": "Objects, lights and effects",
+   "description": "Tells where an object is, also a loose one that rolled away.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "object",
+     "optional": false,
+     "type": "integer",
+     "note": "handle"
+    }
+   ],
+   "returns": "position: vector3, degrees: direction",
+   "state": "not tried in the game",
+   "example": "local coords = GetObjectCoords(id, barrel)\nif coords then print(coords.x, coords.y, coords.z) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#GetObjectCoords"
+  },
+  {
+   "name": "CreateBatSignal",
+   "side": "client",
+   "category": "Objects, lights and effects",
+   "description": "Lights the bat signal in the clouds above a place; DeleteObject puts it out.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "vector3",
+     "note": "vector3"
+    }
+   ],
+   "returns": "signal: handle",
+   "state": "experimental",
+   "example": "local signal = CreateBatSignal(id, vector3(120, -40, 3))\nWait(60000)\nDeleteObject(id, signal)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/objects-lights-and-effects.html#CreateBatSignal"
+  },
+  {
    "name": "PlaySound",
    "side": "client",
    "category": "Sound",
@@ -4519,7 +6510,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "local name = (ListSounds(id, 'door') or ''):match('[^\\n]+')\nif name then PlaySound(id, name) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#PlaySound"
   },
@@ -4537,7 +6528,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "StopSounds(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/sound.html#StopSounds"
   },
@@ -4663,7 +6654,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "SetVehicleCoords(id, vector3(120, -40, 12), 90)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/vehicles.html#SetVehicleCoords"
   },
@@ -4681,7 +6672,7 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "RepairBatmobile(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/vehicles.html#RepairBatmobile"
   },
@@ -4699,9 +6690,75 @@
     }
    ],
    "returns": "",
-   "state": "experimental",
+   "state": "not tried in the game",
    "example": "LeaveVehicle(id)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/vehicles.html#LeaveVehicle"
+  },
+  {
+   "name": "GetBatmobile",
+   "side": "client",
+   "category": "Vehicles",
+   "description": "Tells where the Batmobile stands in this player's game.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "exists: boolean, position: vector3, heading: degrees, health: number",
+   "state": "not tried in the game",
+   "example": "local exists, coords = GetBatmobile(id)\nif exists then SetPlayerWaypoint(id, coords, 'The car') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/vehicles.html#GetBatmobile"
+  },
+  {
+   "name": "SetBatmobileCockpit",
+   "side": "client",
+   "category": "Vehicles",
+   "description": "Opens or closes the roof of the Batmobile.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "open",
+     "optional": false,
+     "type": "boolean",
+     "note": "boolean"
+    }
+   ],
+   "returns": "",
+   "state": "not tried in the game",
+   "example": "SetBatmobileCockpit(id, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/vehicles.html#SetBatmobileCockpit"
+  },
+  {
+   "name": "SetBatmobilePower",
+   "side": "client",
+   "category": "Vehicles",
+   "description": "Gives the Batmobile endless power for its boost and weapons, or takes it away.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "endless",
+     "optional": false,
+     "type": "boolean",
+     "note": "boolean"
+    }
+   ],
+   "returns": "",
+   "state": "experimental",
+   "example": "SetBatmobilePower(id, false)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/vehicles.html#SetBatmobilePower"
   }
  ],
  "events": [
@@ -4795,6 +6852,115 @@
    "desc": "The wanted stars changed.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerWantedChanged"
+  },
+  {
+   "name": "entityDamaged",
+   "args": [
+    "entity",
+    "id",
+    "how",
+    "damage",
+    "health"
+   ],
+   "desc": "A player hurt a shared person who can be hurt. how: strike, counter, takedown, gadget, vehicle or other.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#entityDamaged"
+  },
+  {
+   "name": "entityDied",
+   "args": [
+    "entity",
+    "id"
+   ],
+   "desc": "A shared person was knocked out; id is the player who did it, or nil.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#entityDied"
+  },
+  {
+   "name": "entityArrived",
+   "args": [
+    "entity"
+   ],
+   "desc": "A shared entity reached the end of its way. Not for loops.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#entityArrived"
+  },
+  {
+   "name": "entityEntered",
+   "args": [
+    "entity",
+    "id"
+   ],
+   "desc": "A player walked into a circle from `CreateWorldMarker`.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#entityEntered"
+  },
+  {
+   "name": "entityLeft",
+   "args": [
+    "entity",
+    "id"
+   ],
+   "desc": "A player walked out of it again.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#entityLeft"
+  },
+  {
+   "name": "playerShotPlayer",
+   "args": [
+    "id",
+    "target",
+    "weapon",
+    "damage",
+    "headshot"
+   ],
+   "desc": "A shot hit a player and the server believes it. `CancelEvent()` and it does nothing. Afterwards comes playerHitPlayer with \"gun\", which the `fights` resource acts on.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerShotPlayer"
+  },
+  {
+   "name": "playerShotEntity",
+   "args": [
+    "id",
+    "entity",
+    "weapon",
+    "damage",
+    "headshot"
+   ],
+   "desc": "The same for a shared person made with `CreateWorldNpc`.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerShotEntity"
+  },
+  {
+   "name": "weaponFired",
+   "args": [
+    "id",
+    "weapon",
+    "coords"
+   ],
+   "desc": "A player fired. Comes for every shot, so keep it short.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#weaponFired"
+  },
+  {
+   "name": "weaponChanged",
+   "args": [
+    "id",
+    "weapon"
+   ],
+   "desc": "Another gun in the hand, nil = none.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#weaponChanged"
+  },
+  {
+   "name": "weaponReloaded",
+   "args": [
+    "id",
+    "weapon"
+   ],
+   "desc": "A new magazine is in.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#weaponReloaded"
   },
   {
    "name": "playerReachedWaypoint",
@@ -4976,6 +7142,32 @@
    "desc": "The clock from ShowCountdown ran out.",
    "side": "client",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/events.html#countdownEnd"
+  },
+  {
+   "name": "playerHitPlayer",
+   "args": [
+    "id",
+    "target: id",
+    "how: text",
+    "damage: number",
+    "knockout: boolean"
+   ],
+   "desc": "The player hit another player in their own game. how is strike, counter, takedown, gadget, vehicle or other. Nothing has happened to the target yet.",
+   "side": "client",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/events.html#playerHitPlayer"
+  },
+  {
+   "name": "npcHit",
+   "args": [
+    "id",
+    "npc: handle",
+    "how: text",
+    "damage: number",
+    "knockout: boolean"
+   ],
+   "desc": "The player hit a shared person. Scripts get entityDamaged and entityDied instead, after the server's check.",
+   "side": "client",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/events.html#npcHit"
   }
  ]
 }
