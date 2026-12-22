@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 11:35 AM Sydney time",
+ "built": "22 December 2026, 11:47 AM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -528,6 +528,60 @@
    "state": null,
    "example": "local masked = {}\nRegisterCommand('mask', function(id)\n    masked[id] = not masked[id]\n    SetPlayerNameHidden(id, masked[id])\nend)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#SetPlayerNameHidden"
+  },
+  {
+   "name": "GetPlayersNear",
+   "side": "server",
+   "category": "Players",
+   "description": "The players within that distance, nearest first. Without a bucket those of all buckets.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "metres",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "bucket",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "list of ids",
+   "state": null,
+   "example": "for _, other in ipairs(GetPlayersNear(vector3(12, 0, 3), 30)) do NotifyPlayer(other, 'You hear a shot.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#GetPlayersNear"
+  },
+  {
+   "name": "SetPlayerInvisible",
+   "side": "server",
+   "category": "Players",
+   "description": "The others don't see the player's body or name and don't hear their voice, for staff who watch. The player sees everybody. What they write in the chat still arrives.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "invisible",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerInvisible(id, true)         -- staff who only watch",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#SetPlayerInvisible"
   },
   {
    "name": "SetPlayerDowned",
@@ -2227,6 +2281,36 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#CreateWorldMarker"
   },
   {
+   "name": "CreateWorldZone",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "A place nobody sees: only the events entityEntered and entityLeft, worked out by the server. height is up and down from the coords, 3 metres if you don't say. Counts as a marker.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "radius",
+     "optional": true,
+     "type": "number",
+     "note": ""
+    },
+    {
+     "name": "height",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "entity",
+   "state": null,
+   "example": "local alley = CreateWorldZone(vector3(12, 0, 3), 10)\nAddEventHandler('entityEntered', function(entity, player)\n    if entity == alley then ShowTitle(player, 'Crime Alley', 'Keep walking') end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#CreateWorldZone"
+  },
+  {
    "name": "CreateWorldBlip",
    "side": "server",
    "category": "Shared entities",
@@ -2447,6 +2531,36 @@
    "state": null,
    "example": "local corners = {vector3(0, 0, 3), vector3(30, 0, 3), vector3(30, 30, 3), vector3(0, 30, 3)}\nSetEntityRoute(guard, corners, 1.4, true)       -- true: round and round",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityRoute"
+  },
+  {
+   "name": "FollowPlayer",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "A person keeps that close to a player (2 metres if you don't say), walks or runs behind them in straight lines, and is put next to them when left far behind. For bodyguards, hostages and guides. MoveEntityTo, SetEntityRoute and StopEntity end it.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "metres",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "FollowPlayer(guard, id, 2)           -- a bodyguard, two metres behind\nStopEntity(guard)                    -- dismissed",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#FollowPlayer"
   },
   {
    "name": "StopEntity",
@@ -3803,100 +3917,100 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityCrowd"
   },
   {
-   "name": "PerformHttpRequest",
+   "name": "CreateWorldExplosion",
    "side": "server",
-   "category": "Web requests",
-   "description": "Asks a web service and calls callback(status, body, headers) when the answer is there; everything goes on meanwhile. method is \"GET\" if you don't say, data is text (json.encode a table), headers a table. status is the web server's number, 200 = fine; 0 means there was no answer, and body then says why. The names in headers are in lower case. https:// and http://, at most 30 seconds, 8 MB of answer, 1 MB sent and 64 waiting for each resource. Addresses inside your own network are refused unless server.cfg says set http_allow_private 1.",
+   "category": "City",
+   "description": "An explosion for everybody near. Every player within the radius (5 metres if you don't say) is hurt by their own game, and shared people who can be hurt by the server. No damage if you don't say any.",
    "parameters": [
     {
-     "name": "url",
+     "name": "coords",
      "optional": false,
-     "type": "string",
+     "type": "vector3",
      "note": ""
     },
     {
-     "name": "callback",
-     "optional": true,
-     "type": "function",
+     "name": "damage",
+     "optional": false,
+     "type": "any",
      "note": ""
     },
     {
-     "name": "method",
+     "name": "radius",
      "optional": true,
-     "type": "string",
+     "type": "number",
      "note": ""
     },
     {
-     "name": "data",
-     "optional": true,
-     "type": "string",
+     "name": "bucket",
+     "optional": false,
+     "type": "any",
      "note": ""
-    },
-    {
-     "name": "headers",
-     "optional": true,
-     "type": "table<string,",
-     "note": "string>"
     }
    ],
-   "returns": "",
+   "returns": "boolean",
    "state": null,
-   "example": "PerformHttpRequest('https://example.com/news.txt', function(status, body)\n    if status == 200 then SendChatMessage(-1, 'announcement', 'Gotham Gazette', body) end\nend)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-requests.html#PerformHttpRequest"
+   "example": "CreateWorldExplosion(vector3(120, -40, 3), 40, 6)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#CreateWorldExplosion"
   },
   {
-   "name": "PerformHttpRequestAwait",
+   "name": "CreateWorldLightning",
    "side": "server",
-   "category": "Web requests",
-   "description": "The same, but waits here for the answer.",
+   "category": "City",
+   "description": "Lightning strikes a place, for everybody within 500 metres.",
    "parameters": [
     {
-     "name": "url",
+     "name": "coords",
      "optional": false,
-     "type": "string",
+     "type": "vector3",
      "note": ""
     },
     {
-     "name": "method",
-     "optional": true,
-     "type": "string",
+     "name": "bucket",
+     "optional": false,
+     "type": "any",
      "note": ""
-    },
-    {
-     "name": "data",
-     "optional": true,
-     "type": "string",
-     "note": ""
-    },
-    {
-     "name": "headers",
-     "optional": true,
-     "type": "table<string,",
-     "note": "string>"
     }
    ],
-   "returns": "status, body, headers",
+   "returns": "boolean",
    "state": null,
-   "example": "local status, body = PerformHttpRequestAwait('https://example.com/price.json')\nlocal price = status == 200 and json.decode(body)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-requests.html#PerformHttpRequestAwait"
+   "example": "CreateWorldLightning(vector3(120, -40, 60))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#CreateWorldLightning"
   },
   {
-   "name": "GetEntityRoutingBucket",
+   "name": "PlayWorldSound",
    "side": "server",
-   "category": "Buckets",
-   "description": "The bucket a shared entity is in. nil if it does not exist.",
+   "category": "City",
+   "description": "Plays one of the game's own sounds at a place for everybody within that distance, 50 metres if you don't say. See ListSounds.",
    "parameters": [
     {
-     "name": "entity",
+     "name": "event",
      "optional": false,
-     "type": "integer",
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "metres",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "bucket",
+     "optional": false,
+     "type": "any",
      "note": ""
     }
    ],
-   "returns": "bucket",
+   "returns": "boolean",
    "state": null,
-   "example": "SetPlayerRoutingBucket(id, GetEntityRoutingBucket(guard) or 0)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/buckets.html#GetEntityRoutingBucket"
+   "example": "local names = ListSounds(id, 'alarm')          -- what this player's game has loaded\nPlayWorldSound(names:match('[^\\n]+'), vector3(12, 0, 3), 80)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#PlayWorldSound"
   },
   {
    "name": "RegisterWeapon",
@@ -4256,6 +4370,102 @@
    "state": null,
    "example": "local far = GetPlayerDistance(robber, id)\nif IsPlayerAiming(robber) and far and far < 5 then ShowHelpText(id, 'Hands up!') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#IsPlayerAiming"
+  },
+  {
+   "name": "PerformHttpRequest",
+   "side": "server",
+   "category": "Web requests",
+   "description": "Asks a web service and calls callback(status, body, headers) when the answer is there; everything goes on meanwhile. method is \"GET\" if you don't say, data is text (json.encode a table), headers a table. status is the web server's number, 200 = fine; 0 means there was no answer, and body then says why. The names in headers are in lower case. https:// and http://, at most 30 seconds, 8 MB of answer, 1 MB sent and 64 waiting for each resource. Addresses inside your own network are refused unless server.cfg says set http_allow_private 1.",
+   "parameters": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "callback",
+     "optional": true,
+     "type": "function",
+     "note": ""
+    },
+    {
+     "name": "method",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "data",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "headers",
+     "optional": true,
+     "type": "table<string,",
+     "note": "string>"
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "PerformHttpRequest('https://example.com/news.txt', function(status, body)\n    if status == 200 then SendChatMessage(-1, 'announcement', 'Gotham Gazette', body) end\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-requests.html#PerformHttpRequest"
+  },
+  {
+   "name": "PerformHttpRequestAwait",
+   "side": "server",
+   "category": "Web requests",
+   "description": "The same, but waits here for the answer.",
+   "parameters": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "method",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "data",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "headers",
+     "optional": true,
+     "type": "table<string,",
+     "note": "string>"
+    }
+   ],
+   "returns": "status, body, headers",
+   "state": null,
+   "example": "local status, body = PerformHttpRequestAwait('https://example.com/price.json')\nlocal price = status == 200 and json.decode(body)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-requests.html#PerformHttpRequestAwait"
+  },
+  {
+   "name": "GetEntityRoutingBucket",
+   "side": "server",
+   "category": "Buckets",
+   "description": "The bucket a shared entity is in. nil if it does not exist.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "bucket",
+   "state": null,
+   "example": "SetPlayerRoutingBucket(id, GetEntityRoutingBucket(guard) or 0)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/buckets.html#GetEntityRoutingBucket"
   },
   {
    "name": "SetCreatorRules",
@@ -9069,6 +9279,28 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#gpsRequested"
   },
   {
+   "name": "itemAdding",
+   "args": [
+    "id",
+    "item",
+    "amount"
+   ],
+   "desc": "From `items`, before somebody gets something; can be cancelled, for example because it is too heavy.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#itemAdding"
+  },
+  {
+   "name": "itemsChanged",
+   "args": [
+    "id",
+    "item",
+    "amount"
+   ],
+   "desc": "From `items`, afterwards; amount is below zero when something is gone.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#itemsChanged"
+  },
+  {
    "name": "itemUsing",
    "args": [
     "id",
@@ -9087,6 +9319,25 @@
    "desc": "From `items`, afterwards.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#itemUsed"
+  },
+  {
+   "name": "shopOpening",
+   "args": [
+    "id",
+    "shop"
+   ],
+   "desc": "From `shops`, when somebody presses E at a counter; cancel it to show something of your own in place of the menu.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#shopOpening"
+  },
+  {
+   "name": "workStarting",
+   "args": [
+    "id"
+   ],
+   "desc": "From `work`, before a delivery run; can be cancelled.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#workStarting"
   },
   {
    "name": "keyPressed",

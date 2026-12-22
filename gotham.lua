@@ -1741,23 +1741,6 @@ function AttachEntityToEntity(entity, npc, place, offset, rotation) end
 ---@return boolean # boolean
 function DetachEntity(entity) end
 
----Moves a shared entity into a bucket: only players in it see it. New ones are in 0; -1 = all buckets.
----@param entity integer
----@param bucket integer
----@return boolean # boolean
-function SetEntityRoutingBucket(entity, bucket) end
-
----Moves the player into another copy of the city, at once: for apartments, missions, a match of their own. Players only see, hear nearby, and fight those in the same bucket, and only meet shared entities in it. 0 is the normal city. Crew radio, private messages and /ooc still reach everybody. It goes back to 0 when they leave or change character.
----@param id integer|integer[]
----@param bucket integer
----@return boolean # boolean
-function SetPlayerRoutingBucket(id, bucket) end
-
----The bucket the player is in, 0 for the normal city.
----@param id integer|integer[]
----@return integer # bucket
-function GetPlayerRoutingBucket(id) end
-
 ---The player's character plays an animation of the game, and everybody sees it. It ends when they walk off. GetPlayerAnims lists the names.
 ---@param id integer|integer[]
 ---@param anim any
@@ -1805,6 +1788,145 @@ function SetCityLightning(on) end
 ---@param on any
 ---@return boolean # boolean
 function SetCityCrowd(on) end
+
+---Asks a web service and calls callback(status, body, headers) when the answer is there; everything goes on meanwhile. method is "GET" if you don't say, data is text (json.encode a table), headers a table. status is the web server's number, 200 = fine; 0 means there was no answer, and body then says why. The names in headers are in lower case. https:// and http://, at most 30 seconds, 8 MB of answer, 1 MB sent and 64 waiting for each resource. Addresses inside your own network are refused unless server.cfg says set http_allow_private 1.
+---@param url string
+---@param callback? function
+---@param method? string
+---@param data? string
+---@param headers? table<string, string>
+function PerformHttpRequest(url, callback, method, data, headers) end
+
+---The same, but waits here for the answer.
+---@param url string
+---@param method? string
+---@param data? string
+---@param headers? table<string, string>
+---@return integer # status
+---@return string # body
+---@return table<string, string> # headers
+function PerformHttpRequestAwait(url, method, data, headers) end
+
+---The same as KickPlayer, under FiveM's name. Also works for a player who is held by playerConnecting.
+---@param id integer|integer[]
+---@param reason? string
+---@return boolean # boolean
+function DropPlayer(id, reason) end
+
+---Who the player is, whatever character they use: {"account:NAME", "accountid:NUMBER"}. The number never changes. Empty for guests. There are no IP addresses here on purpose.
+---@param id integer|integer[]
+---@return string[] # list of texts
+function GetPlayerIdentifiers(id) end
+
+---Moves the player into another copy of the city, at once: for apartments, missions, a match of their own. Players only see, hear nearby, and fight those in the same bucket, and only meet shared entities in it. 0 is the normal city. Crew radio, private messages and /ooc still reach everybody. It goes back to 0 when they leave or change character.
+---@param id integer|integer[]
+---@param bucket integer
+---@return boolean # boolean
+function SetPlayerRoutingBucket(id, bucket) end
+
+---The bucket the player is in, 0 for the normal city.
+---@param id integer|integer[]
+---@return integer # bucket
+function GetPlayerRoutingBucket(id) end
+
+---Moves a shared entity into a bucket: only players in it see it. New ones are in 0; -1 = all buckets.
+---@param entity integer
+---@param bucket integer
+---@return boolean # boolean
+function SetEntityRoutingBucket(entity, bucket) end
+
+---The bucket a shared entity is in. nil if it does not exist.
+---@param entity integer
+---@return integer # bucket
+function GetEntityRoutingBucket(entity) end
+
+---Tells where a player's body is on this screen; not found if they are too far to be shown. Waits for the player's game.
+---@param id integer
+---@param target integer id
+---@return boolean? found
+---@return vector3? position
+---@return number? heading
+---@return number? speed
+function GetPlayerPosition(id, target) end
+
+---Tells whether another player's body was drawn on this screen just now. Waits for the player's game.
+---@param id integer
+---@param target integer id
+---@return boolean? visible
+function IsPlayerVisible(id, target) end
+
+---Lists the other players shown within a range, nearest first, as ids with commas between them. Waits for the player's game.
+---@param id integer
+---@param range? number metres
+---@return string? ids
+function GetPlayersNearby(id, range) end
+
+---Tells foot, crouch, air, glide, grapple, climb, perch, fight, vehicle, scene or down, and the velocity. Waits for the player's game.
+---@param id integer
+---@return string? state
+---@return vector3? velocity
+---@return number? speed
+---@return boolean? crouched
+function GetPlayerMovement(id) end
+
+---Tells where the camera is, its angles (pitch above 0 is up) and how wide it sees. Waits for the player's game.
+---@param id integer
+---@return vector3? position
+---@return number? heading
+---@return number? pitch
+---@return number? degrees
+---@return vector3? direction
+function GetCameraView(id) end
+
+---Tells what is in the middle of the screen: player, npc, object, vehicle, person, world or nothing. Waits for the player's game.
+---@param id integer
+---@param distance? number metres
+---@return boolean? hit
+---@return vector3? position
+---@return string? kind
+---@return integer? id
+---@return vector3? normal
+function RaycastFromCamera(id, distance) end
+
+---Tells where a place is on the screen, from 0 to 1; walls are not looked at. Waits for the player's game.
+---@param id integer
+---@param position vector3 vector3
+---@return boolean? onScreen
+---@return number? x
+---@return number? y
+---@return number? distance
+function WorldToScreen(id, position) end
+
+---Tells the size of the game's picture in pixels. Waits for the player's game.
+---@param id integer
+---@return integer? width
+---@return integer? height
+function GetScreenSize(id) end
+
+---Tells how long the last frame took and how many there are in a second. Waits for the player's game.
+---@param id integer
+---@return number? seconds
+---@return number? perSecond
+function GetFrameTime(id) end
+
+---Tells whether a key went down in this frame. Ask every frame; the first answer is always no. Waits for the player's game.
+---@param id integer
+---@param key string text
+---@return boolean? pressed
+function IsKeyPressed(id, key) end
+
+---Tells how far the mouse and its wheel moved in this frame; nothing while a menu or page has it. Waits for the player's game.
+---@param id integer
+---@return number? x
+---@return number? y
+---@return number? wheel
+function GetMouseMove(id) end
+
+---Stops move, look, buttons, attack or all for a fifth of a second; call it every frame to go on.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param action string text
+---@return boolean sent
+function BlockAction(id, action) end
 
 ---Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', the only gun the game always has loaded, or the path of a loaded SkeletalMesh), scale (1). It stays when the resource stops.
 ---@param name string
@@ -1899,100 +2021,12 @@ function CanPlayerShoot(id) end
 ---@return boolean # boolean
 function IsPlayerAiming(id) end
 
----Tells where a player's body is on this screen; not found if they are too far to be shown. Waits for the player's game.
----@param id integer
----@param target integer id
----@return boolean? found
----@return vector3? position
----@return number? heading
----@return number? speed
-function GetPlayerPosition(id, target) end
-
----Tells whether another player's body was drawn on this screen just now. Waits for the player's game.
----@param id integer
----@param target integer id
----@return boolean? visible
-function IsPlayerVisible(id, target) end
-
----Lists the other players shown within a range, nearest first, as ids with commas between them. Waits for the player's game.
----@param id integer
----@param range? number metres
----@return string? ids
-function GetPlayersNearby(id, range) end
-
----Tells foot, crouch, air, glide, grapple, climb, perch, fight, vehicle, scene or down, and the velocity. Waits for the player's game.
----@param id integer
----@return string? state
----@return vector3? velocity
----@return number? speed
----@return boolean? crouched
-function GetPlayerMovement(id) end
-
 ---The player takes a bullet from another one, 0 = nobody. They flinch now and then. Always leaves 1 health. Waits for the player's game.
 ---@param id integer
 ---@param attacker integer id
 ---@param damage integer number
 ---@return integer? health
 function ShootPlayer(id, attacker, damage) end
-
----Tells where the camera is, its angles (pitch above 0 is up) and how wide it sees. Waits for the player's game.
----@param id integer
----@return vector3? position
----@return number? heading
----@return number? pitch
----@return number? degrees
----@return vector3? direction
-function GetCameraView(id) end
-
----Tells what is in the middle of the screen: player, npc, object, vehicle, person, world or nothing. Waits for the player's game.
----@param id integer
----@param distance? number metres
----@return boolean? hit
----@return vector3? position
----@return string? kind
----@return integer? id
----@return vector3? normal
-function RaycastFromCamera(id, distance) end
-
----Tells where a place is on the screen, from 0 to 1; walls are not looked at. Waits for the player's game.
----@param id integer
----@param position vector3 vector3
----@return boolean? onScreen
----@return number? x
----@return number? y
----@return number? distance
-function WorldToScreen(id, position) end
-
----Tells the size of the game's picture in pixels. Waits for the player's game.
----@param id integer
----@return integer? width
----@return integer? height
-function GetScreenSize(id) end
-
----Tells how long the last frame took and how many there are in a second. Waits for the player's game.
----@param id integer
----@return number? seconds
----@return number? perSecond
-function GetFrameTime(id) end
-
----Tells whether a key went down in this frame. Ask every frame; the first answer is always no. Waits for the player's game.
----@param id integer
----@param key string text
----@return boolean? pressed
-function IsKeyPressed(id, key) end
-
----Tells how far the mouse and its wheel moved in this frame; nothing while a menu or page has it. Waits for the player's game.
----@param id integer
----@return number? x
----@return number? y
----@return number? wheel
-function GetMouseMove(id) end
-
----Stops move, look, buttons, attack or all for a fifth of a second; call it every frame to go on.
----@param id integer|integer[] a player, -1 for everyone, or a list
----@param action string text
----@return boolean sent
-function BlockAction(id, action) end
 
 ---Every vehicle there is: {model, label, kind, seats}. kind: car, truck, armour, tank or flyer.
 ---@return table[] # list
@@ -2193,36 +2227,51 @@ function SetVehicleMaxSpeed(vehicle, kmh) end
 ---@return boolean # boolean
 function SetVehiclePower(vehicle, times) end
 
----Asks a web service and calls callback(status, body, headers) when the answer is there; everything goes on meanwhile. method is "GET" if you don't say, data is text (json.encode a table), headers a table. status is the web server's number, 200 = fine; 0 means there was no answer, and body then says why. The names in headers are in lower case. https:// and http://, at most 30 seconds, 8 MB of answer, 1 MB sent and 64 waiting for each resource. Addresses inside your own network are refused unless server.cfg says set http_allow_private 1.
----@param url string
----@param callback? function
----@param method? string
----@param data? string
----@param headers? table<string, string>
-function PerformHttpRequest(url, callback, method, data, headers) end
+---A place nobody sees: only the events entityEntered and entityLeft, worked out by the server. height is up and down from the coords, 3 metres if you don't say. Counts as a marker.
+---@param coords vector3
+---@param radius? number
+---@param height any
+---@return any # entity
+function CreateWorldZone(coords, radius, height) end
 
----The same, but waits here for the answer.
----@param url string
----@param method? string
----@param data? string
----@param headers? table<string, string>
----@return integer # status
----@return string # body
----@return table<string, string> # headers
-function PerformHttpRequestAwait(url, method, data, headers) end
-
----The same as KickPlayer, under FiveM's name. Also works for a player who is held by playerConnecting.
+---A person keeps that close to a player (2 metres if you don't say), walks or runs behind them in straight lines, and is put next to them when left far behind. For bodyguards, hostages and guides. MoveEntityTo, SetEntityRoute and StopEntity end it.
+---@param entity any
 ---@param id integer|integer[]
----@param reason? string
+---@param metres any
 ---@return boolean # boolean
-function DropPlayer(id, reason) end
+function FollowPlayer(entity, id, metres) end
 
----Who the player is, whatever character they use: {"account:NAME", "accountid:NUMBER"}. The number never changes. Empty for guests. There are no IP addresses here on purpose.
+---An explosion for everybody near. Every player within the radius (5 metres if you don't say) is hurt by their own game, and shared people who can be hurt by the server. No damage if you don't say any.
+---@param coords vector3
+---@param damage any
+---@param radius? number
+---@param bucket any
+---@return boolean # boolean
+function CreateWorldExplosion(coords, damage, radius, bucket) end
+
+---Lightning strikes a place, for everybody within 500 metres.
+---@param coords vector3
+---@param bucket any
+---@return boolean # boolean
+function CreateWorldLightning(coords, bucket) end
+
+---Plays one of the game's own sounds at a place for everybody within that distance, 50 metres if you don't say. See ListSounds.
+---@param event string
+---@param coords vector3
+---@param metres any
+---@param bucket any
+---@return boolean # boolean
+function PlayWorldSound(event, coords, metres, bucket) end
+
+---The players within that distance, nearest first. Without a bucket those of all buckets.
+---@param coords vector3
+---@param metres any
+---@param bucket any
+---@return integer[] # list of ids
+function GetPlayersNear(coords, metres, bucket) end
+
+---The others don't see the player's body or name and don't hear their voice, for staff who watch. The player sees everybody. What they write in the chat still arrives.
 ---@param id integer|integer[]
----@return string[] # list of texts
-function GetPlayerIdentifiers(id) end
-
----The bucket a shared entity is in. nil if it does not exist.
----@param entity integer
----@return integer # bucket
-function GetEntityRoutingBucket(entity) end
+---@param invisible any
+---@return boolean # boolean
+function SetPlayerInvisible(id, invisible) end

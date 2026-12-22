@@ -6,6 +6,7 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Your first resource](https://trident40.github.io/gotham-Reborn-docs/guides/first-resource.html): From an empty folder to a command that works in the game, in about five minutes.
 - [How scripting works](https://trident40.github.io/gotham-Reborn-docs/guides/how-it-works.html): Scripts run on your server and reach into each player's game from there. Once that is clear, the rest is easy.
 - [Running a server](https://trident40.github.io/gotham-Reborn-docs/guides/server.html): Start it, let people in, become the admin, keep it safe. You need no copy of the game to host.
+- [Roleplay starter pack](https://trident40.github.io/gotham-Reborn-docs/guides/starter-pack.html): Pockets, shop counters, a bank, work shifts, a bar, doctors and a newspaper. Switch it on, place it, change it.
 - [Coming from FiveM](https://trident40.github.io/gotham-Reborn-docs/guides/fivem.html): Most of what you know still holds. These are the differences that will trip you up.
 - [Resources and the manifest](https://trident40.github.io/gotham-Reborn-docs/guides/resources.html): How folders, batmanifest.lua and server.cfg fit together.
 - [Commands and permissions](https://trident40.github.io/gotham-Reborn-docs/guides/commands.html): Chat commands for everybody, for staff, or for exactly the people you choose.
