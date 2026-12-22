@@ -1,0 +1,10 @@
+/* No background on html or body: the game shines through. vh keeps the size right at 1080p and 4K. */
+body { margin: 0; font: 2vh/1.4 Georgia, serif; color: #ece0c4; }
+#hud { position: fixed; top: 3vh; right: 3vh; padding: 1.6vh 2.4vh; text-align: right;
+       background: rgba(28, 25, 22, .88); border: .15vh solid #b89148; }
+#hud[hidden] { display: none; }
+#hud p { margin: 0; }
+#cash { font-size: 3.4vh; color: #a8cc8c; }
+#bank { color: #c4b08a; }
+#job.off { opacity: .6; }
+#stars { color: #e8604e; letter-spacing: .3vh; }

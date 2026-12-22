@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The player&#x27;s game | Gotham Reborn docs</title>
+<meta name="description" content="Fades, menus, cameras, people, markers and sounds in one player&#x27;s game, called from the server.">
+<meta property="og:title" content="The player&#x27;s game"><meta property="og:description" content="Fades, menus, cameras, people, markers and sounds in one player&#x27;s game, called from the server."><meta property="og:image" content="https://trident40.github.io/gotham-Reborn-docs/assets/img/card.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/PlayfairDisplaySC-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=12221102">
+<script>try{const t=localStorage.getItem('gr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../assets/site.js?v=12221102"></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<button class="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="All pages"><i></i><i></i><i></i></button>
+<a class="brand" href="../index.html"><b>Gotham</b> <em>Reborn</em></a>
+<nav aria-label="Main"><a href="../guides/first-resource.html" aria-current=true>Guides</a><a href="../server/index.html">Server API</a><a href="../client/index.html">Client API</a><a href="../examples/index.html">Examples</a><a href="../whats-new.html">What&#x27;s new</a></nav>
+<button class="find" type="button"><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme" type="button" aria-label="Switch between night and paper" title="Night or paper"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.4v15.2a7.6 7.6 0 0 1 0-15.2Z"/></svg></button>
+</header>
+<nav class="side" id="side" aria-label="All pages"><details open><summary>Start</summary><ul><li><a href="../guides/first-resource.html">Your first resource</a></li><li><a href="../guides/how-it-works.html">How scripting works</a></li><li><a href="../guides/server.html">Running a server</a></li><li><a href="../guides/fivem.html">Coming from FiveM</a></li></ul></details><details open><summary>Write scripts</summary><ul><li><a href="../guides/resources.html">Resources and the manifest</a></li><li><a href="../guides/commands.html">Commands and permissions</a></li><li><a href="../guides/events.html">Events and exports</a></li><li><a href="../guides/saving.html">Saving things</a></li><li><a href="../guides/player-game.html" aria-current=page>The player&#x27;s game</a></li><li><a href="../guides/world.html">Things everybody sees</a></li><li><a href="../guides/web-pages.html">Web pages (NUI)</a></li><li><a href="../guides/page-kit.html">The page kit</a></li><li><a href="../guides/safety.html">Never trust the player&#x27;s PC</a></li><li><a href="../guides/testing.html">Testing and finding errors</a></li></ul></details><details><summary>Server API</summary><ul><li><a href="../server/index.html">Overview</a></li><li><a href="../server/players.html">Players</a></li><li><a href="../server/money.html">Money</a></li><li><a href="../server/job-and-police.html">Job and police</a></li><li><a href="../server/saved-data.html">Saved data</a></li><li><a href="../server/chat-and-hud.html">Chat and HUD</a></li><li><a href="../server/places.html">Places</a></li><li><a href="../server/commands-and-events.html">Commands and events</a></li><li><a href="../server/web-pages.html">Web pages</a></li><li><a href="../server/time-and-threads.html">Time and threads</a></li><li><a href="../server/server.html">Server</a></li><li><a href="../server/own-database.html">Own database</a></li><li><a href="../server/permissions.html">Permissions</a></li><li><a href="../server/crews-and-turf.html">Crews and turf</a></li><li><a href="../server/events.html">Events</a></li></ul></details><details><summary>Client API</summary><ul><li><a href="../client/index.html">Overview</a></li><li><a href="../client/player.html">Player</a></li><li><a href="../client/world.html">World</a></li><li><a href="../client/camera-and-screen.html">Camera and screen</a></li><li><a href="../client/hud.html">HUD</a></li><li><a href="../client/keys.html">Keys</a></li><li><a href="../client/people-npcs.html">People (NPCs)</a></li><li><a href="../client/objects-lights-and-effects.html">Objects, lights and effects</a></li><li><a href="../client/sound.html">Sound</a></li><li><a href="../client/vehicles.html">Vehicles</a></li><li><a href="../client/events.html">Events</a></li></ul></details><details><summary>More reference</summary><ul><li><a href="../all.html">Every function A to Z</a></li><li><a href="../reference/core-resources.html">Core resources</a></li><li><a href="../looks.html">Looks and keys</a></li></ul></details><details><summary>Examples</summary><ul><li><a href="../examples/index.html">All examples</a></li><li><a href="../examples/taxi.html">Taxi</a></li><li><a href="../examples/street-vendor.html">Street vendor</a></li><li><a href="../examples/hunger.html">Hunger bar</a></li><li><a href="../examples/notice-board.html">Notice board</a></li><li><a href="../examples/safe-job.html">Crack the safe</a></li><li><a href="../examples/night-storm.html">Night storm</a></li><li><a href="../examples/my-hud.html">A HUD of your own</a></li></ul></details><details><summary>News</summary><ul><li><a href="../whats-new.html">What&#x27;s new</a></li></ul></details></nav>
+<main id="main"><header class="page-head"><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M155.084 125.945c-.46 0-.926.01-1.397.034-5.646.285-12.097 2.464-20.707 8.204-21.824 14.55-51.912 60.395-67.834 110.005-15.92 49.61-18.046 102.25 5.936 132.966 4.142 5.306 13.387 8.93 23.756 8.846 10.216-.084 20.682-3.838 26.482-9.44 1.022-1.47 9.296-13.336 21.39-27.404 12.863-14.96 28.716-31.686 45.835-38.777 41.863-17.34 93.024-17.34 134.887 0 17.118 7.092 32.97 23.818 45.834 38.778 12.095 14.068 20.37 25.933 21.39 27.404 5.8 5.602 16.267 9.356 26.483 9.44 10.368.085 19.612-3.54 23.755-8.846 23.973-30.704 21.885-83.575 5.978-133.287-15.907-49.713-46.054-95.526-67.783-109.624-11.498-7.46-19.198-8.73-26.285-7.64-7.088 1.093-14.347 5.197-22.866 11.07-17.038 11.746-38.898 30.02-73.952 30.02-35.212 0-57.115-18.514-74.13-30.356-8.505-5.92-15.73-10.025-22.743-11.078-1.315-.198-2.65-.312-4.03-.317zm212.904 48.75a16 16 0 0 1 16 16 16 16 0 0 1-16 16 16 16 0 0 1-16-16 16 16 0 0 1 16-16zM135 183h18v32h32v18h-32v32h-18v-32h-32v-18h32v-32zm200.988 23.695a16 16 0 0 1 16 16 16 16 0 0 1-16 16 16 16 0 0 1-16-16 16 16 0 0 1 16-16zm64 0a16 16 0 0 1 16 16 16 16 0 0 1-16 16 16 16 0 0 1-16-16 16 16 0 0 1 16-16zm-32 32a16 16 0 0 1 16 16 16 16 0 0 1-16 16 16 16 0 0 1-16-16 16 16 0 0 1 16-16zm-160 7h32v18h-32v-18zm64 0h27.897v18h-27.897v-18z"/></svg><h1>The player&#x27;s game</h1><p>Fades, menus, cameras, people, markers and sounds in one player&#x27;s game, called from the server.</p></header><div class="prose"><h2 id="ask-and-tell">Ask and tell</h2>
+<p>Functions that only <strong>do</strong> something return at once. Functions that <strong>ask</strong> something wait for the player's game.</p>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><a class="f" href="../server/commands-and-events.html#RegisterCommand">RegisterCommand</a>(<i class="s">'</i><i class="s">taxi</i><i class="s">'</i>, <i class="k">function</i>(id)
+    <i class="k">local</i> places = <a class="f" href="../server/places.html#GetPlaces">GetPlaces</a>()
+    <i class="k">if</i> #places == <i class="n">0</i> <i class="k">then</i> <i class="k">return</i> <a class="f" href="../server/chat-and-hud.html#NotifyPlayer">NotifyPlayer</a>(id, <i class="s">'</i><i class="s">No place in this city has a name yet.</i><i class="s">'</i>) <i class="k">end</i>
+
+    <i class="k">local</i> names = {}
+    <i class="k">for</i> i, place <i class="k">in</i> ipairs(places) <i class="k">do</i> names[i] = place.name <i class="k">end</i>
+    <i class="k">local</i> choice = <a class="f" href="../client/hud.html#ShowMenu">ShowMenu</a>(id, <i class="s">'</i><i class="s">Where to?</i><i class="s">'</i>, names)      <i class="c">-- asks, and waits</i>
+    <i class="k">if</i> <i class="k">not</i> choice <i class="k">or</i> choice == <i class="n">0</i> <i class="k">then</i> <i class="k">return</i> <i class="k">end</i>         <i class="c">-- nil: they left. 0: they closed it</i>
+
+    <a class="f" href="../client/camera-and-screen.html#FadeScreenOut">FadeScreenOut</a>(id, <i class="n">0.5</i>)                               <i class="c">-- tells, and goes on</i>
+    Wait(<i class="n">600</i>)
+    <a class="f" href="../client/player.html#SetPlayerCoords">SetPlayerCoords</a>(id, places[choice].coords)
+    Wait(<i class="n">1500</i>)
+    <a class="f" href="../client/camera-and-screen.html#FadeScreenIn">FadeScreenIn</a>(id, <i class="n">0.5</i>)
+<i class="k">end</i>)</code></pre></figure>
+<p>If the player's game can't do it, you get <code>nil</code> and the reason:</p>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><i class="k">local</i> npc, why = <a class="f" href="../client/people-npcs.html#CreateNpc">CreateNpc</a>(id, vector3(<i class="n">12</i>, <i class="n">0</i>, <i class="n">3</i>), <i class="n">90</i>, <i class="s">'</i><i class="s">militia3</i><i class="s">'</i>)
+<i class="k">if</i> <i class="k">not</i> npc <i class="k">then</i> print(<i class="s">'</i><i class="s">no barman: </i><i class="s">'</i> .. why) <i class="k">end</i></code></pre></figure>
+<aside class="note warn"><p class="nt">Zero is not false</p><p>In Lua, <code>0</code> counts as true. <a class="ref" href="../client/hud.html#ShowMenu"><code>ShowMenu</code></a> answers <code>0</code> when the menu was closed, so compare the number. <code>if not choice</code> alone is not enough.</p></aside>
+<h2 id="only-that-player-sees-it">Only that player sees it</h2>
+<p>People, objects, lights, markers, rain and game speed exist in that player's game alone. Call the function for everybody to show the same thing to all, or let the resource <code>world</code> do it: <a href="../guides/world.html">Things everybody sees</a>.</p>
+<p>Everything a script changed is undone when the player leaves the server.</p>
+<h2 id="menus-and-questions">Menus and questions</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref" href="../client/hud.html#ShowMenu"><code>ShowMenu(id, title, options, description)</code></a></td>
+<td>the number of the line, <code>0</code> if closed. A tab in a line puts what follows at the right, for prices</td>
+</tr>
+<tr>
+<td><a class="ref" href="../client/hud.html#ShowInput"><code>ShowInput(id, title, default, maxLength)</code></a></td>
+<td>the text, and whether they confirmed it</td>
+</tr>
+<tr>
+<td><a class="ref" href="../client/hud.html#ShowConfirm"><code>ShowConfirm(id, title, text, yes, no)</code></a></td>
+<td><code>true</code> or <code>false</code></td>
+</tr>
+<tr>
+<td><a class="ref" href="../client/hud.html#ShowProgress"><code>ShowProgress(id, label, seconds, canCancel)</code></a></td>
+<td><code>true</code> at the end, <code>false</code> if they gave up</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only one is open at a time. Opening another answers the older one as closed.</p>
+<h2 id="texts-and-bars-that-stay">Texts and bars that stay</h2>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><a class="f" href="../client/hud.html#SetHudBar">SetHudBar</a>(id, <i class="s">'</i><i class="s">hunger</i><i class="s">'</i>, <i class="n">0.6</i>, <i class="s">'</i><i class="s">Hunger</i><i class="s">'</i>, <i class="n">0xE8C880FF</i>)
+<a class="f" href="../client/hud.html#SetHudText">SetHudText</a>(id, <i class="s">'</i><i class="s">zone</i><i class="s">'</i>, <i class="s">'</i><i class="s">Miagani Island</i><i class="s">'</i>, <i class="n">0.5</i>, <i class="n">0.05</i>)
+<a class="f" href="../client/hud.html#SetHudBar">SetHudBar</a>(id, <i class="s">'</i><i class="s">hunger</i><i class="s">'</i>)                               <i class="c">-- no value takes it away</i></code></pre></figure>
+<p>For anything richer, bring <a href="../guides/web-pages.html">a web page</a>.</p>
+<h2 id="keys">Keys</h2>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><a class="f" href="../server/commands-and-events.html#AddEventHandler">AddEventHandler</a>(<i class="s">'</i><i class="s">playerJoined</i><i class="s">'</i>, <i class="k">function</i>(id) <a class="f" href="../client/keys.html#RegisterKey">RegisterKey</a>(id, <i class="s">'</i><i class="s">lantern</i><i class="s">'</i>, <i class="s">'</i><i class="s">L</i><i class="s">'</i>) <i class="k">end</i>)
+
+<a class="f" href="../server/commands-and-events.html#AddEventHandler">AddEventHandler</a>(<i class="s">'</i><i class="s">keyPressed</i><i class="s">'</i>, <i class="k">function</i>(id, action)
+    <i class="k">if</i> action == <i class="s">'</i><i class="s">lantern</i><i class="s">'</i> <i class="k">then</i> <a class="f" href="../server/chat-and-hud.html#NotifyPlayer">NotifyPlayer</a>(id, <i class="s">'</i><i class="s">You light your lantern.</i><i class="s">'</i>) <i class="k">end</i>
+<i class="k">end</i>)</code></pre></figure>
+<p>The game still gets the key too. Key names are listed under <a href="../looks.html#keys">Looks and keys</a>.</p>
+<h2 id="names-of-things">Names of things</h2>
+<p>Animations, objects, effects and sounds must be loaded where the player is. <a class="ref" href="../client/player.html#GetPlayerAnims"><code>GetPlayerAnims</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#ListObjectModels"><code>ListObjectModels</code></a>, <a class="ref" href="../client/objects-lights-and-effects.html#ListEffects"><code>ListEffects</code></a> and <a class="ref" href="../client/sound.html#ListSounds"><code>ListSounds</code></a> tell you what there is:</p>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><a class="f" href="../server/commands-and-events.html#RegisterCommand">RegisterCommand</a>(<i class="s">'</i><i class="s">models</i><i class="s">'</i>, <i class="k">function</i>(id, args)
+    <i class="k">local</i> names = <a class="f" href="../client/objects-lights-and-effects.html#ListObjectModels">ListObjectModels</a>(id, args[<i class="n">1</i>] <i class="k">or</i> <i class="s">'</i><i class="s">crate</i><i class="s">'</i>)
+    <i class="k">for</i> name <i class="k">in</i> (names <i class="k">or</i> <i class="s">'</i><i class="s">'</i>):gmatch(<i class="s">'</i><i class="s">[^</i><i class="s">\n</i><i class="s">]+</i><i class="s">'</i>) <i class="k">do</i> <a class="f" href="../server/chat-and-hud.html#NotifyPlayer">NotifyPlayer</a>(id, name) <i class="k">end</i>
+<i class="k">end</i>, {role = <i class="s">'</i><i class="s">staff</i><i class="s">'</i>, help = <i class="s">'</i><i class="s">/models WORD</i><i class="s">'</i>})</code></pre></figure>
+<p>Character looks are the exception: they are always available, and <a href="../looks.html">all their names are here</a>.</p>
+<h2 id="limits-for-each-player">Limits for each player</h2>
+<p>40 people. 250 objects, lights and effects together. 256 labels, markers and blips. 32 texts and bars. 64 keys. 1000 characters in a text.</p>
+<h2 id="what-the-game-cant-do">What the game can't do</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Wish</th>
+<th>Why not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time of day</td>
+<td>the game has no day and night</td>
+</tr>
+<tr>
+<td>Your own 3D models, animations or sounds in the world</td>
+<td>the engine only reads its own files. Pictures and sounds can come through a web page</td>
+</tr>
+<tr>
+<td>People who find their way round corners</td>
+<td><a class="ref" href="../client/people-npcs.html#NpcWalkTo"><code>NpcWalkTo</code></a> goes in a straight line and gives up after 4 seconds without getting closer</td>
+</tr>
+<tr>
+<td>A camera far away from the player</td>
+<td>the city is only loaded around the character. Move the player first</td>
+</tr>
+<tr>
+<td>Hiding a key from the game</td>
+<td><a class="ref" href="../client/player.html#SetPlayerControl"><code>SetPlayerControl</code></a> can take away all control at once</td>
+</tr>
+<tr>
+<td>Touching the player's save, options or achievements</td>
+<td>left out on purpose</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-sure-we-are">How sure we are</h2>
+<p>These functions are new and nobody has played with them yet. Each one says how far we got:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="stamp good">Seen working</span></td>
+<td>the way it works has been seen in the running game</td>
+</tr>
+<tr>
+<td><span class="stamp wait">Not yet tried in game</span></td>
+<td>built from what the game does with the same functions itself. Expected to work</td>
+</tr>
+<tr>
+<td><span class="stamp exp">Experimental</span></td>
+<td>also untried, and likely to change after the first test</td>
+</tr>
+</tbody>
+</table></div>
+<p>The marks change here as soon as they change in the server.</p></div><nav class="pn" aria-label="Next and previous guide"><a href="../guides/saving.html"><small>Before</small>Saving things</a><a href="../guides/world.html"><small>Next</small>Things everybody sees</a></nav></main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#ask-and-tell">Ask and tell</a></li><li><a href="#only-that-player-sees-it">Only that player sees it</a></li><li><a href="#menus-and-questions">Menus and questions</a></li><li><a href="#texts-and-bars-that-stay">Texts and bars that stay</a></li><li><a href="#keys">Keys</a></li><li><a href="#names-of-things">Names of things</a></li><li><a href="#limits-for-each-player">Limits for each player</a></li><li><a href="#what-the-game-cant-do">What the game can't do</a></li><li><a href="#how-sure-we-are">How sure we are</a></li></ul></aside>
+<footer class="foot"><div>
+<p><b>Gotham Reborn</b> docs for server owners. Made from the server's own function list, last built 22 December 2026, 11:02 AM Sydney time.</p>
+<p>The mod is not released yet. A fan project, not affiliated with or endorsed by Warner Bros. Games, Rocksteady Studios or DC. <a href="../credits.html">Credits and licences</a></p>
+</div></footer>
+<dialog class="search" aria-label="Search"><form method="dialog"><label><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z"/></svg><input id="q" type="search" placeholder="Function, event or topic" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="hits"></label><button aria-label="Close">Esc</button></form><ul id="hits"></ul></dialog>
+</body></html>

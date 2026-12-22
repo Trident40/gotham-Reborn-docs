@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The page kit | Gotham Reborn docs</title>
+<meta name="description" content="Paper, leather, brass, icons, sounds and controls, so your page looks like the rest of Gotham.">
+<meta property="og:title" content="The page kit"><meta property="og:description" content="Paper, leather, brass, icons, sounds and controls, so your page looks like the rest of Gotham."><meta property="og:image" content="https://trident40.github.io/gotham-Reborn-docs/assets/img/card.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/PlayfairDisplaySC-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=12221102">
+<script>try{const t=localStorage.getItem('gr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../assets/site.js?v=12221102"></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<button class="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="All pages"><i></i><i></i><i></i></button>
+<a class="brand" href="../index.html"><b>Gotham</b> <em>Reborn</em></a>
+<nav aria-label="Main"><a href="../guides/first-resource.html" aria-current=true>Guides</a><a href="../server/index.html">Server API</a><a href="../client/index.html">Client API</a><a href="../examples/index.html">Examples</a><a href="../whats-new.html">What&#x27;s new</a></nav>
+<button class="find" type="button"><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme" type="button" aria-label="Switch between night and paper" title="Night or paper"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.4v15.2a7.6 7.6 0 0 1 0-15.2Z"/></svg></button>
+</header>
+<nav class="side" id="side" aria-label="All pages"><details open><summary>Start</summary><ul><li><a href="../guides/first-resource.html">Your first resource</a></li><li><a href="../guides/how-it-works.html">How scripting works</a></li><li><a href="../guides/server.html">Running a server</a></li><li><a href="../guides/fivem.html">Coming from FiveM</a></li></ul></details><details open><summary>Write scripts</summary><ul><li><a href="../guides/resources.html">Resources and the manifest</a></li><li><a href="../guides/commands.html">Commands and permissions</a></li><li><a href="../guides/events.html">Events and exports</a></li><li><a href="../guides/saving.html">Saving things</a></li><li><a href="../guides/player-game.html">The player&#x27;s game</a></li><li><a href="../guides/world.html">Things everybody sees</a></li><li><a href="../guides/web-pages.html">Web pages (NUI)</a></li><li><a href="../guides/page-kit.html" aria-current=page>The page kit</a></li><li><a href="../guides/safety.html">Never trust the player&#x27;s PC</a></li><li><a href="../guides/testing.html">Testing and finding errors</a></li></ul></details><details><summary>Server API</summary><ul><li><a href="../server/index.html">Overview</a></li><li><a href="../server/players.html">Players</a></li><li><a href="../server/money.html">Money</a></li><li><a href="../server/job-and-police.html">Job and police</a></li><li><a href="../server/saved-data.html">Saved data</a></li><li><a href="../server/chat-and-hud.html">Chat and HUD</a></li><li><a href="../server/places.html">Places</a></li><li><a href="../server/commands-and-events.html">Commands and events</a></li><li><a href="../server/web-pages.html">Web pages</a></li><li><a href="../server/time-and-threads.html">Time and threads</a></li><li><a href="../server/server.html">Server</a></li><li><a href="../server/own-database.html">Own database</a></li><li><a href="../server/permissions.html">Permissions</a></li><li><a href="../server/crews-and-turf.html">Crews and turf</a></li><li><a href="../server/events.html">Events</a></li></ul></details><details><summary>Client API</summary><ul><li><a href="../client/index.html">Overview</a></li><li><a href="../client/player.html">Player</a></li><li><a href="../client/world.html">World</a></li><li><a href="../client/camera-and-screen.html">Camera and screen</a></li><li><a href="../client/hud.html">HUD</a></li><li><a href="../client/keys.html">Keys</a></li><li><a href="../client/people-npcs.html">People (NPCs)</a></li><li><a href="../client/objects-lights-and-effects.html">Objects, lights and effects</a></li><li><a href="../client/sound.html">Sound</a></li><li><a href="../client/vehicles.html">Vehicles</a></li><li><a href="../client/events.html">Events</a></li></ul></details><details><summary>More reference</summary><ul><li><a href="../all.html">Every function A to Z</a></li><li><a href="../reference/core-resources.html">Core resources</a></li><li><a href="../looks.html">Looks and keys</a></li></ul></details><details><summary>Examples</summary><ul><li><a href="../examples/index.html">All examples</a></li><li><a href="../examples/taxi.html">Taxi</a></li><li><a href="../examples/street-vendor.html">Street vendor</a></li><li><a href="../examples/hunger.html">Hunger bar</a></li><li><a href="../examples/notice-board.html">Notice board</a></li><li><a href="../examples/safe-job.html">Crack the safe</a></li><li><a href="../examples/night-storm.html">Night storm</a></li><li><a href="../examples/my-hud.html">A HUD of your own</a></li></ul></details><details><summary>News</summary><ul><li><a href="../whats-new.html">What&#x27;s new</a></li></ul></details></nav>
+<main id="main"><header class="page-head"><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M274.174 41.604c-2.798-.01-5.576.056-8.332.195-96.67 4.85-177.38 86.93-217.842 192-40.462 105.06.914 239.97 90.336 237.48 89.42-2.5 18.09-99.6 65.486-146.12 24.345-23.9 58.852-15.48 94.207-5.64l-17.6-22.98-4.2-5.48c-1.38.06-2.79.102-4.26.09-8.24-.064-17.82-.54-25.25-7.347-13.89-12.73-14.4-31.304-14.08-47.908.32-16.605 1.12-32.375-4.05-42.587l-5.7-11.24 12.595-.37c1.046-.03 2.097-.05 3.15-.053 15.8-.073 32.304 2.776 46.914 9.03 15.584 6.67 29.254 17.44 36.154 33.053 4.18 9.46 3.665 20.116.623 29.768-.636 2.003-1.386 3.972-2.24 5.89l54.9 71.68c6.21-1.05 12.184-2.936 17.844-5.92 46.09-24.313 97.313-77.71 88.27-129.03-14.84-84.23-120.2-154.26-206.94-154.52zm60.79 39.888a34.152 39.804 15.878 0 1 17.913 7.06 34.152 39.804 15.878 0 1 4.666 54.87 34.152 39.804 15.878 0 1-48.72 9.77 34.152 39.804 15.878 0 1-4.665-54.87 34.152 39.804 15.878 0 1 30.805-16.83zm-119.85 4.467a39.307 30.27 71.565 0 1 34.603 35.56 39.307 30.27 71.565 0 1-23.213 41.31 39.307 30.27 71.565 0 1-37.678-35.47 39.307 30.27 71.565 0 1 23.213-41.31 39.307 30.27 71.565 0 1 3.07-.1zm-88.33 79.58a35.75 31.637 35.137 0 1 38.16 33.05 35.75 31.637 35.137 0 1-30.266 33.05 35.75 31.637 35.137 0 1-38.164-33.05 35.75 31.637 35.137 0 1 30.27-33.06zM421.256 170a34.25 40.436 25.644 0 1 20.41 9.578 34.25 40.436 25.644 0 1-2.914 55.51 34.25 40.436 25.644 0 1-50.107 3.966 34.25 40.436 25.644 0 1 2.916-55.51A34.25 40.436 25.644 0 1 421.26 170zm-174.152 27.95c2.982 12.774 1.784 26.197 1.548 38.275-.31 15.893.734 28.32 8.89 35.797 1.19 1.09 8.018 3.092 14.556 3.143 3.268.026 6.44-.22 8.718-.535 1.063-.146 1.874-.306 2.383-.425l13.02-9.362.02-.014c4.46-3.17 8.72-9.37 10.85-16.13 2.13-6.76 2.07-13.81 0-18.49-4.83-10.93-14.84-19.26-27.82-24.81-9.73-4.17-21-6.65-32.17-7.45zm67.455 83.808l-14.37 11L438.97 473.97l14.36-10.998-138.773-181.21zm-200.35 60.16a48.74 40.895 69.57 0 1 46.46 47.85 48.74 40.895 69.57 0 1-36.85 47.852 48.74 40.895 69.57 0 1-46.46-47.852 48.74 40.895 69.57 0 1 36.85-47.85z"/></svg><h1>The page kit</h1><p>Paper, leather, brass, icons, sounds and controls, so your page looks like the rest of Gotham.</p></header><div class="prose"><p>The resource <code>gotham_ui</code> holds fonts, textures, icons, sounds, <code>kit.css</code> and a small script, <code>kit.js</code>.</p>
+<h2 id="do-i-need-a-page-at-all">Do I need a page at all?</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a list to choose from, a line of text, yes or no, a progress bar, a marker</td>
+<td>the functions <a class="ref" href="../client/hud.html#ShowMenu"><code>ShowMenu</code></a>, <a class="ref" href="../client/hud.html#ShowInput"><code>ShowInput</code></a>, <a class="ref" href="../client/hud.html#ShowConfirm"><code>ShowConfirm</code></a>, <a class="ref" href="../client/hud.html#ShowProgress"><code>ShowProgress</code></a>, <a class="ref" href="../client/hud.html#AddMarker"><code>AddMarker</code></a>. One line of Lua</td>
+</tr>
+<tr>
+<td>who is online</td>
+<td>the ready page <code>scoreboard</code> in <code>gotham_ui</code></td>
+</tr>
+<tr>
+<td>a talk with a character, with answers to choose</td>
+<td>the ready page <code>dialogue</code></td>
+</tr>
+<tr>
+<td>a shop</td>
+<td>copy the example <code>web_shop</code></td>
+</tr>
+<tr>
+<td>anything else: a garage, a phone app, a map</td>
+<td>your own page with the kit</td>
+</tr>
+</tbody>
+</table></div>
+<p>To see every part, open <code>resources/[core]/gotham_ui/ui/demo.html</code> in your browser.</p>
+<h2 id="start">Start</h2>
+<p>Copy the folder <code>gotham_ui/ui</code> into your resource as <code>ui/kit</code>, and list it:</p>
+<figure class="code titled"><figcaption>batmanifest.lua</figcaption><button class="copy" type="button">Copy</button><pre tabindex="0"><code>server_script <i class="s">'</i><i class="s">server.lua</i><i class="s">'</i>
+ui_page <i class="s">'</i><i class="s">ui/index.html</i><i class="s">'</i>
+files { <i class="s">'</i><i class="s">ui/*.js</i><i class="s">'</i>, <i class="s">'</i><i class="s">ui/kit/*.css</i><i class="s">'</i>, <i class="s">'</i><i class="s">ui/kit/*.js</i><i class="s">'</i>, <i class="s">'</i><i class="s">ui/kit/fonts/*.ttf</i><i class="s">'</i>, <i class="s">'</i><i class="s">ui/kit/textures/*.jpg</i><i class="s">'</i>, <i class="s">'</i><i class="s">ui/kit/sounds/*.wav</i><i class="s">'</i> }</code></pre></figure>
+<figure class="code titled"><figcaption>ui/index.html</figcaption><button class="copy" type="button">Copy</button><pre tabindex="0"><code><i class="c">&lt;!DOCTYPE html&gt;</i>
+&lt;<i class="k">html</i> <i class="g">lang</i>=<i class="s">"en"</i>&gt;&lt;<i class="k">head</i>&gt;&lt;<i class="k">meta</i> <i class="g">charset</i>=<i class="s">"utf-8"</i>&gt;&lt;<i class="k">title</i>&gt;Garage&lt;/<i class="k">title</i>&gt;&lt;<i class="k">link</i> <i class="g">rel</i>=<i class="s">"stylesheet"</i> <i class="g">href</i>=<i class="s">"kit/kit.css"</i>&gt;&lt;/<i class="k">head</i>&gt;
+&lt;<i class="k">body</i>&gt;
+&lt;<i class="k">section</i> <i class="g">id</i>=<i class="s">"garage"</i> <i class="g">class</i>=<i class="s">"g-screen g-at-right g-dim"</i> <i class="g">hidden</i>&gt;
+  &lt;<i class="k">div</i> <i class="g">class</i>=<i class="s">"g-sheet g-paper"</i>&gt;
+    &lt;<i class="k">header</i> <i class="g">class</i>=<i class="s">"g-head"</i>&gt;&lt;<i class="k">h1</i> <i class="g">class</i>=<i class="s">"g-title"</i>&gt;Harbour garage&lt;/<i class="k">h1</i>&gt;&lt;<i class="k">p</i> <i class="g">class</i>=<i class="s">"g-type g-soft"</i>&gt;Keys on the hook, no names.&lt;/<i class="k">p</i>&gt;&lt;/<i class="k">header</i>&gt;
+    &lt;<i class="k">hr</i> <i class="g">class</i>=<i class="s">"g-rule"</i>&gt;
+    &lt;<i class="k">div</i> <i class="g">class</i>=<i class="s">"g-scroll"</i>&gt;&lt;<i class="k">ul</i> <i class="g">class</i>=<i class="s">"g-list"</i> <i class="g">id</i>=<i class="s">"cars"</i>&gt;&lt;/<i class="k">ul</i>&gt;&lt;/<i class="k">div</i>&gt;
+    &lt;<i class="k">footer</i> <i class="g">class</i>=<i class="s">"g-foot"</i>&gt;&lt;<i class="k">button</i> <i class="g">class</i>=<i class="s">"g-btn"</i> <i class="g">data-close</i>&gt;Leave&lt;/<i class="k">button</i>&gt;&lt;<i class="k">button</i> <i class="g">class</i>=<i class="s">"g-btn g-primary"</i> <i class="g">id</i>=<i class="s">"take"</i>&gt;Take it out&lt;/<i class="k">button</i>&gt;&lt;/<i class="k">footer</i>&gt;
+  &lt;/<i class="k">div</i>&gt;
+&lt;/<i class="k">section</i>&gt;
+&lt;<i class="k">script</i> <i class="g">src</i>=<i class="s">"kit/kit.js"</i>&gt;&lt;/<i class="k">script</i>&gt;
+&lt;<i class="k">script</i> <i class="g">src</i>=<i class="s">"app.js"</i>&gt;&lt;/<i class="k">script</i>&gt;
+&lt;/<i class="k">body</i>&gt;&lt;/<i class="k">html</i>&gt;</code></pre></figure>
+<figure class="code titled"><figcaption>ui/app.js</figcaption><button class="copy" type="button">Copy</button><pre tabindex="0"><code><i class="k">const</i> { on, open, ask, el, icon, toast } = Gotham;
+on(<i class="s">'open'</i>, d =&gt; {                                   <i class="c">// SendNUIMessage(id, {action = 'open', cars = {...}})</i>
+  document.getElementById(<i class="s">'cars'</i>).replaceChildren(
+    ...d.cars.map(c =&gt; el(<i class="s">'li'</i>, {}, icon(<i class="s">'key'</i>), el(<i class="s">'span'</i>, { <i class="k">class</i>: <i class="s">'g-name'</i> }, c.name))));
+  open(<i class="s">'garage'</i>);
+});
+document.getElementById(<i class="s">'take'</i>).addEventListener(<i class="s">'click'</i>, <i class="k">async</i> () =&gt; {
+  <i class="k">const</i> answer = <i class="k">await</i> ask(<i class="s">'take'</i>, { car: <i class="n">1</i> });     <i class="c">// RegisterNUICallback('take', ...)</i>
+  toast(answer.text);
+});</code></pre></figure>
+<p>Every script that opens a page needs the callback that ends it:</p>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><a class="f" href="../server/web-pages.html#RegisterNUICallback">RegisterNUICallback</a>(<i class="s">'</i><i class="s">close</i><i class="s">'</i>, <i class="k">function</i>(id, _, cb)
+    <a class="f" href="../server/web-pages.html#SetNuiFocus">SetNuiFocus</a>(id, <i class="n">false</i>, <i class="n">false</i>)
+    cb({})
+<i class="k">end</i>)</code></pre></figure>
+<h2 id="gotham-in-the-page"><code>Gotham</code> in the page</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on(action, fn)</code></td>
+<td>runs <code>fn(data)</code> for <a class="ref" href="../server/web-pages.html#SendNUIMessage"><code>SendNUIMessage(id, {action = action, ...})</code></a></td>
+</tr>
+<tr>
+<td><code>ask(name, data)</code></td>
+<td>calls <a class="ref" href="../server/web-pages.html#RegisterNUICallback"><code>RegisterNUICallback(name, ...)</code></a> and gives the answer</td>
+</tr>
+<tr>
+<td><code>open(id, {close, sound, onback, onclose})</code></td>
+<td>shows the <code>&lt;section class="g-screen"&gt;</code> with that id</td>
+</tr>
+<tr>
+<td><code>close(tell)</code></td>
+<td>closes it and calls the callback <code>close</code>. ESC, controller B and buttons with <code>data-close</code> do this</td>
+</tr>
+<tr>
+<td><code>await confirm({title, text, yes, no, danger})</code></td>
+<td><code>true</code> or <code>false</code></td>
+</tr>
+<tr>
+<td><code>toast(text, {icon, tone, seconds, sound})</code></td>
+<td>a telegram at the top. <code>tone</code> is <code>'good'</code> or <code>'warn'</code></td>
+</tr>
+<tr>
+<td><code>el(tag, {class, onclick}, ...children)</code></td>
+<td>makes an element. Texts are always texts, so a player's name can't become HTML</td>
+</tr>
+<tr>
+<td><code>icon(name)</code>, <code>money(n)</code>, <code>sound(name)</code></td>
+<td>an icon, <code>$1,250</code>, a sound</td>
+</tr>
+<tr>
+<td><code>setup({volume, mute, largeText, lessMotion})</code></td>
+<td>a player's choices</td>
+</tr>
+<tr>
+<td><code>inGame</code>, <code>fakes</code>, <code>deliver(data)</code></td>
+<td>for trying a page in a normal browser</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keyboard and controller work by themselves, as long as everything that can be chosen is a <code>&lt;button&gt;</code> or has <code>tabindex="0"</code>.</p>
+<h2 id="parts">Parts</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position</td>
+<td><code>g-screen</code> with <code>g-at-left</code>, <code>g-at-right</code>, <code>g-at-top</code>, <code>g-at-bottom</code>, or nothing for the middle. <code>g-dim</code> darkens the game</td>
+</tr>
+<tr>
+<td>Ground</td>
+<td><code>g-sheet g-paper</code> for documents and shops, <code>g-sheet g-leather</code> for talks</td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>g-title</code>, <code>g-heading</code>, <code>g-label</code>, <code>g-type</code>, <code>g-soft</code>, <code>g-good</code>, <code>g-warn</code></td>
+</tr>
+<tr>
+<td>Sheet</td>
+<td><code>g-head</code>, <code>g-rule</code>, <code>g-scroll</code>, <code>g-foot</code>, <code>g-strip</code>, <code>g-stamp</code>, <code>g-row</code>, <code>g-stack</code>, <code>g-grid</code></td>
+</tr>
+<tr>
+<td>Buttons</td>
+<td><code>g-btn</code>, <code>g-primary</code> (one for each screen), <code>g-small</code>, <code>g-danger</code></td>
+</tr>
+<tr>
+<td>Forms</td>
+<td><code>g-field</code>, <code>g-input</code>, <code>g-select</code>, <code>g-slider</code>, <code>g-check</code>, <code>g-toggle</code></td>
+</tr>
+<tr>
+<td>Lists</td>
+<td><code>g-list</code>, <code>g-name</code>, <code>g-about</code>, <code>g-price</code>, <code>g-badge</code>, <code>g-tag</code>, <code>g-card</code>, <code>g-table</code>, <code>g-empty</code></td>
+</tr>
+<tr>
+<td>Progress</td>
+<td><code>&lt;div class="g-meter" style="--v:.7"&gt;</code></td>
+</tr>
+<tr>
+<td>Key hints</td>
+<td><code>&lt;div class="g-hints" data-hints="accept:Buy, back:Leave"&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Colours and sizes are variables: <code>var(--blood)</code>, <code>calc(20 * var(--u))</code>. <code>--u</code> is one pixel at 1080p, so a page fits 720p and 4K.</p>
+<p>Keep the file <code>CREDITS.md</code> with the kit. The icon licence asks for it.</p></div><nav class="pn" aria-label="Next and previous guide"><a href="../guides/web-pages.html"><small>Before</small>Web pages (NUI)</a><a href="../guides/safety.html"><small>Next</small>Never trust the player&#x27;s PC</a></nav></main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#do-i-need-a-page-at-all">Do I need a page at all?</a></li><li><a href="#start">Start</a></li><li><a href="#gotham-in-the-page">Gotham in the page</a></li><li><a href="#parts">Parts</a></li></ul></aside>
+<footer class="foot"><div>
+<p><b>Gotham Reborn</b> docs for server owners. Made from the server's own function list, last built 22 December 2026, 11:02 AM Sydney time.</p>
+<p>The mod is not released yet. A fan project, not affiliated with or endorsed by Warner Bros. Games, Rocksteady Studios or DC. <a href="../credits.html">Credits and licences</a></p>
+</div></footer>
+<dialog class="search" aria-label="Search"><form method="dialog"><label><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z"/></svg><input id="q" type="search" placeholder="Function, event or topic" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="hits"></label><button aria-label="Close">Esc</button></form><ul id="hits"></ul></dialog>
+</body></html>
