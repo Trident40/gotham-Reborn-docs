@@ -2235,7 +2235,7 @@ function SetHudPoint(id, name, coords, range) end
 function CreateWorldZone(coords, radius, height) end
 
 ---A person keeps that close to a player (2 metres if you don't say), walks or runs behind them in straight lines, and is put next to them when left far behind. For bodyguards, hostages and guides. MoveEntityTo, SetEntityRoute and StopEntity end it.
----@param entity any
+---@param entity integer
 ---@param id integer|integer[]
 ---@param metres any
 ---@return boolean # boolean
@@ -2245,13 +2245,13 @@ function FollowPlayer(entity, id, metres) end
 ---@param coords vector3
 ---@param damage any
 ---@param radius? number
----@param bucket any
+---@param bucket integer
 ---@return boolean # boolean
 function CreateWorldExplosion(coords, damage, radius, bucket) end
 
 ---Lightning strikes a place, for everybody within 500 metres.
 ---@param coords vector3
----@param bucket any
+---@param bucket integer
 ---@return boolean # boolean
 function CreateWorldLightning(coords, bucket) end
 
@@ -2259,14 +2259,14 @@ function CreateWorldLightning(coords, bucket) end
 ---@param event string
 ---@param coords vector3
 ---@param metres any
----@param bucket any
+---@param bucket integer
 ---@return boolean # boolean
 function PlayWorldSound(event, coords, metres, bucket) end
 
 ---The players within that distance, nearest first. Without a bucket those of all buckets.
 ---@param coords vector3
 ---@param metres any
----@param bucket any
+---@param bucket integer
 ---@return integer[] # list of ids
 function GetPlayersNear(coords, metres, bucket) end
 

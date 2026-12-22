@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 11:56 AM Sydney time",
+ "built": "22 December 2026, 11:58 AM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -508,7 +508,7 @@
     {
      "name": "bucket",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -2499,7 +2499,7 @@
     {
      "name": "entity",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     },
     {
@@ -3522,7 +3522,7 @@
     {
      "name": "bucket",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -3546,7 +3546,7 @@
     {
      "name": "bucket",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
@@ -3582,7 +3582,7 @@
     {
      "name": "bucket",
      "optional": false,
-     "type": "any",
+     "type": "integer",
      "note": ""
     }
    ],
