@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 12:08 PM Sydney time",
+ "built": "22 December 2026, 12:13 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -3043,429 +3043,6 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#GetEntityOwner"
   },
   {
-   "name": "SetCreatorRules",
-   "side": "server",
-   "category": "Character creator",
-   "description": "Decides what the character creator asks and offers, all in one table: title, intro, fields, labels, steps, birthYears, height, backstory, faces, maxCharacters, crews, districts, trades. What you leave out stays as it is without scripts. The server enforces the rules too. They end when this resource stops. Every key is explained in [character-creator.md](character-creator.md).",
-   "parameters": [
-    {
-     "name": "rules",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "",
-   "state": null,
-   "example": "SetCreatorRules({\n    title = 'Harbour Nights',\n    fields = {height = false, backstory = 'required'},\n    birthYears = {1920, 1970},\n    districts = {'The Docks', 'Crown Hill'},\n})",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#SetCreatorRules"
-  },
-  {
-   "name": "GetCreatorRules",
-   "side": "server",
-   "category": "Character creator",
-   "description": "The rules in force right now, in the form SetCreatorRules takes, with everything filled in.",
-   "parameters": [],
-   "returns": "table",
-   "state": null,
-   "example": "print(GetCreatorRules().maxCharacters)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#GetCreatorRules"
-  },
-  {
-   "name": "ResetCreatorRules",
-   "side": "server",
-   "category": "Character creator",
-   "description": "Back to the creator the server has without scripts.",
-   "parameters": [],
-   "returns": "",
-   "state": null,
-   "example": "ResetCreatorRules()",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#ResetCreatorRules"
-  },
-  {
-   "name": "GetLooks",
-   "side": "server",
-   "category": "Character creator",
-   "description": "Every look there is: {look, group, players, face}. players: whether normal players may wear it on this server. face: whether its head can be used for other looks.",
-   "parameters": [],
-   "returns": "list of looks",
-   "state": null,
-   "example": "for _, l in ipairs(GetLooks()) do\n    if l.players then print(l.look, l.group) end\nend",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#GetLooks"
-  },
-  {
-   "name": "SetCreatorPage",
-   "side": "server",
-   "category": "Character creator",
-   "description": "true: after signing in, players see this resource's web page (ui_page) instead of our character list and creator. Fill it in the event characterSelect. Our own screens come back by themselves for a player whose game can't show the page, and for everybody when this resource stops. Signing in is never part of the page.",
-   "parameters": [
-    {
-     "name": "on",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "",
-   "state": null,
-   "example": "SetCreatorPage(true)\nAddEventHandler('characterSelect', function(id)\n    SendNUIMessage(id, {characters = GetPlayerCharacters(id), rules = GetCreatorRules()})\n    SetNuiFocus(id, true, true)\nend)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#SetCreatorPage"
-  },
-  {
-   "name": "GetPlayerCharacters",
-   "side": "server",
-   "category": "Character creator",
-   "description": "The characters of a player who has signed in but is not in the city yet. Each one: {character, first, last, birth = {year, month, day}, height, hometown, backstory, district, districtName, trade, tradeName, look, head, cash, bank, job, created, lastPlayed}. nil for anybody else.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    }
-   ],
-   "returns": "list of characters",
-   "state": null,
-   "example": "for _, c in ipairs(GetPlayerCharacters(id) or {}) do print(c.character, c.first, c.last) end",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#GetPlayerCharacters"
-  },
-  {
-   "name": "GetPlayerCharacterInfo",
-   "side": "server",
-   "category": "Character creator",
-   "description": "The same for the character a player is in the city with: birth, height, hometown, backstory, district, trade. cash, bank and job are those from the moment they came in; use GetPlayerMoney and GetPlayerJob. nil for guests.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    }
-   ],
-   "returns": "character",
-   "state": null,
-   "example": "local who = GetPlayerCharacterInfo(id)\nif who then NotifyPlayer(id, ('%s from %s'):format(who.first, who.hometown or 'nowhere')) end",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#GetPlayerCharacterInfo"
-  },
-  {
-   "name": "CreateCharacter",
-   "side": "server",
-   "category": "Character creator",
-   "description": "Makes a character for a player who is at the character screen, by the same rules as the creator. character: {first, last, birth = '1950-12-31' or {year, month, day}, height, hometown, backstory, district, trade, look, head}, with the keys of the district and the trade. Gives the character's number, or nil and the reason. Waits for the database.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "character",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "number, reason",
-   "state": null,
-   "example": "local number, why = CreateCharacter(id, {first = 'Eddie', last = 'Doyle', birth = '1950-12-31', look = 'rioter1'})\nif not number then print(why) end",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#CreateCharacter"
-  },
-  {
-   "name": "SelectCharacter",
-   "side": "server",
-   "category": "Character creator",
-   "description": "Sends a player from the character screen into the city as one of their own characters. The page is closed. Waits for the database.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "character",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "boolean, reason",
-   "state": null,
-   "example": "local ok, why = SelectCharacter(id, character)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#SelectCharacter"
-  },
-  {
-   "name": "DeleteCharacter",
-   "side": "server",
-   "category": "Character creator",
-   "description": "Deletes one of the player's own characters, for good as far as the player can tell; the row stays in the database. Only while they are at the character screen. Waits for the database.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "character",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "boolean, reason",
-   "state": null,
-   "example": "local ok, why = DeleteCharacter(id, character)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#DeleteCharacter"
-  },
-  {
-   "name": "SetCharacterLook",
-   "side": "server",
-   "category": "Character creator",
-   "description": "Changes the saved look of one of the player's own characters, by the rules of the creator. Only while they are at the character screen; SetPlayerLook is for players in the city. Waits for the database.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "character",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    },
-    {
-     "name": "look",
-     "optional": false,
-     "type": "string",
-     "note": ""
-    },
-    {
-     "name": "head",
-     "optional": true,
-     "type": "string",
-     "note": ""
-    }
-   ],
-   "returns": "boolean, reason",
-   "state": null,
-   "example": "SetCharacterLook(id, character, 'militia1')",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#SetCharacterLook"
-  },
-  {
-   "name": "PreviewLook",
-   "side": "server",
-   "category": "Character creator",
-   "description": "Shows a look on the player's body while your page is up instead of the creator. Nothing is saved.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "look",
-     "optional": false,
-     "type": "string",
-     "note": ""
-    },
-    {
-     "name": "head",
-     "optional": true,
-     "type": "string",
-     "note": ""
-    }
-   ],
-   "returns": "boolean, reason",
-   "state": null,
-   "example": "RegisterNUICallback('preview', function(id, data, cb)\n    cb({ok = type(data) == 'table' and type(data.look) == 'string' and PreviewLook(id, data.look)})\nend)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#PreviewLook"
-  },
-  {
-   "name": "SetHudPart",
-   "side": "server",
-   "category": "The players' HUD",
-   "description": "Hides, moves, resizes or fades one part of our HUD: status, wanted, compass, names, waypoint, notifications, title, phone, chat, voice, speakers or turf. x and y move it, in screen heights (0.1 = a tenth). What you leave out stays. id -1 = everyone, also those who join later. Guide: custom-hud.md.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "part",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    },
-    {
-     "name": "_visible__x__y__scale__opacity_",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "",
-   "state": null,
-   "example": "SetHudPart(-1, 'compass', {y = 0.88, scale = 0.8})      -- at the bottom, and smaller",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudPart"
-  },
-  {
-   "name": "HideHudParts",
-   "side": "server",
-   "category": "The players' HUD",
-   "description": "Hides several parts: a list of names, or \"all\". Hidden phone: /phone raises the event hudPhone(id) instead, so you can open your own.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "parts",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "",
-   "state": null,
-   "example": "HideHudParts(-1, {'status', 'wanted'})                  -- for everybody",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#HideHudParts"
-  },
-  {
-   "name": "ResetHud",
-   "side": "server",
-   "category": "The players' HUD",
-   "description": "Takes back what this resource did to our HUD; parts may be left out for all. Happens by itself when the resource stops.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "parts",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "",
-   "state": null,
-   "example": "ResetHud(id)",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#ResetHud"
-  },
-  {
-   "name": "GetHudParts",
-   "side": "server",
-   "category": "The players' HUD",
-   "description": "Every part as {name, about, visible, x, y, scale, opacity}, as all resources together left it for this player. Without an id: as built.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    }
-   ],
-   "returns": "list of parts",
-   "state": null,
-   "example": "for _, part in ipairs(GetHudParts(id)) do print(part.name, part.visible) end",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#GetHudParts"
-  },
-  {
-   "name": "SetHudStatus",
-   "side": "server",
-   "category": "The players' HUD",
-   "description": "Writes on our plate in the top right corner whatever your server is about: big = the large text (\"$415\", \"82 HP\"), side = beside it, line = under it, icon = a name from ui-kit.md, stars = 0 to 5 under the plate. All of it optional; each call replaces the one before. Without a table: no plate. Nobody has one until a script sets it. id -1 = everyone, also those who join later.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "_big__side__line__icon__stars_",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "",
-   "state": null,
-   "example": "SetHudStatus(id, {big = FormatMoney(GetPlayerMoney(id, 'cash')), line = GetPlayerJob(id), icon = 'cash'})\nSetHudStatus(id)                                -- no plate",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudStatus"
-  },
-  {
-   "name": "SetHudFeed",
-   "side": "server",
-   "category": "The players' HUD",
-   "description": "Sends live values to this resource's page as window messages {type = \"hud\", cash, coords, players, ...}, straight from the player's game. on = true, false, or {rate = 1 to 30 a second, groups = {\"money\", \"character\", \"position\", \"voice\", \"players\", \"waypoint\", \"turf\"}}.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "on",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "",
-   "state": null,
-   "example": "SetHudFeed(-1, {rate = 20, groups = {'money', 'position'}})",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudFeed"
-  },
-  {
-   "name": "SetHudPoint",
-   "side": "server",
-   "category": "The players' HUD",
-   "description": "The page also gets where this place is on the player's screen, as points[name], to hang something there. range in metres, left out = from anywhere; no coords = take it away. Needs SetHudFeed.",
-   "parameters": [
-    {
-     "name": "id",
-     "optional": false,
-     "type": "integer|integer[]",
-     "note": ""
-    },
-    {
-     "name": "name",
-     "optional": false,
-     "type": "string",
-     "note": ""
-    },
-    {
-     "name": "coords",
-     "optional": false,
-     "type": "vector3",
-     "note": ""
-    },
-    {
-     "name": "range",
-     "optional": false,
-     "type": "any",
-     "note": ""
-    }
-   ],
-   "returns": "",
-   "state": null,
-   "example": "SetHudPoint(-1, 'till', vector3(120, -40, 3), 15)       -- the page learns where it is on the screen",
-   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudPoint"
-  },
-  {
    "name": "SetCityRain",
    "side": "server",
    "category": "City",
@@ -4607,7 +4184,7 @@
    "name": "RegisterWeapon",
    "side": "server",
    "category": "Weapons",
-   "description": "Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', the only gun the game always has loaded, or the path of a loaded SkeletalMesh), scale (1). It stays when the resource stops.",
+   "description": "Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', 'pistol', 'shotgun', 'sniper', or 'Package:Path.Of.Mesh'; experimental, a game that can't load it shows the rifle), scale (1), offset ({0, 0, 0}, moves the model in the hand: metres along the barrel, sideways, up), animations (true; false = the player's own character does not aim and reload with the thugs' movements, experimental). It stays when the resource stops.",
    "parameters": [
     {
      "name": "name",
@@ -4649,7 +4226,7 @@
    "name": "GetWeapons",
    "side": "server",
    "category": "Weapons",
-   "description": "Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale}.",
+   "description": "Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale, offset, animations}.",
    "parameters": [],
    "returns": "list of weapons",
    "state": null,
@@ -4963,6 +4540,24 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#IsPlayerAiming"
   },
   {
+   "name": "GetPlayerShotStats",
+   "side": "server",
+   "category": "Weapons",
+   "description": "What the server counted since they joined: {shots, hits, headshots, walls, disputed, refused}. walls = hits other players' games saw a wall in front of; disputed = only the one who was hit says so; refused = shots that could not be true. For staff to judge, not proof. nil if the player has left.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "table",
+   "state": null,
+   "example": "local s = GetPlayerShotStats(id)\nif s then print(('%d shots, %d hits, %d through walls'):format(s.shots, s.hits, s.walls)) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/weapons.html#GetPlayerShotStats"
+  },
+  {
    "name": "PerformHttpRequest",
    "side": "server",
    "category": "Web requests",
@@ -5123,6 +4718,429 @@
    "state": null,
    "example": "SetPlayerRoutingBucket(id, GetEntityRoutingBucket(guard) or 0)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/buckets.html#GetEntityRoutingBucket"
+  },
+  {
+   "name": "SetCreatorRules",
+   "side": "server",
+   "category": "Character creator",
+   "description": "Decides what the character creator asks and offers, all in one table: title, intro, fields, labels, steps, birthYears, height, backstory, faces, maxCharacters, crews, districts, trades. What you leave out stays as it is without scripts. The server enforces the rules too. They end when this resource stops. Every key is explained in [character-creator.md](character-creator.md).",
+   "parameters": [
+    {
+     "name": "rules",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetCreatorRules({\n    title = 'Harbour Nights',\n    fields = {height = false, backstory = 'required'},\n    birthYears = {1920, 1970},\n    districts = {'The Docks', 'Crown Hill'},\n})",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#SetCreatorRules"
+  },
+  {
+   "name": "GetCreatorRules",
+   "side": "server",
+   "category": "Character creator",
+   "description": "The rules in force right now, in the form SetCreatorRules takes, with everything filled in.",
+   "parameters": [],
+   "returns": "table",
+   "state": null,
+   "example": "print(GetCreatorRules().maxCharacters)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#GetCreatorRules"
+  },
+  {
+   "name": "ResetCreatorRules",
+   "side": "server",
+   "category": "Character creator",
+   "description": "Back to the creator the server has without scripts.",
+   "parameters": [],
+   "returns": "",
+   "state": null,
+   "example": "ResetCreatorRules()",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#ResetCreatorRules"
+  },
+  {
+   "name": "GetLooks",
+   "side": "server",
+   "category": "Character creator",
+   "description": "Every look there is: {look, group, players, face}. players: whether normal players may wear it on this server. face: whether its head can be used for other looks.",
+   "parameters": [],
+   "returns": "list of looks",
+   "state": null,
+   "example": "for _, l in ipairs(GetLooks()) do\n    if l.players then print(l.look, l.group) end\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#GetLooks"
+  },
+  {
+   "name": "SetCreatorPage",
+   "side": "server",
+   "category": "Character creator",
+   "description": "true: after signing in, players see this resource's web page (ui_page) instead of our character list and creator. Fill it in the event characterSelect. Our own screens come back by themselves for a player whose game can't show the page, and for everybody when this resource stops. Signing in is never part of the page.",
+   "parameters": [
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetCreatorPage(true)\nAddEventHandler('characterSelect', function(id)\n    SendNUIMessage(id, {characters = GetPlayerCharacters(id), rules = GetCreatorRules()})\n    SetNuiFocus(id, true, true)\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#SetCreatorPage"
+  },
+  {
+   "name": "GetPlayerCharacters",
+   "side": "server",
+   "category": "Character creator",
+   "description": "The characters of a player who has signed in but is not in the city yet. Each one: {character, first, last, birth = {year, month, day}, height, hometown, backstory, district, districtName, trade, tradeName, look, head, cash, bank, job, created, lastPlayed}. nil for anybody else.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "list of characters",
+   "state": null,
+   "example": "for _, c in ipairs(GetPlayerCharacters(id) or {}) do print(c.character, c.first, c.last) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#GetPlayerCharacters"
+  },
+  {
+   "name": "GetPlayerCharacterInfo",
+   "side": "server",
+   "category": "Character creator",
+   "description": "The same for the character a player is in the city with: birth, height, hometown, backstory, district, trade. cash, bank and job are those from the moment they came in; use GetPlayerMoney and GetPlayerJob. nil for guests.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "character",
+   "state": null,
+   "example": "local who = GetPlayerCharacterInfo(id)\nif who then NotifyPlayer(id, ('%s from %s'):format(who.first, who.hometown or 'nowhere')) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#GetPlayerCharacterInfo"
+  },
+  {
+   "name": "CreateCharacter",
+   "side": "server",
+   "category": "Character creator",
+   "description": "Makes a character for a player who is at the character screen, by the same rules as the creator. character: {first, last, birth = '1950-12-31' or {year, month, day}, height, hometown, backstory, district, trade, look, head}, with the keys of the district and the trade. Gives the character's number, or nil and the reason. Waits for the database.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "character",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number, reason",
+   "state": null,
+   "example": "local number, why = CreateCharacter(id, {first = 'Eddie', last = 'Doyle', birth = '1950-12-31', look = 'rioter1'})\nif not number then print(why) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#CreateCharacter"
+  },
+  {
+   "name": "SelectCharacter",
+   "side": "server",
+   "category": "Character creator",
+   "description": "Sends a player from the character screen into the city as one of their own characters. The page is closed. Waits for the database.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "character",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean, reason",
+   "state": null,
+   "example": "local ok, why = SelectCharacter(id, character)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#SelectCharacter"
+  },
+  {
+   "name": "DeleteCharacter",
+   "side": "server",
+   "category": "Character creator",
+   "description": "Deletes one of the player's own characters, for good as far as the player can tell; the row stays in the database. Only while they are at the character screen. Waits for the database.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "character",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean, reason",
+   "state": null,
+   "example": "local ok, why = DeleteCharacter(id, character)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#DeleteCharacter"
+  },
+  {
+   "name": "SetCharacterLook",
+   "side": "server",
+   "category": "Character creator",
+   "description": "Changes the saved look of one of the player's own characters, by the rules of the creator. Only while they are at the character screen; SetPlayerLook is for players in the city. Waits for the database.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "character",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "look",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "head",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean, reason",
+   "state": null,
+   "example": "SetCharacterLook(id, character, 'militia1')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#SetCharacterLook"
+  },
+  {
+   "name": "PreviewLook",
+   "side": "server",
+   "category": "Character creator",
+   "description": "Shows a look on the player's body while your page is up instead of the creator. Nothing is saved.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "look",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "head",
+     "optional": true,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean, reason",
+   "state": null,
+   "example": "RegisterNUICallback('preview', function(id, data, cb)\n    cb({ok = type(data) == 'table' and type(data.look) == 'string' and PreviewLook(id, data.look)})\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/character-creator.html#PreviewLook"
+  },
+  {
+   "name": "SetHudPart",
+   "side": "server",
+   "category": "The players' HUD",
+   "description": "Hides, moves, resizes or fades one part of our HUD: status, wanted, compass, names, waypoint, notifications, title, phone, chat, voice, speakers or turf. x and y move it, in screen heights (0.1 = a tenth). What you leave out stays. id -1 = everyone, also those who join later. Guide: custom-hud.md.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "part",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "_visible__x__y__scale__opacity_",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetHudPart(-1, 'compass', {y = 0.88, scale = 0.8})      -- at the bottom, and smaller",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudPart"
+  },
+  {
+   "name": "HideHudParts",
+   "side": "server",
+   "category": "The players' HUD",
+   "description": "Hides several parts: a list of names, or \"all\". Hidden phone: /phone raises the event hudPhone(id) instead, so you can open your own.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "parts",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "HideHudParts(-1, {'status', 'wanted'})                  -- for everybody",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#HideHudParts"
+  },
+  {
+   "name": "ResetHud",
+   "side": "server",
+   "category": "The players' HUD",
+   "description": "Takes back what this resource did to our HUD; parts may be left out for all. Happens by itself when the resource stops.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "parts",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "ResetHud(id)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#ResetHud"
+  },
+  {
+   "name": "GetHudParts",
+   "side": "server",
+   "category": "The players' HUD",
+   "description": "Every part as {name, about, visible, x, y, scale, opacity}, as all resources together left it for this player. Without an id: as built.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "list of parts",
+   "state": null,
+   "example": "for _, part in ipairs(GetHudParts(id)) do print(part.name, part.visible) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#GetHudParts"
+  },
+  {
+   "name": "SetHudStatus",
+   "side": "server",
+   "category": "The players' HUD",
+   "description": "Writes on our plate in the top right corner whatever your server is about: big = the large text (\"$415\", \"82 HP\"), side = beside it, line = under it, icon = a name from ui-kit.md, stars = 0 to 5 under the plate. All of it optional; each call replaces the one before. Without a table: no plate. Nobody has one until a script sets it. id -1 = everyone, also those who join later.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "_big__side__line__icon__stars_",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetHudStatus(id, {big = FormatMoney(GetPlayerMoney(id, 'cash')), line = GetPlayerJob(id), icon = 'cash'})\nSetHudStatus(id)                                -- no plate",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudStatus"
+  },
+  {
+   "name": "SetHudFeed",
+   "side": "server",
+   "category": "The players' HUD",
+   "description": "Sends live values to this resource's page as window messages {type = \"hud\", cash, coords, players, ...}, straight from the player's game. on = true, false, or {rate = 1 to 30 a second, groups = {\"money\", \"character\", \"position\", \"voice\", \"players\", \"waypoint\", \"turf\"}}.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetHudFeed(-1, {rate = 20, groups = {'money', 'position'}})",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudFeed"
+  },
+  {
+   "name": "SetHudPoint",
+   "side": "server",
+   "category": "The players' HUD",
+   "description": "The page also gets where this place is on the player's screen, as points[name], to hang something there. range in metres, left out = from anywhere; no coords = take it away. Needs SetHudFeed.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "range",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetHudPoint(-1, 'till', vector3(120, -40, 3), 15)       -- the page learns where it is on the screen",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-players-hud.html#SetHudPoint"
   },
   {
    "name": "SetPlayerCoords",
@@ -9492,6 +9510,17 @@
    "desc": "A new magazine is in.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#weaponReloaded"
+  },
+  {
+   "name": "suspiciousShots",
+   "args": [
+    "id",
+    "what",
+    "count"
+   ],
+   "desc": "Every third doubtful shot of a player within ten minutes. what = \"wall\" (other players' games saw a wall in between) or \"impossible\" (from where they are not). A reason to look, not proof.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#suspiciousShots"
   },
   {
    "name": "playerReachedWaypoint",

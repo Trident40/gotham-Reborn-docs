@@ -971,7 +971,7 @@ function SetVehicleMaxSpeed(vehicle, kmh) end
 ---@return boolean # boolean
 function SetVehiclePower(vehicle, times) end
 
----Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', the only gun the game always has loaded, or the path of a loaded SkeletalMesh), scale (1). It stays when the resource stops.
+---Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', 'pistol', 'shotgun', 'sniper', or 'Package:Path.Of.Mesh'; experimental, a game that can't load it shows the rifle), scale (1), offset ({0, 0, 0}, moves the model in the hand: metres along the barrel, sideways, up), animations (true; false = the player's own character does not aim and reload with the thugs' movements, experimental). It stays when the resource stops.
 ---@param name string
 ---@param options table|boolean|nil
 ---@return boolean # boolean
@@ -982,7 +982,7 @@ function RegisterWeapon(name, options) end
 ---@return boolean # boolean
 function UnregisterWeapon(name) end
 
----Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale}.
+---Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale, offset, animations}.
 ---@return table[] # list of weapons
 function GetWeapons() end
 
@@ -2231,6 +2231,11 @@ function SetHudPoint(id, name, coords, range) end
 ---@param id integer|integer[]
 ---@param _big__side__line__icon__stars_ any
 function SetHudStatus(id, _big__side__line__icon__stars_) end
+
+---What the server counted since they joined: {shots, hits, headshots, walls, disputed, refused}. walls = hits other players' games saw a wall in front of; disputed = only the one who was hit says so; refused = shots that could not be true. For staff to judge, not proof. nil if the player has left.
+---@param id integer|integer[]
+---@return any # table
+function GetPlayerShotStats(id) end
 
 ---A place nobody sees: only the events entityEntered and entityLeft, worked out by the server. height is up and down from the coords, 3 metres if you don't say. Counts as a marker.
 ---@param coords vector3

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The admin panel | Gotham Reborn docs</title>
+<meta name="description" content="Run your server from a browser. Players, bans, scripts, the live console, planned restarts and backups.">
+<meta property="og:title" content="The admin panel"><meta property="og:description" content="Run your server from a browser. Players, bans, scripts, the live console, planned restarts and backups."><meta property="og:image" content="https://trident40.github.io/gotham-Reborn-docs/assets/img/card.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/PlayfairDisplaySC-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=12221213">
+<script>try{const t=localStorage.getItem('gr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../assets/site.js?v=12221213"></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<button class="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="All pages"><i></i><i></i><i></i></button>
+<a class="brand" href="../index.html"><b>Gotham</b> <em>Reborn</em></a>
+<nav aria-label="Main"><a href="../guides/first-resource.html" aria-current=true>Guides</a><a href="../server/index.html">Server API</a><a href="../client/index.html">Client API</a><a href="../examples/index.html">Examples</a><a href="../whats-new.html">What&#x27;s new</a></nav>
+<button class="find" type="button"><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme" type="button" aria-label="Switch between night and paper" title="Night or paper"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.4v15.2a7.6 7.6 0 0 1 0-15.2Z"/></svg></button>
+</header>
+<nav class="side" id="side" aria-label="All pages"><details open><summary>Start</summary><ul><li><a href="../guides/first-resource.html">Your first resource</a></li><li><a href="../guides/how-it-works.html">How scripting works</a></li><li><a href="../guides/server.html">Running a server</a></li><li><a href="../guides/admin-panel.html" aria-current=page>The admin panel</a></li><li><a href="../guides/community-servers.html">What your players see</a></li><li><a href="../guides/fivem.html">Coming from FiveM</a></li></ul></details><details open><summary>Write scripts</summary><ul><li><a href="../guides/resources.html">Resources and the manifest</a></li><li><a href="../guides/commands.html">Commands and permissions</a></li><li><a href="../guides/events.html">Events and exports</a></li><li><a href="../guides/saving.html">Saving things</a></li><li><a href="../guides/joining.html">Who may join</a></li><li><a href="../guides/web-requests.html">Web requests</a></li><li><a href="../guides/safety.html">Never trust the player&#x27;s PC</a></li><li><a href="../guides/testing.html">Testing and finding errors</a></li></ul></details><details><summary>In the city</summary><ul><li><a href="../guides/player-game.html">The player&#x27;s game</a></li><li><a href="../guides/world.html">Things everybody sees</a></li><li><a href="../guides/fights.html">Fights and abilities</a></li><li><a href="../guides/guns.html">Guns and shooting</a></li><li><a href="../guides/cars.html">Cars and trucks</a></li></ul></details><details><summary>On the screen</summary><ul><li><a href="../guides/web-pages.html">Web pages (NUI)</a></li><li><a href="../guides/custom-hud.html">Your own HUD</a></li><li><a href="../guides/page-kit.html">The page kit</a></li><li><a href="../guides/character-creator.html">The character creator</a></li></ul></details><details><summary>Server API</summary><ul><li><a href="../server/index.html">Overview</a></li><li><a href="../server/players.html">Players</a></li><li><a href="../server/money.html">Money</a></li><li><a href="../server/job-and-police.html">Job and police</a></li><li><a href="../server/saved-data.html">Saved data</a></li><li><a href="../server/chat-and-hud.html">Chat and HUD</a></li><li><a href="../server/places.html">Places</a></li><li><a href="../server/commands-and-events.html">Commands and events</a></li><li><a href="../server/web-pages.html">Web pages</a></li><li><a href="../server/the-player-s-game.html">The player&#x27;s game</a></li><li><a href="../server/time-and-threads.html">Time and threads</a></li><li><a href="../server/server.html">Server</a></li><li><a href="../server/own-database.html">Own database</a></li><li><a href="../server/permissions.html">Permissions</a></li><li><a href="../server/crews-and-turf.html">Crews and turf</a></li><li><a href="../server/shared-entities.html">Shared entities</a></li><li><a href="../server/city.html">City</a></li><li><a href="../server/vehicles.html">Vehicles</a></li><li><a href="../server/weapons.html">Weapons</a></li><li><a href="../server/web-requests.html">Web requests</a></li><li><a href="../server/buckets.html">Buckets</a></li><li><a href="../server/character-creator.html">Character creator</a></li><li><a href="../server/the-players-hud.html">The players&#x27; HUD</a></li><li><a href="../server/events.html">Events</a></li></ul></details><details><summary>Client API</summary><ul><li><a href="../client/index.html">Overview</a></li><li><a href="../client/player.html">Player</a></li><li><a href="../client/world.html">World</a></li><li><a href="../client/camera-and-screen.html">Camera and screen</a></li><li><a href="../client/hud.html">HUD</a></li><li><a href="../client/keys.html">Keys</a></li><li><a href="../client/people-npcs.html">People (NPCs)</a></li><li><a href="../client/objects-lights-and-effects.html">Objects, lights and effects</a></li><li><a href="../client/sound.html">Sound</a></li><li><a href="../client/vehicles.html">Vehicles</a></li><li><a href="../client/events.html">Events</a></li></ul></details><details><summary>More reference</summary><ul><li><a href="../all.html">Every function A to Z</a></li><li><a href="../reference/core-resources.html">Helper resources</a></li><li><a href="../looks.html">Looks and keys</a></li><li><a href="../icons.html">Icons</a></li></ul></details><details><summary>Examples</summary><ul><li><a href="../examples/index.html">All examples</a></li><li><a href="../examples/taxi.html">Taxi</a></li><li><a href="../examples/street-vendor.html">Street vendor</a></li><li><a href="../examples/hunger.html">Hunger bar</a></li><li><a href="../examples/notice-board.html">Notice board</a></li><li><a href="../examples/safe-job.html">Crack the safe</a></li><li><a href="../examples/night-storm.html">Night storm</a></li><li><a href="../examples/my-hud.html">A HUD of your own</a></li><li><a href="../examples/night-watch.html">Night watch</a></li><li><a href="../examples/shooting-range.html">Shooting range</a></li><li><a href="../examples/car-dealer.html">Car dealer</a></li></ul></details><details><summary>News</summary><ul><li><a href="../whats-new.html">What&#x27;s new</a></li></ul></details></nav>
+<main id="main"><header class="page-head"><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M356.5 16.375l-174.906 255.22 1.53 1.06 31.97 22.314 175.062-255.5L356.5 16.374zm90.063 62.22c-20.16 29.418-44.122 23.1-68.25 8.905l-48.688 72.875c21.278 16.55 36.46 35.645 18.594 61.72l42.967 29.468 28.907-42.157-14.72-9.156c-3.167 1.844-6.85 2.906-10.78 2.906-11.85 0-21.47-9.62-21.47-21.47 0-11.847 9.62-21.436 21.47-21.436s21.437 9.59 21.437 21.438c0 .195-.025.4-.03.593l15.906 9.907 17.938-26.218-37.688-23.5 11.03-17.72 14.94 9.313 10.093-16.188 24.25 15.094 17.092-24.94-43-29.436zM141.22 268.624c-.31.01-.628.023-.94.063-.827.104-1.652.284-2.53.562-3.51 1.11-7.4 4.066-10.125 7.938-2.724 3.87-4.16 8.487-4 12.125.16 3.637 1.257 6.338 5.25 9.125l76.594 53.468c3.283 2.293 5.727 2.35 9.124 1.156 3.396-1.192 7.323-4.26 10.125-8.218 2.8-3.96 4.352-8.66 4.31-12.188-.04-3.53-.89-5.787-4.374-8.22L148.03 270.97c-2.546-1.78-4.657-2.42-6.81-2.345zM84.28 312.78c-24.354.41-45.504 9.52-57.655 27.25-16.95 24.737-11.868 59.753 9.625 90.283-1.838 4.72-2.875 9.84-2.875 15.187 0 23.243 19.07 42.313 42.313 42.313 8.635 0 16.692-2.625 23.406-7.125 43.208 18.488 88.07 12.714 108.28-16.782 18.695-27.28 10.884-66.912-16.374-99.312l-63.094-44.03c-14.016-5.107-28.07-7.7-41.25-7.783-.792-.004-1.59-.012-2.375 0zm-8.593 109.126c13.143 0 23.594 10.45 23.594 23.594 0 13.143-10.45 23.625-23.593 23.625-13.142 0-23.624-10.482-23.624-23.625s10.482-23.594 23.624-23.594z"/></svg><h1>The admin panel</h1><p>Run your server from a browser. Players, bans, scripts, the live console, planned restarts and backups.</p></header><div class="prose"><aside class="note note"><p class="nt">Not released yet</p><p>There is no public download so far. This page describes the panel as it is being prepared.</p></aside>
+<p>It is part of the server, so there is nothing to install.</p>
+<h2 id="open-it-for-the-first-time">Open it for the first time</h2>
+<ol>
+<li>Start the server. Its window shows two lines like these:
+   <code>panel    open http://127.0.0.1:7778 in a browser to run this server from there
+   panel    the code for the first sign-in is ABCD-EFGH-JKLM (good for one hour; 'panel code' makes a new one)</code></li>
+<li>Open that address in a browser <strong>on the same computer</strong>.</li>
+<li>Type the code, choose a name and a password of at least 10 characters. You are the owner of the panel now.</li>
+</ol>
+<p>The panel has accounts of its own. They have nothing to do with accounts in the game: an admin in the game can't open the panel, and an owner of the panel
+isn't an admin in the game until you give them that rank, under <em>Accounts</em>.</p>
+<p>A server that runs in the background shows the code in its log, for example with <code>journalctl -u gotham-reborn</code> or <code>docker compose logs server</code>. As long as the panel has
+no owner, every start makes a new code.</p>
+<h2 id="who-may-do-what">Who may do what</h2>
+<p>Add people under <em>Panel access</em>. Give everybody an account of their own, so the action log can tell them apart, and no more rights than they need.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Moderator</th>
+<th>Manager</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>See players, accounts and scripts</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Write to players, announce, kick, mute, ban and unban players, invite accounts</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Ban and mute staff of the game</td>
+<td></td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>See IP addresses, the live log and the action log; block addresses</td>
+<td></td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Start, stop and restart scripts</td>
+<td></td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Restart the server, change the plan, make a backup</td>
+<td></td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Type commands, stop the server</td>
+<td></td>
+<td></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Give ranks in the game</td>
+<td></td>
+<td></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Download, put back and delete backups</td>
+<td></td>
+<td></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Say who may use the panel</td>
+<td></td>
+<td></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>An owner can do everything you can</strong>, also download every account and character. Only choose people you would give the computer itself to.</p>
+<h2 id="the-pages">The pages</h2>
+<p><strong>Overview</strong> shows how many are playing, how long the server has been running, and how the last 24 hours went. <em>Slowest moment</em> is the longest the server needed for one round of
+work. Under 50 ms nobody notices it; if it stays above that, look under <em>Scripts</em> for one that uses a lot of time.</p>
+<p><strong>Players</strong> are the people online right now. <em>Write</em> shows a notice only to that player. After a <em>kick</em> they can come back at once; a <em>ban</em> holds for the account,
+for a time or for good. <em>Block address</em> refuses everybody from that internet address, also others in the same house.</p>
+<p><strong>Accounts</strong> finds everybody who ever registered, by account or character name, also when they are not here. <em>History</em> shows what was done to an account in the panel, and by whom. A ban for a time ends by
+itself, as long as the server is running. Below are the accounts you invited, for a server that is <a href="../guides/server.html#invite-only">invite only</a>, and the blocked addresses.</p>
+<p><strong>Scripts</strong> starts, stops and restarts resources while people play. <em>Look for new ones</em> finds a resource folder you have just added. What you start here is not started again
+after a restart: add an <code>ensure</code> line to <code>server.cfg</code> for that.</p>
+<p><strong>Console</strong> is the server's window: the log as it is written, and a line to type <a href="../guides/server.html#the-servers-window">the same commands</a>.</p>
+<p><strong>Restarts</strong> restarts the server now or in a while, and holds the plan: a restart or a full backup at a time you choose, on the days you choose. Players are warned 15, 10, 5, 3, 2 and 1
+minutes before, and twice in the last minute. Times are those of the server's clock, which the page shows. <em>Call it off</em> stops a restart that is coming; a planned one happens again on its next day.</p>
+<p><strong>Backups</strong> makes, downloads and puts back copies of your server. A full backup holds accounts, characters, money, what scripts saved, blocked addresses, invited accounts and the server's key. It doesn't
+hold <code>server.cfg</code>, your resources or the panel's own accounts. <em>Put back</em> restarts the server with the state of that backup; before that, the present state is kept
+as a backup too, so you can go back. The backups lie on the same disk as the server: download one now and then. Whoever has a backup has your players' data, so keep it private.</p>
+<p><strong>Action log</strong> lists everything done in the panel: when, who, from which address, what, and whether it worked. Wrong passwords are in it as well. Nobody can delete lines; the oldest go once there are very many.</p>
+<p><strong>Panel access</strong> is where owners add people, change ranks, set new passwords and take access away. It asks for your own password each time.</p>
+<h2 id="from-another-computer">From another computer</h2>
+<p>Without changes the panel only answers on the computer the server runs on. That is on purpose: whoever gets in controls your server. <strong>Don't simply open
+port 7778 in your router or firewall.</strong> Without encryption, others on the way could read your password. There are two good ways.</p>
+<h3 id="through-ssh">Through SSH</h3>
+<p>The simplest way for a rented Linux server, with nothing to change on it. On your own computer, in a terminal (Windows has <code>ssh</code> too):</p>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>ssh -L <i class="n">7778</i>:127.0.0.1:7778 YOU@YOUR-SERVER</code></pre></figure>
+<p>As long as that window is open, <code>http://127.0.0.1:7778</code> in your browser is the panel of the server.</p>
+<p>A private network such as WireGuard works as well: set <code>sv_panel_bind</code> to the server's address in that network. The server warns about missing encryption then; the private
+network already takes care of it.</p>
+<h3 id="with-your-own-address-and-https">With your own address and https</h3>
+<p>For a team. You need a domain name that points to the server, and a web server on the same computer that does the encryption. With <a href="https://caddyserver.com">Caddy</a> that is the whole
+configuration:</p>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>panel.example.com {
+    reverse_proxy 127.0.0.1:7778
+}</code></pre></figure>
+<p>And in <code>server.cfg</code>, leaving <code>sv_panel_bind</code> as it is:</p>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>set sv_panel_url "https://panel.example.com"</code></pre></figure>
+<p>Start the server again and open the address. Another web server works too, if it passes on the name that was asked for (<code>Host</code>) and sets <code>X-Forwarded-For</code> to the visitor's
+address. For nginx:</p>
+<figure class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>location / {
+    proxy_pass http://127.0.0.1:7778;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_buffering off;
+}</code></pre></figure>
+<h3 id="docker">Docker</h3>
+<p>The container has a network of its own, so the panel has to listen on all of it, and Docker opens it only for the computer it runs on. <code>compose.yml</code> is already set up that way:
+<code>http://127.0.0.1:7778</code> works on that computer, and the two ways above work as described. In the line <code>"127.0.0.1:7778:7778"</code>, don't leave out the first part:
+without it, Docker opens the panel to everybody, past most firewalls.</p>
+<p><em>Stop the server</em> doesn't last there: Docker starts it again. Use <code>docker compose down</code>.</p>
+<h2 id="forgot-your-password">Forgot your password</h2>
+<p>Type <code>panel code</code> into the server's own window. Open the address it shows, and type the code, your name, and a new password. This also works to make another owner. The command only works in
+the window, not in the panel's console. Another owner can also give you a new password under <em>Panel access</em>.</p>
+<p>If the server has no window, stop it and rename <code>panel.db</code> in <code>gotham_data</code>. The next start shows a new code. The plan, the action log and the panel's accounts begin anew
+then; players, characters and bans are not touched, but bans for a time no longer end by themselves.</p>
+<h2 id="settings">Settings</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Line in <code>server.cfg</code></th>
+<th>Normally</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sv_panel</code></td>
+<td><code>1</code></td>
+<td>0 = no panel</td>
+</tr>
+<tr>
+<td><code>sv_panel_port</code></td>
+<td><code>7778</code></td>
+<td>TCP port. Two servers on one computer need different ones</td>
+</tr>
+<tr>
+<td><code>sv_panel_bind</code></td>
+<td><code>127.0.0.1</code></td>
+<td>The address it answers on. 0.0.0.0 = all of this computer's, see <a href="#from-another-computer">From another computer</a></td>
+</tr>
+<tr>
+<td><code>sv_panel_url</code></td>
+<td>empty</td>
+<td>The address people type, if a web server stands in front</td>
+</tr>
+</tbody>
+</table></div>
+<p>Commands in the server's window: <code>panel</code> shows the address, <code>panel code</code> makes a code, <code>panel restart MINUTES</code> restarts with warnings, <code>panel cancel</code> calls it off.</p>
+<h2 id="if-something-doesnt-work">If something doesn't work</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The browser finds nothing at <code>127.0.0.1:7778</code></td>
+<td>The address means "this computer", so it only works where the server runs. See <a href="#from-another-computer">From another computer</a>.</td>
+</tr>
+<tr>
+<td><code>no admin panel</code> with a port in the server's window</td>
+<td>Another program, or a second server, uses the port. Choose another <code>sv_panel_port</code>.</td>
+</tr>
+<tr>
+<td><code>The admin panel answers to its IP address or to localhost</code></td>
+<td>You opened it by a name. Set <code>sv_panel_url</code> to that address.</td>
+</tr>
+<tr>
+<td><code>This request came from another web page</code></td>
+<td>The web server in front changes the name. It has to pass on <code>Host</code>, and <code>sv_panel_url</code> must be exactly what is in the address bar.</td>
+</tr>
+<tr>
+<td><code>Too many wrong tries</code></td>
+<td>Wait 15 minutes.</td>
+</tr>
+<tr>
+<td>No address of a panel in the server's window</td>
+<td>Your <code>server.cfg</code> is from an older version, or the panel is turned off. Add the line <code>set sv_panel 1</code>.</td>
+</tr>
+<tr>
+<td>You were signed out</td>
+<td>That happens after 12 hours without use, after 7 days, and when your password or rank changes.</td>
+</tr>
+<tr>
+<td>The server doesn't come back after a restart</td>
+<td>On Windows start it with <code>start.bat</code>. On any system, its window or its newest file in <code>logs</code> says why.</td>
+</tr>
+</tbody>
+</table></div></div><nav class="pn" aria-label="Next and previous guide"><a href="../guides/server.html"><small>Before</small>Running a server</a><a href="../guides/community-servers.html"><small>Next</small>What your players see</a></nav></main>
+<aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#open-it-for-the-first-time">Open it for the first time</a></li><li><a href="#who-may-do-what">Who may do what</a></li><li><a href="#the-pages">The pages</a></li><li><a href="#from-another-computer">From another computer</a><ul><li><a href="#through-ssh">Through SSH</a></li><li><a href="#with-your-own-address-and-https">With your own address and https</a></li><li><a href="#docker">Docker</a></li></ul></li><li><a href="#forgot-your-password">Forgot your password</a></li><li><a href="#settings">Settings</a></li><li><a href="#if-something-doesnt-work">If something doesn't work</a></li></ul></aside>
+<footer class="foot"><div>
+<p><b>Gotham Reborn</b> docs for server owners. Made from the server's own function list, last built 22 December 2026, 12:13 PM Sydney time.</p>
+<p>The mod is not released yet. A fan project, not affiliated with or endorsed by Warner Bros. Games, Rocksteady Studios or DC. <a href="../credits.html">Credits and licences</a></p>
+</div></footer>
+<dialog class="search" aria-label="Search"><form method="dialog"><label><svg class="i " viewBox="0 0 512 512" aria-hidden="true"><path d="M333.78 20.188c-39.97 0-79.96 15.212-110.405 45.656-58.667 58.667-60.796 152.72-6.406 213.97l-15.782 15.748 13.25 13.25 15.75-15.78c61.248 54.39 155.3 52.26 213.968-6.407 60.887-60.886 60.888-159.894 0-220.78C413.713 35.4 373.753 20.187 333.78 20.187zm0 18.562c35.15 0 70.285 13.44 97.158 40.313 53.745 53.745 53.744 140.6 0 194.343-51.526 51.526-133.46 53.643-187.5 6.375l.218-.217c-2.35-2.05-4.668-4.17-6.906-6.407-2.207-2.206-4.288-4.496-6.313-6.812l-.218.22c-47.27-54.04-45.152-135.976 6.374-187.502C263.467 52.19 298.63 38.75 333.78 38.75zm0 18.813c-30.31 0-60.63 11.6-83.81 34.78-46.362 46.362-46.362 121.234 0 167.594 10.14 10.142 21.632 18.077 33.905 23.782-24.91-19.087-40.97-49.133-40.97-82.94 0-15.323 3.292-29.888 9.22-43-4.165 20.485.44 40.88 14.47 54.907 24.583 24.585 68.744 20.318 98.624-9.562 29.88-29.88 34.146-74.04 9.56-98.625-2.375-2.376-4.943-4.473-7.655-6.313 45.13 8.648 79.954 46.345 84.25 92.876 4.44-35.07-6.82-71.726-33.813-98.72-23.18-23.18-53.47-34.78-83.78-34.78zM176.907 297.688L42.094 432.5l34.562 34.563L211.47 332.25l-34.564-34.563zM40 456.813L24 472.78 37.22 486l15.968-16L40 456.812z"/></svg><input id="q" type="search" placeholder="Function, event or topic" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="hits"></label><button aria-label="Close">Esc</button></form><ul id="hits"></ul></dialog>
+</body></html>
