@@ -277,3 +277,13 @@ thead:not(:has(th:not(:empty))){display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.top,.side,.toc,.foot,.copy{display:none!important}body{display:block;background:#fff;color:#000}}
+
+/* page kit pictures, icon list */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px 18px;margin:20px 0 28px}
+.shots figure{margin:0}.shots figure:first-child{grid-column:1/-1}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.shots figcaption{font-size:.86rem;padding-top:7px;color:var(--soft)}.shots b{color:var(--ink);margin-right:.35em}
+.icongrid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
+.icongrid button{width:100%;padding:16px 6px 11px;background:none;border:1px solid var(--line);color:inherit;font:inherit;font-size:.82rem;cursor:pointer;overflow-wrap:anywhere}
+.icongrid svg{display:block;width:40px;height:40px;margin:0 auto 9px;fill:currentColor;color:var(--accent)}
+.icongrid button:hover{border-color:var(--accent)}

@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 11:11 AM Sydney time",
+ "built": "22 December 2026, 11:26 AM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -348,6 +348,186 @@
    "state": null,
    "example": "local ok, why = SetPlayerLook(id, 'rioter2')\nif not ok then print(why) end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#SetPlayerLook"
+  },
+  {
+   "name": "SetPlayerRoutingBucket",
+   "side": "server",
+   "category": "Players",
+   "description": "Puts a player in a world of its own, for interiors, races or character creation: players in different buckets don't see, hear or hit each other. Everybody starts in 0.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "bucket",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetPlayerRoutingBucket(id, 1000 + id)     -- alone in a copy of the city, to make a character\nSetPlayerRoutingBucket(id, 0)             -- back among people",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#SetPlayerRoutingBucket"
+  },
+  {
+   "name": "GetPlayerRoutingBucket",
+   "side": "server",
+   "category": "Players",
+   "description": "The bucket a player is in.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "if GetPlayerRoutingBucket(id) ~= 0 then NotifyPlayer(id, 'Finish here first.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#GetPlayerRoutingBucket"
+  },
+  {
+   "name": "PlayEmote",
+   "side": "server",
+   "category": "Players",
+   "description": "The player's character plays an animation of the game, and everybody sees it. It ends when they walk off. GetPlayerAnims lists the names.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "anim",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "loop",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "speed",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local names = GetPlayerAnims(id, 'idle')              -- what is loaded around them\nPlayEmote(id, names:match('[^\\n]+'), true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#PlayEmote"
+  },
+  {
+   "name": "StopEmote",
+   "side": "server",
+   "category": "Players",
+   "description": "Ends it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "StopEmote(id)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#StopEmote"
+  },
+  {
+   "name": "PlayerSay",
+   "side": "server",
+   "category": "Players",
+   "description": "Shows a text above the player's head for everybody within that distance (20 metres if you don't say), such as an action or something said. 6 seconds if you don't say.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "seconds",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "metres",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RegisterCommand('whistle', function(id) PlayerSay(id, '* whistles *', 4, 30) end)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#PlayerSay"
+  },
+  {
+   "name": "SetPlayerTag",
+   "side": "server",
+   "category": "Players",
+   "description": "A small line above the player's name that everybody sees, such as a rank. nil takes it away.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "AddEventHandler('playerDutyChanged', function(id, on)\n    SetPlayerTag(id, on and exports.jobs:getGroup(id) == 'gcpd' and 'GCPD' or nil)\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#SetPlayerTag"
+  },
+  {
+   "name": "SetPlayerNameHidden",
+   "side": "server",
+   "category": "Players",
+   "description": "Hides the name above a player from everybody, for masks. Chat and the player list still show it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "hidden",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local masked = {}\nRegisterCommand('mask', function(id)\n    masked[id] = not masked[id]\n    SetPlayerNameHidden(id, masked[id])\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/players.html#SetPlayerNameHidden"
   },
   {
    "name": "SetPlayerDowned",
@@ -1389,6 +1569,36 @@
    "state": null,
    "example": "RegisterNUICallback('close', function(id, data, cb)\n    SetNuiFocus(id, false, false)\n    cb({})\nend)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#RegisterNUICallback"
+  },
+  {
+   "name": "TryNative",
+   "side": "server",
+   "category": "The player's game",
+   "description": "Calls a game native and waits until the player's game has done it, also for natives that return nothing. true and the results, or false and the reason. For tests and for things that must have worked before you go on.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "...",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean, results",
+   "state": null,
+   "example": "local ok, why = TryNative(id, 'SetPlayerCoords', vector3(12, 0, 3))\nif ok then NotifyPlayer(id, 'Here we are.') else print(why) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/the-player-s-game.html#TryNative"
   },
   {
    "name": "CreateThread",
@@ -2496,6 +2706,132 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityHealth"
   },
   {
+   "name": "AttachEntityToPlayer",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Puts a shared object in a player's hand or on their body, for everybody. place: right hand (if you don't say), left hand, head, chest, back, hips, right foot, left foot, or a bone of the game. offset is in metres, rotation in degrees (pitch, yaw, roll); both optional. The object is deleted when the player leaves.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "place",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "offset",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "rotation",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local names = ListObjectModels(id, 'bottle')\nlocal bottle = CreateWorldObject(names:match('[^\\n]+'), GetPlayerCoords(id))\nAttachEntityToPlayer(bottle, id, 'right hand')        -- everybody sees it",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#AttachEntityToPlayer"
+  },
+  {
+   "name": "AttachEntityToEntity",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Puts a shared object in the hand of a shared person. It goes when the person is deleted.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "npc",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "place",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "offset",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "rotation",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "AttachEntityToEntity(bottle, barman, 'left hand')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#AttachEntityToEntity"
+  },
+  {
+   "name": "DetachEntity",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Lets go of a held object. It stays where the holder is.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "DetachEntity(bottle)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#DetachEntity"
+  },
+  {
+   "name": "SetEntityRoutingBucket",
+   "side": "server",
+   "category": "Shared entities",
+   "description": "Which players can see it: those in the same routing bucket. New ones are in 0; -1 = all buckets.",
+   "parameters": [
+    {
+     "name": "entity",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "bucket",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local landlord = CreateWorldNpc(vector3(12, 0, 3), 90)\nSetEntityRoutingBucket(landlord, GetPlayerRoutingBucket(id))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#SetEntityRoutingBucket"
+  },
+  {
    "name": "SetEntityRange",
    "side": "server",
    "category": "Shared entities",
@@ -2608,6 +2944,814 @@
    "state": null,
    "example": "print(GetEntityOwner(entity))                  -- such as \"city_people\"",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/shared-entities.html#GetEntityOwner"
+  },
+  {
+   "name": "SetCityRain",
+   "side": "server",
+   "category": "City",
+   "description": "The rain for everybody, also for who joins later: 0 none, 1 as the game has it, up to 3. nil gives it back to the game for who joins from now on.",
+   "parameters": [
+    {
+     "name": "amount",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetCityRain(2)        -- twice the game's own rain, for everybody",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityRain"
+  },
+  {
+   "name": "SetCityLightning",
+   "side": "server",
+   "category": "City",
+   "description": "Whether lightning flashes now and then, for everybody.",
+   "parameters": [
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetCityLightning(false)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityLightning"
+  },
+  {
+   "name": "SetCityCrowd",
+   "side": "server",
+   "category": "City",
+   "description": "Whether the game's own thugs are in the streets, for everybody. Each player's game has its own.",
+   "parameters": [
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetCityCrowd(false)   -- only your own people in the streets",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/city.html#SetCityCrowd"
+  },
+  {
+   "name": "GetVehicleModels",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Every vehicle there is: {model, label, kind, seats}. kind: car, truck, armour, tank or flyer.",
+   "parameters": [],
+   "returns": "list",
+   "state": null,
+   "example": "for _, m in ipairs(GetVehicleModels()) do print(m.model, m.label, m.kind, m.seats) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleModels"
+  },
+  {
+   "name": "DoesVehicleModelExist",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Whether CreateVehicle knows that name.",
+   "parameters": [
+    {
+     "name": "model",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not DoesVehicleModelExist(args[1]) then NotifyPlayer(id, 'No such car.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#DoesVehicleModelExist"
+  },
+  {
+   "name": "CreateVehicle",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Puts a vehicle into the city, for everybody. Players get in with F and drive it; no vehicle has a boost or weapons. It goes when it is deleted or your resource stops. nil and a reason if it can't be made.",
+   "parameters": [
+    {
+     "name": "model",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "heading",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "vehicle",
+   "state": null,
+   "example": "local car, why = CreateVehicle('saloon', vector3(12, 0, 3), 90)\nif not car then print(why) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#CreateVehicle"
+  },
+  {
+   "name": "DeleteVehicle",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Removes it. Whoever sits in it stands in the street.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "DeleteVehicle(car)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#DeleteVehicle"
+  },
+  {
+   "name": "DoesVehicleExist",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Whether it is still there.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not DoesVehicleExist(car) then NotifyPlayer(id, 'Your car is gone.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#DoesVehicleExist"
+  },
+  {
+   "name": "GetAllVehicles",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The vehicles of every resource.",
+   "parameters": [],
+   "returns": "list of vehicles",
+   "state": null,
+   "example": "for _, v in ipairs(GetAllVehicles()) do\n    if #GetVehicleOccupants(v) == 0 and GetVehicleHealth(v) == 0 then DeleteVehicle(v) end     -- tow the wrecks away\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetAllVehicles"
+  },
+  {
+   "name": "GetVehiclesNear",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The ones within that distance, nearest first.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "metres",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "list of vehicles",
+   "state": null,
+   "example": "local coords = GetPlayerCoords(id)\nif coords and #GetVehiclesNear(coords, 6) > 0 then NotifyPlayer(id, 'This spot is taken.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehiclesNear"
+  },
+  {
+   "name": "GetClosestVehicle",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The nearest one within that distance (default 10), or nil.",
+   "parameters": [
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "metres",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "vehicle",
+   "state": null,
+   "example": "local coords = GetPlayerCoords(id)\nlocal nearest = coords and GetClosestVehicle(coords, 5)\nif nearest then RepairVehicle(nearest) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetClosestVehicle"
+  },
+  {
+   "name": "GetVehicleModel",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The name CreateVehicle was given.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "if GetVehicleModel(car) == 'taxi' then ShowHelpText(id, 'Your fare is waiting') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleModel"
+  },
+  {
+   "name": "GetVehicleOwner",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The resource that made it.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "print(GetVehicleOwner(car))          -- such as \"garage\"",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleOwner"
+  },
+  {
+   "name": "GetVehicleCoords",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Where it is.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "vector3",
+   "state": null,
+   "example": "SetPlayerWaypoint(id, GetVehicleCoords(car), 'Your car')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleCoords"
+  },
+  {
+   "name": "SetVehiclePosition",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Puts it somewhere else, on its wheels, with everybody in it.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "coords",
+     "optional": false,
+     "type": "vector3",
+     "note": ""
+    },
+    {
+     "name": "heading",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehiclePosition(car, vector3(12, 0, 3), 90)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehiclePosition"
+  },
+  {
+   "name": "GetVehicleHeading",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Degrees, 0 to 360.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "local heading = GetVehicleHeading(car)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleHeading"
+  },
+  {
+   "name": "SetVehicleHeading",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Turns it on the spot.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "degrees",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleHeading(car, 180)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleHeading"
+  },
+  {
+   "name": "GetVehicleVelocity",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Metres per second.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "vector3",
+   "state": null,
+   "example": "local v = GetVehicleVelocity(car)\nprint(#v)                            -- metres a second",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleVelocity"
+  },
+  {
+   "name": "GetVehicleSpeed",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "km/h.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "if GetVehicleSpeed(car) > 80 and driver then exports.police:fine(driver, 100, 'speeding') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleSpeed"
+  },
+  {
+   "name": "GetPlayerVehicle",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The vehicle the player sits in and the seat (0 drives), or nil.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "vehicle, seat",
+   "state": null,
+   "example": "local ride, seat = GetPlayerVehicle(id)\nif ride and seat == 0 then SetHudText(id, 'speed', ('%d km/h'):format(GetVehicleSpeed(ride) // 1), 0.9, 0.9) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetPlayerVehicle"
+  },
+  {
+   "name": "GetVehicleDriver",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The player at the wheel, or nil.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "id",
+   "state": null,
+   "example": "local driver = GetVehicleDriver(car)\nif driver then NotifyPlayer(driver, 'Pull over!', 'warn') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleDriver"
+  },
+  {
+   "name": "GetVehicleOccupants",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Who sits in it: {id, seat}.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "list",
+   "state": null,
+   "example": "for _, o in ipairs(GetVehicleOccupants(car)) do\n    NotifyPlayer(o.id, o.seat == 0 and 'Eyes on the road.' or 'Enjoy the ride.')\nend",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleOccupants"
+  },
+  {
+   "name": "PutPlayerInVehicle",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Seats a player, from anywhere and also when it is locked. Without a seat: the first free one; 0 drives. false and a reason if there is no room.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "seat",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "local ok, why = PutPlayerInVehicle(suspect, car, 2)      -- into the back\nif not ok then NotifyPlayer(id, why) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#PutPlayerInVehicle"
+  },
+  {
+   "name": "RemovePlayerFromVehicle",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Makes the player get out.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "RemovePlayerFromVehicle(id)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#RemovePlayerFromVehicle"
+  },
+  {
+   "name": "SetVehicleLocked",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Locked: nobody can get in by themselves. Getting out always works.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "locked",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleLocked(car, not IsVehicleLocked(car))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleLocked"
+  },
+  {
+   "name": "IsVehicleLocked",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Whether SetVehicleLocked locked it.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "NotifyPlayer(id, IsVehicleLocked(car) and 'Locked.' or 'Open.')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#IsVehicleLocked"
+  },
+  {
+   "name": "SetVehicleKeys",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Only these players can get in by themselves: a player number or a list. nil gives it back to everybody.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "players",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleKeys(car, {buyer, id})     -- these two get in\nSetVehicleKeys(car, nil)             -- everybody does",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleKeys"
+  },
+  {
+   "name": "SetVehicleEngineOn",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Off: it does not drive.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleEngineOn(car, false)       -- out of petrol",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleEngineOn"
+  },
+  {
+   "name": "IsVehicleEngineOn",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Whether the engine is on.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if not IsVehicleEngineOn(car) then ShowHelpText(id, 'The engine is cold') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#IsVehicleEngineOn"
+  },
+  {
+   "name": "SetVehicleLights",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Headlights.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleLights(car, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleLights"
+  },
+  {
+   "name": "SetVehicleSiren",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The lights on the roof, on vehicles that have them.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleSiren(car, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleSiren"
+  },
+  {
+   "name": "SetVehicleInteriorLight",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The light inside.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleInteriorLight(car, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleInteriorLight"
+  },
+  {
+   "name": "SetVehicleFrozen",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Frozen: it stays where it is, also with a driver.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "frozen",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleFrozen(car, true)          -- the wheel clamp is on",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleFrozen"
+  },
+  {
+   "name": "GetVehicleHealth",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "0 to 1000. At 0 it is a wreck and does not drive.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "number",
+   "state": null,
+   "example": "local price = (1000 - GetVehicleHealth(car)) // 10\nNotifyPlayer(id, 'The repair is ' .. FormatMoney(price) .. '.')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#GetVehicleHealth"
+  },
+  {
+   "name": "SetVehicleHealth",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "0 to 1000. 0 wrecks it.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "health",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleHealth(car, 400)           -- a used one",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleHealth"
+  },
+  {
+   "name": "RepairVehicle",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Full health again, and it drives.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if RemovePlayerMoney(id, 'cash', 50, 'repair') then RepairVehicle(car) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#RepairVehicle"
+  },
+  {
+   "name": "SetVehicleInvincible",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "Crashes no longer cost health.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "on",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleInvincible(car, true)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleInvincible"
+  },
+  {
+   "name": "SetVehicleMaxSpeed",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "The fastest it goes. 0 = as the game made it, about 100 for cars.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "kmh",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehicleMaxSpeed(car, 50)          -- a learner\nSetVehicleMaxSpeed(car, 0)           -- as the game made it",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehicleMaxSpeed"
+  },
+  {
+   "name": "SetVehiclePower",
+   "side": "server",
+   "category": "Vehicles",
+   "description": "How hard it pulls away: 1 as the game made it, 0.1 to 3.",
+   "parameters": [
+    {
+     "name": "vehicle",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    },
+    {
+     "name": "times",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetVehiclePower(car, 1.5)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/vehicles.html#SetVehiclePower"
   },
   {
    "name": "RegisterWeapon",
@@ -3545,6 +4689,96 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#PlayerStopLooking"
   },
   {
+   "name": "GetPlayerPosition",
+   "side": "client",
+   "category": "Player",
+   "description": "Tells where a player's body is on this screen; not found if they are too far to be shown.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "integer",
+     "note": "id"
+    }
+   ],
+   "returns": "found: boolean, position: vector3, heading: degrees, speed: metres/s",
+   "state": "not tried in the game",
+   "example": "local found, coords = GetPlayerPosition(id, suspect)      -- as this player sees them\nif found then PlayerLookAt(id, coords) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerPosition"
+  },
+  {
+   "name": "IsPlayerVisible",
+   "side": "client",
+   "category": "Player",
+   "description": "Tells whether another player's body was drawn on this screen just now.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "integer",
+     "note": "id"
+    }
+   ],
+   "returns": "visible: boolean",
+   "state": "not tried in the game",
+   "example": "if IsPlayerVisible(officer, suspect) then NotifyPlayer(officer, 'There he is!') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#IsPlayerVisible"
+  },
+  {
+   "name": "GetPlayersNearby",
+   "side": "client",
+   "category": "Player",
+   "description": "Lists the other players shown within a range, nearest first, as ids with commas between them.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "range",
+     "optional": true,
+     "type": "number",
+     "note": "metres"
+    }
+   ],
+   "returns": "ids: text",
+   "state": "not tried in the game",
+   "example": "local ids = GetPlayersNearby(id, 20) or ''\nfor other in ids:gmatch('%d+') do NotifyPlayer(tonumber(other), 'Somebody is watching you.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayersNearby"
+  },
+  {
+   "name": "GetPlayerMovement",
+   "side": "client",
+   "category": "Player",
+   "description": "Tells foot, crouch, air, glide, grapple, climb, perch, fight, vehicle, scene or down, and the velocity.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "state: text, velocity: vector3, metres/s, speed: metres/s, crouched: boolean",
+   "state": "not tried in the game",
+   "example": "local state = GetPlayerMovement(id)\nif state == 'crouch' then NotifyPlayer(id, 'Quiet as a mouse.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/player.html#GetPlayerMovement"
+  },
+  {
    "name": "HitPlayer",
    "side": "client",
    "category": "Player",
@@ -3686,7 +4920,7 @@
    "name": "Raycast",
    "side": "client",
    "category": "World",
-   "description": "Tells what a straight line through the loaded world hits first.",
+   "description": "Tells what a straight line hits first; target is player 3, npc 2, object 5, vehicle, person or world.",
    "parameters": [
     {
      "name": "id",
@@ -3707,7 +4941,7 @@
      "note": "vector3"
     }
    ],
-   "returns": "hit: boolean, position: vector3, normal: direction, what: text",
+   "returns": "hit: boolean, position: vector3, normal: direction, what: text, target: text",
    "state": "not tried in the game",
    "example": "local hit, position = Raycast(id, vector3(0, 0, 50), vector3(0, 0, 0))",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/world.html#Raycast"
@@ -4377,6 +5611,108 @@
    "state": "not tried in the game",
    "example": "SetLetterbox(id, true)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#SetLetterbox"
+  },
+  {
+   "name": "GetCameraView",
+   "side": "client",
+   "category": "Camera and screen",
+   "description": "Tells where the camera is, its angles (pitch above 0 is up) and how wide it sees.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "position: vector3, heading: degrees, pitch: number, degrees: number, direction: direction",
+   "state": "not tried in the game",
+   "example": "local position, heading, pitch = GetCameraView(id)\nif pitch and pitch > 60 then NotifyPlayer(id, 'Nothing up there but rain.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#GetCameraView"
+  },
+  {
+   "name": "RaycastFromCamera",
+   "side": "client",
+   "category": "Camera and screen",
+   "description": "Tells what is in the middle of the screen: player, npc, object, vehicle, person, world or nothing.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "distance",
+     "optional": true,
+     "type": "number",
+     "note": "metres"
+    }
+   ],
+   "returns": "hit: boolean, position: vector3, kind: text, id: number, normal: direction",
+   "state": "not tried in the game",
+   "example": "local hit, position, kind, target = RaycastFromCamera(id, 5)\nif hit and kind == 'player' then NotifyPlayer(id, 'You look at ' .. GetPlayerName(target) .. '.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#RaycastFromCamera"
+  },
+  {
+   "name": "WorldToScreen",
+   "side": "client",
+   "category": "Camera and screen",
+   "description": "Tells where a place is on the screen, from 0 to 1; walls are not looked at.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "vector3",
+     "note": "vector3"
+    }
+   ],
+   "returns": "onScreen: boolean, x: number, y: number, distance: number",
+   "state": "not tried in the game",
+   "example": "local on, x, y = WorldToScreen(id, vector3(12, 0, 5))\nif on then SetHudText(id, 'sign', 'Pawn shop', x, y) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#WorldToScreen"
+  },
+  {
+   "name": "GetScreenSize",
+   "side": "client",
+   "category": "Camera and screen",
+   "description": "Tells the size of the game's picture in pixels.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "width: number, height: number",
+   "state": "not tried in the game",
+   "example": "local width, height = GetScreenSize(id)\nprint(width, height)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#GetScreenSize"
+  },
+  {
+   "name": "GetFrameTime",
+   "side": "client",
+   "category": "Camera and screen",
+   "description": "Tells how long the last frame took and how many there are in a second.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "seconds: number, perSecond: number",
+   "state": "not tried in the game",
+   "example": "local seconds, perSecond = GetFrameTime(id)\nprint(('%d frames a second'):format((perSecond or 0) // 1))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/camera-and-screen.html#GetFrameTime"
   },
   {
    "name": "ShowNotification",
@@ -5265,6 +6601,72 @@
    "state": "not tried in the game",
    "example": "if IsKeyDown(id, 'SHIFT') then NotifyPlayer(id, 'Careful, this is heavy.') end",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#IsKeyDown"
+  },
+  {
+   "name": "IsKeyPressed",
+   "side": "client",
+   "category": "Keys",
+   "description": "Tells whether a key went down in this frame. Ask every frame; the first answer is always no.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "key",
+     "optional": false,
+     "type": "string",
+     "note": "text"
+    }
+   ],
+   "returns": "pressed: boolean",
+   "state": "not tried in the game",
+   "example": "if IsKeyPressed(id, 'E') then NotifyPlayer(id, 'You knock on the door.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#IsKeyPressed"
+  },
+  {
+   "name": "GetMouseMove",
+   "side": "client",
+   "category": "Keys",
+   "description": "Tells how far the mouse and its wheel moved in this frame; nothing while a menu or page has it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    }
+   ],
+   "returns": "x: number, y: number, wheel: number",
+   "state": "not tried in the game",
+   "example": "local x, y, wheel = GetMouseMove(id)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetMouseMove"
+  },
+  {
+   "name": "BlockAction",
+   "side": "client",
+   "category": "Keys",
+   "description": "Stops move, look, buttons, attack or all for a fifth of a second; call it every frame to go on.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": "a player, -1 for everyone, or a list"
+    },
+    {
+     "name": "action",
+     "optional": false,
+     "type": "string",
+     "note": "text"
+    }
+   ],
+   "returns": "",
+   "state": "not tried in the game",
+   "example": "BlockAction(id, 'attack')            -- for a fifth of a second; repeat it to go on",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#BlockAction"
   },
   {
    "name": "CreateNpc",
@@ -6904,6 +8306,61 @@
    "desc": "A player walked out of it again.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#entityLeft"
+  },
+  {
+   "name": "playerEnteringVehicle",
+   "args": [
+    "id",
+    "vehicle",
+    "seat"
+   ],
+   "desc": "A player wants to get into a vehicle; `CancelEvent()` keeps them out. Seat 0 drives.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerEnteringVehicle"
+  },
+  {
+   "name": "playerEnteredVehicle",
+   "args": [
+    "id",
+    "vehicle",
+    "seat"
+   ],
+   "desc": "A player sits in a vehicle now, by themselves or through `PutPlayerInVehicle`.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerEnteredVehicle"
+  },
+  {
+   "name": "playerLeftVehicle",
+   "args": [
+    "id",
+    "vehicle",
+    "seat"
+   ],
+   "desc": "A player got out, was removed, or left the server.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#playerLeftVehicle"
+  },
+  {
+   "name": "vehicleDamaged",
+   "args": [
+    "vehicle",
+    "id",
+    "points",
+    "health"
+   ],
+   "desc": "A vehicle crashed into something; id is the driver, or nil. health is what is left of 1000.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#vehicleDamaged"
+  },
+  {
+   "name": "vehicleDestroyed",
+   "args": [
+    "vehicle",
+    "id"
+   ],
+   "desc": "Its health is 0: it does not drive until `RepairVehicle`.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#vehicleDestroyed"
   },
   {
    "name": "playerShotPlayer",

@@ -24,7 +24,7 @@
   };
   document.addEventListener('click', e => {
     const c = e.target.closest('.copy'), k = e.target.closest('[data-copy]');
-    if (c) put(c, $('code', c.parentNode).textContent); else if (k) put(k, k.dataset.copy);
+    if (c) put(c, $('code', c.parentNode).textContent); else if (k) put(k.querySelector("span") || k, k.dataset.copy);
   });
 
   // tabs

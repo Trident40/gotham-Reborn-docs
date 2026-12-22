@@ -692,99 +692,6 @@ function SetPlayerDowned(id, seconds) end
 ---@return boolean # boolean
 function IsPlayerDowned(id) end
 
----Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', the only gun the game always has loaded, or the path of a loaded SkeletalMesh), scale (1). It stays when the resource stops.
----@param name string
----@param options table|boolean|nil
----@return boolean # boolean
-function RegisterWeapon(name, options) end
-
----Removes a kind of gun and takes it from everybody.
----@param name string
----@return boolean # boolean
-function UnregisterWeapon(name) end
-
----Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale}.
----@return table[] # list of weapons
-function GetWeapons() end
-
----Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: the `weapons` resource does that.
----@param id integer|integer[]
----@param weapon any
----@param ammo any
----@return boolean # boolean
-function GiveWeapon(id, weapon, ammo) end
-
----Takes a gun and its ammo away.
----@param id integer|integer[]
----@param weapon any
----@return boolean # boolean
-function RemoveWeapon(id, weapon) end
-
----Takes every gun away.
----@param id integer|integer[]
----@return boolean # boolean
-function RemoveAllWeapons(id) end
-
----Whether they carry it.
----@param id integer|integer[]
----@param weapon any
----@return boolean # boolean
-function HasWeapon(id, weapon) end
-
----What they carry: {name, label, clip, ammo}. clip = rounds in the magazine, ammo = the rest. nil if the player has left.
----@param id integer|integer[]
----@return table[] # list of weapons
-function GetPlayerWeapons(id) end
-
----The gun in their hand, nil if none.
----@param id integer|integer[]
----@return string? # name
-function GetCurrentWeapon(id) end
-
----Puts a gun they carry into their hand; nil puts it away.
----@param id integer|integer[]
----@param weapon any
----@return boolean # boolean
-function SetCurrentWeapon(id, weapon) end
-
----Rounds in the magazine and outside it. nil if they don't have the gun.
----@param id integer|integer[]
----@param weapon any
----@return any # clip
----@return any # ammo
-function GetWeaponAmmo(id, weapon) end
-
----Sets the rounds outside the magazine and, if given, in it.
----@param id integer|integer[]
----@param weapon any
----@param ammo any
----@param clip any
----@return boolean # boolean
-function SetWeaponAmmo(id, weapon, ammo, clip) end
-
----Adds rounds to a gun they carry, up to its maxAmmo.
----@param id integer|integer[]
----@param weapon any
----@param ammo any
----@return boolean # boolean
-function AddWeaponAmmo(id, weapon, ammo) end
-
----false = the server refuses every shot of this player, for example in a safe zone. Lasts until they leave.
----@param id integer|integer[]
----@param allowed boolean
----@return boolean # boolean
-function SetPlayerCanShoot(id, allowed) end
-
----What SetPlayerCanShoot was set to; true at first.
----@param id integer|integer[]
----@return boolean # boolean
-function CanPlayerShoot(id) end
-
----Whether they aim a gun right now.
----@param id integer|integer[]
----@return boolean # boolean
-function IsPlayerAiming(id) end
-
 ---Moves the player to a place in the world.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param position vector3 vector3
@@ -945,13 +852,6 @@ function PlayerStopLooking(id) end
 ---@return integer? health
 function HitPlayer(id, attacker, damage, heavy) end
 
----Makes the player take a bullet from another player, 0 = nobody. They flinch now and then, but can still run. Always leaves 1 health; use SetPlayerDowned to knock out. Waits for the player's game.
----@param id integer
----@param attacker integer id
----@param damage integer number
----@return integer? health
-function ShootPlayer(id, attacker, damage) end
-
 ---Slows down or speeds up this player's whole game, 0.1 to 4 (1 = normal).
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param speed number number
@@ -970,7 +870,7 @@ function SetCrowdEnabled(id, enabled) end
 ---@return boolean sent
 function SetWorldGravity(id, scale) end
 
----Tells what a straight line through the loaded world hits first. Waits for the player's game.
+---Tells what a straight line hits first; target is player 3, npc 2, object 5, vehicle, person or world. Waits for the player's game.
 ---@param id integer
 ---@param from vector3 vector3
 ---@param to vector3 vector3
@@ -978,6 +878,7 @@ function SetWorldGravity(id, scale) end
 ---@return vector3? position
 ---@return vector3? normal
 ---@return string? what
+---@return string? target
 function Raycast(id, from, to) end
 
 ---Finds the ground below a place that is loaded. Waits for the player's game.
@@ -1707,3 +1608,486 @@ function SetBatmobileCockpit(id, open) end
 ---@param endless boolean boolean
 ---@return boolean sent
 function SetBatmobilePower(id, endless) end
+
+---Makes a kind of gun, or changes the one with this name for everybody at once. options, all optional: label, damage (20, of one pellet), headshot (1.5 times the damage), range (150 metres), falloff (0.5 = half the damage at the end of the range), shotsPerMinute (600), automatic (true), magazine (30), maxAmmo (180), reload (2.2 seconds), spread (1 degree while aiming, 2.5 times that without), pellets (1 to 12), model ('rifle', the only gun the game always has loaded, or the path of a loaded SkeletalMesh), scale (1). It stays when the resource stops.
+---@param name string
+---@param options table|boolean|nil
+---@return boolean # boolean
+function RegisterWeapon(name, options) end
+
+---Removes a kind of gun and takes it from everybody.
+---@param name string
+---@return boolean # boolean
+function UnregisterWeapon(name) end
+
+---Every kind: {name, label, damage, headshot, range, falloff, shotsPerMinute, automatic, magazine, maxAmmo, reload, spread, pellets, model, scale}.
+---@return table[] # list of weapons
+function GetWeapons() end
+
+---Gives a gun with this many rounds, first into the magazine (none = one full magazine). A player who has it already only gets the ammo. false if they carry 16 kinds. Not saved: the `weapons` resource does that.
+---@param id integer|integer[]
+---@param weapon any
+---@param ammo any
+---@return boolean # boolean
+function GiveWeapon(id, weapon, ammo) end
+
+---Takes a gun and its ammo away.
+---@param id integer|integer[]
+---@param weapon any
+---@return boolean # boolean
+function RemoveWeapon(id, weapon) end
+
+---Takes every gun away.
+---@param id integer|integer[]
+---@return boolean # boolean
+function RemoveAllWeapons(id) end
+
+---Whether they carry it.
+---@param id integer|integer[]
+---@param weapon any
+---@return boolean # boolean
+function HasWeapon(id, weapon) end
+
+---What they carry: {name, label, clip, ammo}. clip = rounds in the magazine, ammo = the rest. nil if the player has left.
+---@param id integer|integer[]
+---@return table[] # list of weapons
+function GetPlayerWeapons(id) end
+
+---The gun in their hand, nil if none.
+---@param id integer|integer[]
+---@return string? # name
+function GetCurrentWeapon(id) end
+
+---Puts a gun they carry into their hand; nil puts it away.
+---@param id integer|integer[]
+---@param weapon any
+---@return boolean # boolean
+function SetCurrentWeapon(id, weapon) end
+
+---Rounds in the magazine and outside it. nil if they don't have the gun.
+---@param id integer|integer[]
+---@param weapon any
+---@return any # clip
+---@return any # ammo
+function GetWeaponAmmo(id, weapon) end
+
+---Sets the rounds outside the magazine and, if given, in it.
+---@param id integer|integer[]
+---@param weapon any
+---@param ammo any
+---@param clip any
+---@return boolean # boolean
+function SetWeaponAmmo(id, weapon, ammo, clip) end
+
+---Adds rounds to a gun they carry, up to its maxAmmo.
+---@param id integer|integer[]
+---@param weapon any
+---@param ammo any
+---@return boolean # boolean
+function AddWeaponAmmo(id, weapon, ammo) end
+
+---false = the server refuses every shot of this player, for example in a safe zone. Lasts until they leave.
+---@param id integer|integer[]
+---@param allowed boolean
+---@return boolean # boolean
+function SetPlayerCanShoot(id, allowed) end
+
+---What SetPlayerCanShoot was set to; true at first.
+---@param id integer|integer[]
+---@return boolean # boolean
+function CanPlayerShoot(id) end
+
+---Whether they aim a gun right now.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsPlayerAiming(id) end
+
+---Makes the player take a bullet from another player, 0 = nobody. They flinch now and then, but can still run. Always leaves 1 health; use SetPlayerDowned to knock out. Waits for the player's game.
+---@param id integer
+---@param attacker integer id
+---@param damage integer number
+---@return integer? health
+function ShootPlayer(id, attacker, damage) end
+
+---Every vehicle there is: {model, label, kind, seats}. kind: car, truck, armour, tank or flyer.
+---@return table[] # list
+function GetVehicleModels() end
+
+---Whether CreateVehicle knows that name.
+---@param model any
+---@return boolean # boolean
+function DoesVehicleModelExist(model) end
+
+---Puts a vehicle into the city, for everybody. Players get in with F and drive it; no vehicle has a boost or weapons. It goes when it is deleted or your resource stops. nil and a reason if it can't be made.
+---@param model any
+---@param coords vector3
+---@param heading any
+---@return any # vehicle
+function CreateVehicle(model, coords, heading) end
+
+---Removes it. Whoever sits in it stands in the street.
+---@param vehicle any
+---@return boolean # boolean
+function DeleteVehicle(vehicle) end
+
+---Whether it is still there.
+---@param vehicle any
+---@return boolean # boolean
+function DoesVehicleExist(vehicle) end
+
+---The vehicles of every resource.
+---@return table[] # list of vehicles
+function GetAllVehicles() end
+
+---The ones within that distance, nearest first.
+---@param coords vector3
+---@param metres any
+---@return table[] # list of vehicles
+function GetVehiclesNear(coords, metres) end
+
+---The nearest one within that distance (default 10), or nil.
+---@param coords vector3
+---@param metres any
+---@return any # vehicle
+function GetClosestVehicle(coords, metres) end
+
+---The name CreateVehicle was given.
+---@param vehicle any
+---@return string # text
+function GetVehicleModel(vehicle) end
+
+---The resource that made it.
+---@param vehicle any
+---@return string # text
+function GetVehicleOwner(vehicle) end
+
+---Where it is.
+---@param vehicle any
+---@return vector3? # vector3
+function GetVehicleCoords(vehicle) end
+
+---Puts it somewhere else, on its wheels, with everybody in it.
+---@param vehicle any
+---@param coords vector3
+---@param heading any
+---@return boolean # boolean
+function SetVehiclePosition(vehicle, coords, heading) end
+
+---Degrees, 0 to 360.
+---@param vehicle any
+---@return number # number
+function GetVehicleHeading(vehicle) end
+
+---Turns it on the spot.
+---@param vehicle any
+---@param degrees any
+---@return boolean # boolean
+function SetVehicleHeading(vehicle, degrees) end
+
+---Metres per second.
+---@param vehicle any
+---@return vector3? # vector3
+function GetVehicleVelocity(vehicle) end
+
+---km/h.
+---@param vehicle any
+---@return number # number
+function GetVehicleSpeed(vehicle) end
+
+---The vehicle the player sits in and the seat (0 drives), or nil.
+---@param id integer|integer[]
+---@return any # vehicle
+---@return any # seat
+function GetPlayerVehicle(id) end
+
+---The player at the wheel, or nil.
+---@param vehicle any
+---@return integer? # id
+function GetVehicleDriver(vehicle) end
+
+---Who sits in it: {id, seat}.
+---@param vehicle any
+---@return table[] # list
+function GetVehicleOccupants(vehicle) end
+
+---Seats a player, from anywhere and also when it is locked. Without a seat: the first free one; 0 drives. false and a reason if there is no room.
+---@param id integer|integer[]
+---@param vehicle any
+---@param seat any
+---@return boolean # boolean
+function PutPlayerInVehicle(id, vehicle, seat) end
+
+---Makes the player get out.
+---@param id integer|integer[]
+---@return boolean # boolean
+function RemovePlayerFromVehicle(id) end
+
+---Locked: nobody can get in by themselves. Getting out always works.
+---@param vehicle any
+---@param locked any
+---@return boolean # boolean
+function SetVehicleLocked(vehicle, locked) end
+
+---Whether SetVehicleLocked locked it.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleLocked(vehicle) end
+
+---Only these players can get in by themselves: a player number or a list. nil gives it back to everybody.
+---@param vehicle any
+---@param players any
+---@return boolean # boolean
+function SetVehicleKeys(vehicle, players) end
+
+---Off: it does not drive.
+---@param vehicle any
+---@param on any
+---@return boolean # boolean
+function SetVehicleEngineOn(vehicle, on) end
+
+---Whether the engine is on.
+---@param vehicle any
+---@return boolean # boolean
+function IsVehicleEngineOn(vehicle) end
+
+---Headlights.
+---@param vehicle any
+---@param on any
+---@return boolean # boolean
+function SetVehicleLights(vehicle, on) end
+
+---The lights on the roof, on vehicles that have them.
+---@param vehicle any
+---@param on any
+---@return boolean # boolean
+function SetVehicleSiren(vehicle, on) end
+
+---The light inside.
+---@param vehicle any
+---@param on any
+---@return boolean # boolean
+function SetVehicleInteriorLight(vehicle, on) end
+
+---Frozen: it stays where it is, also with a driver.
+---@param vehicle any
+---@param frozen any
+---@return boolean # boolean
+function SetVehicleFrozen(vehicle, frozen) end
+
+---0 to 1000. At 0 it is a wreck and does not drive.
+---@param vehicle any
+---@return number # number
+function GetVehicleHealth(vehicle) end
+
+---0 to 1000. 0 wrecks it.
+---@param vehicle any
+---@param health any
+---@return boolean # boolean
+function SetVehicleHealth(vehicle, health) end
+
+---Full health again, and it drives.
+---@param vehicle any
+---@return boolean # boolean
+function RepairVehicle(vehicle) end
+
+---Crashes no longer cost health.
+---@param vehicle any
+---@param on any
+---@return boolean # boolean
+function SetVehicleInvincible(vehicle, on) end
+
+---The fastest it goes. 0 = as the game made it, about 100 for cars.
+---@param vehicle any
+---@param kmh any
+---@return boolean # boolean
+function SetVehicleMaxSpeed(vehicle, kmh) end
+
+---How hard it pulls away: 1 as the game made it, 0.1 to 3.
+---@param vehicle any
+---@param times any
+---@return boolean # boolean
+function SetVehiclePower(vehicle, times) end
+
+---Calls a game native and waits until the player's game has done it, also for natives that return nothing. true and the results, or false and the reason. For tests and for things that must have worked before you go on.
+---@param id integer|integer[]
+---@param name string
+---@param ... any
+---@return boolean # boolean
+---@return any # results
+function TryNative(id, name, ...) end
+
+---Puts a shared object in a player's hand or on their body, for everybody. place: right hand (if you don't say), left hand, head, chest, back, hips, right foot, left foot, or a bone of the game. offset is in metres, rotation in degrees (pitch, yaw, roll); both optional. The object is deleted when the player leaves.
+---@param entity any
+---@param id integer|integer[]
+---@param place any
+---@param offset any
+---@param rotation any
+---@return boolean # boolean
+function AttachEntityToPlayer(entity, id, place, offset, rotation) end
+
+---Puts a shared object in the hand of a shared person. It goes when the person is deleted.
+---@param entity any
+---@param npc any
+---@param place any
+---@param offset any
+---@param rotation any
+---@return boolean # boolean
+function AttachEntityToEntity(entity, npc, place, offset, rotation) end
+
+---Lets go of a held object. It stays where the holder is.
+---@param entity any
+---@return boolean # boolean
+function DetachEntity(entity) end
+
+---Which players can see it: those in the same routing bucket. New ones are in 0; -1 = all buckets.
+---@param entity any
+---@param bucket any
+---@return boolean # boolean
+function SetEntityRoutingBucket(entity, bucket) end
+
+---Puts a player in a world of its own, for interiors, races or character creation: players in different buckets don't see, hear or hit each other. Everybody starts in 0.
+---@param id integer|integer[]
+---@param bucket any
+---@return boolean # boolean
+function SetPlayerRoutingBucket(id, bucket) end
+
+---The bucket a player is in.
+---@param id integer|integer[]
+---@return number # number
+function GetPlayerRoutingBucket(id) end
+
+---The player's character plays an animation of the game, and everybody sees it. It ends when they walk off. GetPlayerAnims lists the names.
+---@param id integer|integer[]
+---@param anim any
+---@param loop any
+---@param speed any
+---@return boolean # boolean
+function PlayEmote(id, anim, loop, speed) end
+
+---Ends it.
+---@param id integer|integer[]
+---@return boolean # boolean
+function StopEmote(id) end
+
+---Shows a text above the player's head for everybody within that distance (20 metres if you don't say), such as an action or something said. 6 seconds if you don't say.
+---@param id integer|integer[]
+---@param text string
+---@param seconds any
+---@param metres any
+---@return boolean # boolean
+function PlayerSay(id, text, seconds, metres) end
+
+---A small line above the player's name that everybody sees, such as a rank. nil takes it away.
+---@param id integer|integer[]
+---@param text string
+---@return boolean # boolean
+function SetPlayerTag(id, text) end
+
+---Hides the name above a player from everybody, for masks. Chat and the player list still show it.
+---@param id integer|integer[]
+---@param hidden any
+---@return boolean # boolean
+function SetPlayerNameHidden(id, hidden) end
+
+---The rain for everybody, also for who joins later: 0 none, 1 as the game has it, up to 3. nil gives it back to the game for who joins from now on.
+---@param amount integer
+---@return boolean # boolean
+function SetCityRain(amount) end
+
+---Whether lightning flashes now and then, for everybody.
+---@param on any
+---@return boolean # boolean
+function SetCityLightning(on) end
+
+---Whether the game's own thugs are in the streets, for everybody. Each player's game has its own.
+---@param on any
+---@return boolean # boolean
+function SetCityCrowd(on) end
+
+---Tells where a player's body is on this screen; not found if they are too far to be shown. Waits for the player's game.
+---@param id integer
+---@param target integer id
+---@return boolean? found
+---@return vector3? position
+---@return number? heading
+---@return number? speed
+function GetPlayerPosition(id, target) end
+
+---Tells whether another player's body was drawn on this screen just now. Waits for the player's game.
+---@param id integer
+---@param target integer id
+---@return boolean? visible
+function IsPlayerVisible(id, target) end
+
+---Lists the other players shown within a range, nearest first, as ids with commas between them. Waits for the player's game.
+---@param id integer
+---@param range? number metres
+---@return string? ids
+function GetPlayersNearby(id, range) end
+
+---Tells foot, crouch, air, glide, grapple, climb, perch, fight, vehicle, scene or down, and the velocity. Waits for the player's game.
+---@param id integer
+---@return string? state
+---@return vector3? velocity
+---@return number? speed
+---@return boolean? crouched
+function GetPlayerMovement(id) end
+
+---Tells where the camera is, its angles (pitch above 0 is up) and how wide it sees. Waits for the player's game.
+---@param id integer
+---@return vector3? position
+---@return number? heading
+---@return number? pitch
+---@return number? degrees
+---@return vector3? direction
+function GetCameraView(id) end
+
+---Tells what is in the middle of the screen: player, npc, object, vehicle, person, world or nothing. Waits for the player's game.
+---@param id integer
+---@param distance? number metres
+---@return boolean? hit
+---@return vector3? position
+---@return string? kind
+---@return integer? id
+---@return vector3? normal
+function RaycastFromCamera(id, distance) end
+
+---Tells where a place is on the screen, from 0 to 1; walls are not looked at. Waits for the player's game.
+---@param id integer
+---@param position vector3 vector3
+---@return boolean? onScreen
+---@return number? x
+---@return number? y
+---@return number? distance
+function WorldToScreen(id, position) end
+
+---Tells the size of the game's picture in pixels. Waits for the player's game.
+---@param id integer
+---@return integer? width
+---@return integer? height
+function GetScreenSize(id) end
+
+---Tells how long the last frame took and how many there are in a second. Waits for the player's game.
+---@param id integer
+---@return number? seconds
+---@return number? perSecond
+function GetFrameTime(id) end
+
+---Tells whether a key went down in this frame. Ask every frame; the first answer is always no. Waits for the player's game.
+---@param id integer
+---@param key string text
+---@return boolean? pressed
+function IsKeyPressed(id, key) end
+
+---Tells how far the mouse and its wheel moved in this frame; nothing while a menu or page has it. Waits for the player's game.
+---@param id integer
+---@return number? x
+---@return number? y
+---@return number? wheel
+function GetMouseMove(id) end
+
+---Stops move, look, buttons, attack or all for a fifth of a second; call it every frame to go on.
+---@param id integer|integer[] a player, -1 for everyone, or a list
+---@param action string text
+---@return boolean sent
+function BlockAction(id, action) end
