@@ -175,7 +175,7 @@ function FormatMoney(amount) end
 ---@return boolean? # onDuty
 function GetPlayerJob(id) end
 
----Any title of up to 31 characters. What a title means and pays is up to your script.
+---Any title of up to 31 characters. What a title means and pays is up to your scripts.
 ---@param id integer|integer[]
 ---@param title string
 ---@return boolean # boolean
@@ -1729,13 +1729,14 @@ function SetPlayerPlate(id, target, text) end
 ---@return boolean sent
 function SetPlayerPlateVisible(id, target, visible) end
 
----Reports a key such as E, F6 or MOUSE4 with the event keyPressed. The game still gets the key too.
+---Reports a key such as E, F6 or MOUSE4 with keyPressed. The player may pick another; [key:ACTION] in a text shows it.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
 ---@param action string text
 ---@param key string text
 ---@param alsoUp? boolean boolean
+---@param about? string text
 ---@return boolean sent
-function RegisterKey(id, action, key, alsoUp) end
+function RegisterKey(id, action, key, alsoUp, about) end
 
 ---Stops reporting a key.
 ---@param id integer|integer[] a player, -1 for everyone, or a list
@@ -2227,16 +2228,6 @@ function SetHudFeed(id, on) end
 ---@param range any
 function SetHudPoint(id, name, coords, range) end
 
----Writes on our plate in the top right corner whatever your server is about: big = the large text ("$415", "82 HP"), side = beside it, line = under it, icon = a name from ui-kit.md, stars = 0 to 5 under the plate. All of it optional; each call replaces the one before. Without a table: no plate. Nobody has one until a script sets it. id -1 = everyone, also those who join later.
----@param id integer|integer[]
----@param _big__side__line__icon__stars_ any
-function SetHudStatus(id, _big__side__line__icon__stars_) end
-
----What the server counted since they joined: {shots, hits, headshots, walls, disputed, refused}. walls = hits other players' games saw a wall in front of; disputed = only the one who was hit says so; refused = shots that could not be true. For staff to judge, not proof. nil if the player has left.
----@param id integer|integer[]
----@return any # table
-function GetPlayerShotStats(id) end
-
 ---A place nobody sees: only the events entityEntered and entityLeft, worked out by the server. height is up and down from the coords, 3 metres if you don't say. Counts as a marker.
 ---@param coords vector3
 ---@param radius? number
@@ -2346,6 +2337,139 @@ function SetVehicleRoutingBucket(vehicle, bucket) end
 ---@param vehicle any
 ---@return number # number
 function GetVehicleRoutingBucket(vehicle) end
+
+---Shows one of the ready-made values to players: "money" (cash and bank), "job" (job and duty), "wanted" (stars) or "crews" (crews and turf). All are off at the start, so a server without them shows nothing about them. The first change of such a value, AddPlayerMoney for example, switches its system on too. It goes off when no running resource uses it any more; the values stay saved.
+---@param system any
+function EnableSystem(system) end
+
+---Whether a resource uses that system right now.
+---@param system any
+---@return boolean # boolean
+function IsSystemEnabled(system) end
+
+---Switches the system "crews" on and sets its rules. rules is a table: commands (true = the server's own /crew, /turf and /c; false = only your scripts change crews), maxMembers (1 to 200), foundCost (dollars from the founder's cash), captureSeconds (how long a crew has to stand in a zone to take it; 0 = that does nothing), lockSeconds (how long a zone is safe after that), turfPay (dollars into the vault for each zone), turfPayMinutes. What is left out: no commands, 16 members, everything else 0. Without the system "money" nothing costs or pays anything. The rules go back to that when no resource uses crews any more.
+---@param rules any
+function SetCrewRules(rules) end
+
+---Writes on our plate in the top right corner whatever your server is about: big = the large text ("$415", "82 HP"), side = beside it, line = under it, icon = a name from ui-kit.md, stars = 0 to 5 under the plate. All of it optional; each call replaces the one before. Without a table: no plate. Nobody has one until a script sets it. id -1 = everyone, also those who join later.
+---@param id integer|integer[]
+---@param _big__side__line__icon__stars_ any
+function SetHudStatus(id, _big__side__line__icon__stars_) end
+
+---How far a player's voice carries when they "talk" (20 as built), "whisper" (4) or "shout" (50). 0 switches that mode off, nothing brings back the standard. id -1 = everyone, also those who join later.
+---@param id integer|integer[]
+---@param mode any
+---@param metres any
+function SetVoiceRange(id, mode, metres) end
+
+---How far this player's voice carries right now, as all resources together left it.
+---@param id integer|integer[]
+---@param mode any
+---@return number? # metres
+function GetVoiceRange(id, mode) end
+
+---Nobody hears the player's voice any more, on no channel. Typing still works; staff mute both with /mute.
+---@param id integer|integer[]
+---@param muted any
+---@return boolean # boolean
+function SetPlayerVoiceMuted(id, muted) end
+
+---Whether a script did that.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsPlayerVoiceMuted(id) end
+
+---This player hears nobody on voice chat: knocked out, in a sealed room.
+---@param id integer|integer[]
+---@param on any
+function SetPlayerDeafened(id, on) end
+
+---Players in a channel hear each other at any distance: a radio frequency, a phone call, a loudspeaker. talk = false: only listens. always = true: everything they say goes there, not only the radio mode. sound = "radio" or "clear": how they hear it. label: what their badge says in radio mode.
+---@param id integer|integer[]
+---@param channel any
+---@param _talk__always__sound__label_ any
+function AddPlayerToVoiceChannel(id, channel, _talk__always__sound__label_) end
+
+---Takes the player out of a channel this resource put them in; without a channel out of all of them. false = they were in none.
+---@param id integer|integer[]
+---@param channel any
+---@return boolean # boolean
+function RemovePlayerFromVoiceChannel(id, channel) end
+
+---Everybody in a channel.
+---@param channel any
+---@return integer[] # list of ids
+function GetVoiceChannelPlayers(channel) end
+
+---The channels a player is in.
+---@param id integer|integer[]
+---@return table[] # list of names
+function GetPlayerVoiceChannels(id) end
+
+---Whether the player talks right now, and how: talk, whisper, shout or radio.
+---@param id integer|integer[]
+---@return boolean # boolean
+---@return any # mode
+function IsPlayerTalking(id) end
+
+---Tells which key the player uses for an action of RegisterKey; empty if there is none. Waits for the player's game.
+---@param id integer
+---@param action string text
+---@return string? key
+function GetRegisteredKey(id, action) end
+
+---While the page has the input: whether the game gets it as well, for walking with a menu open. false if the page doesn't have the input.
+---@param id integer|integer[]
+---@param keep any
+---@return boolean # boolean
+function SetNuiFocusKeepInput(id, keep) end
+
+---Whether any page has the player's keyboard or mouse.
+---@param id integer|integer[]
+---@return boolean # boolean
+function IsNuiFocused(id) end
+
+---The resource whose page has the input, then whether it has the keyboard, the mouse pointer, and whether the game gets the input too. nil if no page has it.
+---@param id integer|integer[]
+---@return string # text
+---@return boolean # boolean
+---@return boolean # boolean
+---@return boolean # boolean
+function GetNuiFocus(id) end
+
+---Whether the page is loaded in that player's game. Without resource: this resource's page. Messages wait for the page by themselves, so this is only for things like starting a scene.
+---@param id integer|integer[]
+---@param resource any
+---@return boolean # boolean
+function IsNuiReady(id, resource) end
+
+---"loading", "ready", "failed" (files missing, or the page hung again and again) or "off" (no browser in that game, or the player typed /nui off). nil if the resource has no page. Without resource: this resource's page.
+---@param id integer|integer[]
+---@param resource any
+---@return string # text
+function GetNuiState(id, resource) end
+
+---Which page lies on top: -1000 to 1000, normally 0. With the same number, the page that took the input last is on top. Put a HUD at -1, so menus cover it.
+---@param id integer|integer[]
+---@param z any
+---@return boolean # boolean
+function SetNuiZindex(id, z) end
+
+---FiveM's other spelling of SendNUIMessage: takes finished JSON text instead of a table.
+---@param id integer|integer[]
+---@param json any
+---@return boolean # boolean
+function SendNuiMessage(id, json) end
+
+---FiveM's other spelling of RegisterNUICallback.
+---@param name string
+---@param handler function
+function RegisterNuiCallback(name, handler) end
+
+---What the server counted since they joined: {shots, hits, headshots, walls, disputed, refused}. walls = hits other players' games saw a wall in front of; disputed = only the one who was hit says so; refused = shots that could not be true. For staff to judge, not proof. nil if the player has left.
+---@param id integer|integer[]
+---@return any # table
+function GetPlayerShotStats(id) end
 
 ---@class promise
 ---@field resolve fun(self: promise, value: any)
@@ -2517,29 +2641,12 @@ function GetPlayerVoiceCall(id) end
 ---@return boolean # boolean
 function SetPlayerVoiceRange(id, metres) end
 
----Nobody hears the player's voice any more, on no channel. Typing still works; staff mute both with /mute.
----@param id integer|integer[]
----@param muted any
----@return boolean # boolean
-function SetPlayerVoiceMuted(id, muted) end
-
----Whether a script did that.
----@param id integer|integer[]
----@return boolean # boolean
-function IsPlayerVoiceMuted(id) end
-
 ---With false the first player never hears the voice of the second, on any way. true takes it back.
 ---@param listener any
 ---@param speaker any
 ---@param hears any
 ---@return boolean # boolean
 function SetPlayerHearsPlayer(listener, speaker, hears) end
-
----Whether the player talks right now, and how: talk, whisper, shout or radio.
----@param id integer|integer[]
----@return boolean # boolean
----@return any # mode
-function IsPlayerTalking(id) end
 
 ---Starts a crew with that player as its boss, free of charge. The name has 3 to 24 letters, the tag 2 to 4. nil and the reason if it can't be, for example because the name is taken.
 ---@param id integer|integer[]

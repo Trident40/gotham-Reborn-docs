@@ -16,6 +16,7 @@ Lua scripting for people who run a Gotham Reborn server. All scripts run on the 
 - [Saving things](https://trident40.github.io/gotham-Reborn-docs/guides/saving.html): Three places for your data, and the one rule that keeps money from vanishing.
 - [The player's game](https://trident40.github.io/gotham-Reborn-docs/guides/player-game.html): Fades, menus, cameras, people, markers and sounds in one player's game, from your server or from a client script.
 - [Things everybody sees](https://trident40.github.io/gotham-Reborn-docs/guides/world.html): Shopkeepers, patrols, lamps and labels that the server owns, so every player sees the same one in the same place.
+- [Money, jobs, stars and crews](https://trident40.github.io/gotham-Reborn-docs/guides/systems.html): Four things many servers want, ready to build on. All of them are off until your script uses them.
 - [Fights and abilities](https://trident40.github.io/gotham-Reborn-docs/guides/fights.html): Decide who can hurt whom and what happens to the loser, and how much of Batman your players get.
 - [Guns and shooting](https://trident40.github.io/gotham-Reborn-docs/guides/guns.html): Make your own guns, sell them, count every round and decide where nobody shoots.
 - [Cars and trucks](https://trident40.github.io/gotham-Reborn-docs/guides/cars.html): Put cars, vans, trucks, tanks and a drone on the street for everybody. Lock them, sell them, wreck them, repair them.

@@ -1,6 +1,6 @@
 {
  "about": "Every scripting function and event of Gotham Reborn servers.",
- "built": "22 December 2026, 12:23 PM Sydney time",
+ "built": "22 December 2026, 12:26 PM Sydney time",
  "functions": [
   {
    "name": "GetPlayers",
@@ -910,7 +910,7 @@
    "name": "SetPlayerJob",
    "side": "server",
    "category": "Job and police",
-   "description": "Any title of up to 31 characters. What a title means and pays is up to your script.",
+   "description": "Any title of up to 31 characters. What a title means and pays is up to your scripts.",
    "parameters": [
     {
      "name": "id",
@@ -1713,6 +1713,186 @@
    "state": null,
    "example": "RegisterNUICallback('close', function(id, data, cb)\n    SetNuiFocus(id, false, false)\n    cb({})\nend)",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#RegisterNUICallback"
+  },
+  {
+   "name": "SetNuiFocusKeepInput",
+   "side": "server",
+   "category": "Web pages",
+   "description": "While the page has the input: whether the game gets it as well, for walking with a menu open. false if the page doesn't have the input.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "keep",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetNuiFocus(id, true, true)\nSetNuiFocusKeepInput(id, true)                  -- they can walk while the page is open",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#SetNuiFocusKeepInput"
+  },
+  {
+   "name": "IsNuiFocused",
+   "side": "server",
+   "category": "Web pages",
+   "description": "Whether any page has the player's keyboard or mouse.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if IsNuiFocused(id) then return NotifyPlayer(id, 'Close the other page first.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#IsNuiFocused"
+  },
+  {
+   "name": "GetNuiFocus",
+   "side": "server",
+   "category": "Web pages",
+   "description": "The resource whose page has the input, then whether it has the keyboard, the mouse pointer, and whether the game gets the input too. nil if no page has it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    }
+   ],
+   "returns": "text, boolean, boolean, boolean",
+   "state": null,
+   "example": "local resource, keyboard, mouse = GetNuiFocus(id)\nif resource then print(resource .. ' has the input') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#GetNuiFocus"
+  },
+  {
+   "name": "IsNuiReady",
+   "side": "server",
+   "category": "Web pages",
+   "description": "Whether the page is loaded in that player's game. Without resource: this resource's page. Messages wait for the page by themselves, so this is only for things like starting a scene.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "resource",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "while DoesPlayerExist(id) and not IsNuiReady(id) do Wait(200) end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#IsNuiReady"
+  },
+  {
+   "name": "GetNuiState",
+   "side": "server",
+   "category": "Web pages",
+   "description": "\"loading\", \"ready\", \"failed\" (files missing, or the page hung again and again) or \"off\" (no browser in that game, or the player typed /nui off). nil if the resource has no page. Without resource: this resource's page.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "resource",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "text",
+   "state": null,
+   "example": "if GetNuiState(id) == 'off' then NotifyPlayer(id, 'You have pages switched off. /nui on brings them back.') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#GetNuiState"
+  },
+  {
+   "name": "SetNuiZindex",
+   "side": "server",
+   "category": "Web pages",
+   "description": "Which page lies on top: -1000 to 1000, normally 0. With the same number, the page that took the input last is on top. Put a HUD at -1, so menus cover it.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "z",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SetNuiZindex(id, -1)                            -- a HUD: menus lie on top of it",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#SetNuiZindex"
+  },
+  {
+   "name": "SendNuiMessage",
+   "side": "server",
+   "category": "Web pages",
+   "description": "FiveM's other spelling of SendNUIMessage: takes finished JSON text instead of a table.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer|integer[]",
+     "note": ""
+    },
+    {
+     "name": "json",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "SendNuiMessage(id, json.encode({action = 'open'}))",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#SendNuiMessage"
+  },
+  {
+   "name": "RegisterNuiCallback",
+   "side": "server",
+   "category": "Web pages",
+   "description": "FiveM's other spelling of RegisterNUICallback.",
+   "parameters": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string",
+     "note": ""
+    },
+    {
+     "name": "handler",
+     "optional": false,
+     "type": "function",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "RegisterNuiCallback('close', function(id, data, cb)\n    SetNuiFocus(id, false, false)\n    cb({})\nend)",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/web-pages.html#RegisterNuiCallback"
   },
   {
    "name": "TryNative",
@@ -5680,6 +5860,60 @@
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/voice.html#IsPlayerTalking"
   },
   {
+   "name": "EnableSystem",
+   "side": "server",
+   "category": "Systems",
+   "description": "Shows one of the ready-made values to players: \"money\" (cash and bank), \"job\" (job and duty), \"wanted\" (stars) or \"crews\" (crews and turf). All are off at the start, so a server without them shows nothing about them. The first change of such a value, AddPlayerMoney for example, switches its system on too. It goes off when no running resource uses it any more; the values stay saved.",
+   "parameters": [
+    {
+     "name": "system",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "EnableSystem('money')",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/systems.html#EnableSystem"
+  },
+  {
+   "name": "IsSystemEnabled",
+   "side": "server",
+   "category": "Systems",
+   "description": "Whether a resource uses that system right now.",
+   "parameters": [
+    {
+     "name": "system",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "boolean",
+   "state": null,
+   "example": "if IsSystemEnabled('money') then AddPlayerMoney(id, 'cash', 5, 'found on the street') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/systems.html#IsSystemEnabled"
+  },
+  {
+   "name": "SetCrewRules",
+   "side": "server",
+   "category": "Systems",
+   "description": "Switches the system \"crews\" on and sets its rules. rules is a table: commands (true = the server's own /crew, /turf and /c; false = only your scripts change crews), maxMembers (1 to 200), foundCost (dollars from the founder's cash), captureSeconds (how long a crew has to stand in a zone to take it; 0 = that does nothing), lockSeconds (how long a zone is safe after that), turfPay (dollars into the vault for each zone), turfPayMinutes. What is left out: no commands, 16 members, everything else 0. Without the system \"money\" nothing costs or pays anything. The rules go back to that when no resource uses crews any more.",
+   "parameters": [
+    {
+     "name": "rules",
+     "optional": false,
+     "type": "any",
+     "note": ""
+    }
+   ],
+   "returns": "",
+   "state": null,
+   "example": "SetCrewRules({commands = true, maxMembers = 10, foundCost = 5000})",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/systems.html#SetCrewRules"
+  },
+  {
    "name": "SetCreatorRules",
    "side": "server",
    "category": "Character creator",
@@ -8512,7 +8746,7 @@
    "name": "RegisterKey",
    "side": "client",
    "category": "Keys",
-   "description": "Reports a key such as E, F6 or MOUSE4 with the event keyPressed. The game still gets the key too.",
+   "description": "Reports a key such as E, F6 or MOUSE4 with keyPressed. The player may pick another; [key:ACTION] in a text shows it.",
    "parameters": [
     {
      "name": "id",
@@ -8537,6 +8771,12 @@
      "optional": true,
      "type": "boolean",
      "note": "boolean"
+    },
+    {
+     "name": "about",
+     "optional": true,
+     "type": "string",
+     "note": "text"
     }
    ],
    "returns": "",
@@ -8657,6 +8897,30 @@
    "state": "not tried in the game",
    "example": "BlockAction(id, 'attack')            -- for a fifth of a second; repeat it to go on",
    "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#BlockAction"
+  },
+  {
+   "name": "GetRegisteredKey",
+   "side": "client",
+   "category": "Keys",
+   "description": "Tells which key the player uses for an action of RegisterKey; empty if there is none.",
+   "parameters": [
+    {
+     "name": "id",
+     "optional": false,
+     "type": "integer",
+     "note": ""
+    },
+    {
+     "name": "action",
+     "optional": false,
+     "type": "string",
+     "note": "text"
+    }
+   ],
+   "returns": "key: text",
+   "state": "not tried in the game",
+   "example": "local key = GetRegisteredKey(id, 'garage')\nif key == '' then RegisterKey(id, 'garage', 'E', false, 'Open the garage') end",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/client/keys.html#GetRegisteredKey"
   },
   {
    "name": "CreateNpc",
@@ -11596,6 +11860,17 @@
    "desc": "The player closed that resource's page by holding ESC.",
    "side": "server",
    "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#nuiClosed"
+  },
+  {
+   "name": "nuiError",
+   "args": [
+    "id",
+    "resource",
+    "text"
+   ],
+   "desc": "An error in the page's own JavaScript, or a file it asked for that isn't there. The server's log has it already. From the player's PC: text to read, nothing to act on.",
+   "side": "server",
+   "url": "https://trident40.github.io/gotham-Reborn-docs/server/events.html#nuiError"
   },
   {
    "name": "keyPressed",
